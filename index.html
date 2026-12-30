@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minimax 全流程实机试玩中心（一句话提示词全流程无人工反馈）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpolygon points='32,8 54,20 54,44 32,56 10,44 10,20' fill='none' stroke='%23ff7b29' stroke-width='4'/%3E%3Cpolygon points='26,22 44,32 26,42' fill='%23ff7b29'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Dynamic ambient glow tied to featured game palette -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-primary"></div>
+    <div class="ambient-orb ambient-orb-secondary"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Floating Glass Top Navigation -->
+  <header class="portal-nav" id="portal-nav">
+    <div class="nav-inner">
+      <a class="brand-lockup" href="#home" id="brand-home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="currentColor" stroke-width="2" />
+            <polygon points="18,7 27.5,12.5 27.5,23.5 18,29 8.5,23.5 8.5,12.5" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" />
+            <polygon points="14.5,12.5 25,18 14.5,23.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="brand-name">Minimax 全流程实机试玩中心（一句话提示词全流程无人工反馈）</strong>
+          <small id="brand-sub">MINIMAX FULL-PIPELINE ARCADE · WEBGL2 PLAYABLE SHOWCASE</small>
+        </span>
+      </a>
+
+      <div class="scope-pill" id="scope-pill">
+        <span class="scope-dot"></span>
+        <span id="scope-label">纯国产专区</span>
+        <span class="scope-divider">·</span>
+        <span id="scope-count">加载中</span>
+      </div>
+
+      <div class="nav-actions">
+        <label class="search-box" aria-label="搜索游戏">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.7" />
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <input id="search-input" type="search" placeholder="搜索游戏、武器或 Boss..." autocomplete="off" />
+        </label>
+        <button class="btn-ghost btn-random" id="btn-random-play" type="button" title="随机进入一款纯国产 3A 实机游戏">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6h2.8c1.1 0 2.1.6 2.7 1.5l3 5c.6.9 1.6 1.5 2.7 1.5H17m0 0-2.5-2.5M17 14l-2.5 2.5M3 14h2.8c1.1 0 2.1-.6 2.7-1.5l.8-1.3M17 6h-2.8c-1.1 0-2.1.6-2.7 1.5l-.8 1.3M17 6l-2.5-2.5M17 6l-2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>随机开玩</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Cinematic Hero Spotlight -->
+    <section class="hero-stage" id="hero-stage" aria-label="精选作品聚焦">
+      <div class="hero-media">
+        <img class="hero-poster" id="hero-poster" alt="" decoding="async" />
+        <video class="hero-video" id="hero-video" muted loop playsinline preload="metadata"></video>
+        <div class="hero-scrim"></div>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-foreground">
+        <div class="hero-copy" id="hero-copy">
+          <div class="hero-badges" id="hero-badges"></div>
+          <h1 class="hero-title" id="hero-title">正在载入纯国产 3A 作品库...</h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+          <p class="hero-pitch" id="hero-pitch"></p>
+
+          <div class="hero-telemetry" id="hero-telemetry"></div>
+
+          <div class="hero-cta-row">
+            <button class="btn-primary btn-hero-play" id="hero-btn-play" type="button">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <polygon points="5,3.5 16.5,10 5,16.5" />
+              </svg>
+              <span>立即进入试玩</span>
+            </button>
+            <a class="btn-secondary" id="hero-btn-newtab" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M11 4h5v5m0-5-7 7M8.5 5.5H5a1.5 1.5 0 0 0-1.5 1.5v8A1.5 1.5 0 0 0 5 16.5h8a1.5 1.5 0 0 0 1.5-1.5v-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>独立新窗口</span>
+            </a>
+            <button class="btn-ghost" id="hero-btn-dossier" type="button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.6" />
+                <path d="M7 8h6M7 11.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              <span>档案与实机画廊</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-video-controls" id="hero-video-controls">
+          <button class="media-chip" id="hero-toggle-video" type="button" title="切换实机预告片播放">
+            <span class="media-chip-dot"></span>
+            <span id="hero-video-state">实机预告播放中</span>
+          </button>
+          <button class="media-chip" id="hero-toggle-mute" type="button" title="切换预告片声音">
+            <span id="hero-mute-state">静音</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom 6-Game Filmstrip Selector -->
+      <div class="hero-rail-wrap">
+        <div class="hero-rail-head">
+          <span class="rail-caption">精选轮播 · 点击或使用 ← → 键切换作品</span>
+          <span class="rail-index" id="hero-rail-index">01 / 06</span>
+        </div>
+        <div class="hero-rail" id="hero-rail" role="tablist" aria-label="纯国产游戏快速切换"></div>
+      </div>
+    </section>
+
+    <!-- Playable Games Catalog Grid -->
+    <section class="library-section" id="library-section" aria-label="全部可试玩纯国产游戏">
+      <div class="library-header">
+        <div class="library-title-group">
+          <div class="section-kicker">PURE DOMESTIC LINEUP · WEBGL2 STANDALONE DIST</div>
+          <h2>纯国产 3A 实机试玩库</h2>
+          <p class="library-desc" id="library-desc">
+            全部作品由纯国产大模型与 3D 资产管线合成并通过 S07 真机封装验证，悬停卡片可即时预览实机战斗片段，点击即刻开玩。
+          </p>
+        </div>
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="按题材筛选"></div>
+      </div>
+
+      <div class="games-grid" id="games-grid"></div>
+
+      <div class="empty-state hidden" id="empty-state">
+        <p>没有匹配当前筛选条件的作品。</p>
+        <button class="btn-secondary" id="btn-reset-filter" type="button">重置筛选</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-left">
+          <strong>Minimax 全流程实机试玩中心（一句话提示词全流程无人工反馈）</strong>
+        </div>
+        <div class="footer-right">
+          <span>建议桌面端 Chrome / Edge 开启硬件加速体验 1080p WebGL2 实机画质</span>
+        </div>
+      </div>
+
+      <div class="footer-contact" aria-label="联系方式">
+        <span class="footer-contact-label">联系方式</span>
+        <div class="footer-contact-list">
+          <div class="contact-card">
+            <span class="contact-item">
+              <span class="contact-key">微信</span>
+              <button class="contact-val" type="button" data-copy="Erica_songyh" title="点击复制微信号">Erica_songyh</button>
+            </span>
+            <span class="contact-sep" aria-hidden="true">·</span>
+            <span class="contact-item">
+              <span class="contact-key">电话</span>
+              <button class="contact-val" type="button" data-copy="18630962602" title="点击复制手机号">186 3096 2602</button>
+            </span>
+          </div>
+          <div class="contact-card">
+            <span class="contact-item">
+              <span class="contact-key">微信</span>
+              <button class="contact-val" type="button" data-copy="zhugenyue" title="点击复制微信号">zhugenyue</button>
+            </span>
+            <span class="contact-sep" aria-hidden="true">·</span>
+            <span class="contact-item">
+              <span class="contact-key">电话</span>
+              <button class="contact-val" type="button" data-copy="13331684068" title="点击复制手机号">13331684068</button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Game Dossier & Gallery Modal -->
+  <div class="dossier-overlay hidden" id="dossier-overlay" role="dialog" aria-modal="true" aria-labelledby="dossier-title">
+    <div class="dossier-backdrop" data-close-dossier></div>
+    <div class="dossier-sheet">
+      <button class="dossier-close" id="dossier-close" type="button" aria-label="关闭游戏档案">
+        <svg viewBox="0 0 20 20" fill="none">
+          <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div class="dossier-scroll">
+        <div class="dossier-media-col">
+          <div class="dossier-stage" id="dossier-stage"></div>
+          <div class="dossier-thumbs" id="dossier-thumbs"></div>
+        </div>
+
+        <div class="dossier-info-col">
+          <div class="dossier-head">
+            <div class="dossier-badges" id="dossier-badges"></div>
+            <h2 id="dossier-title"></h2>
+            <div class="dossier-title-en" id="dossier-title-en"></div>
+            <p class="dossier-pitch" id="dossier-pitch"></p>
+          </div>
+
+          <div class="dossier-tabs" role="tablist">
+            <button class="dtab active" data-dtab="arsenal" type="button">世界与武装</button>
+            <button class="dtab" data-dtab="enemies" type="button">敌军与首领</button>
+            <button class="dtab" data-dtab="controls" type="button">键位操作</button>
+            <button class="dtab" data-dtab="tech" type="button">国产技术栈</button>
+          </div>
+
+          <div class="dossier-panel" id="dossier-panel"></div>
+
+          <div class="dossier-footer-actions">
+            <button class="btn-primary" id="dossier-btn-play" type="button">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <polygon points="5,3.5 16.5,10 5,16.5" />
+              </svg>
+              <span>立即进入试玩</span>
+            </button>
+            <a class="btn-secondary" id="dossier-btn-newtab" href="#" target="_blank" rel="noopener">
+              <span>独立新窗口试玩</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Resolution Image Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="高清原图预览">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭原图">✕</button>
+    <img id="lightbox-img" alt="" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <!-- Full-Viewport Embedded Play Stage -->
+  <div class="play-stage hidden" id="play-stage" role="region" aria-label="实机试玩舞台">
+    <div class="play-dock" id="play-dock">
+      <div class="play-dock-left">
+        <button class="dock-btn dock-btn-exit" id="play-btn-exit" type="button" title="退出试玩并释放显存返回大厅">
+          <svg viewBox="0 0 20 20" fill="none">
+            <path d="M12.5 5 7.5 10l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>返回大厅</span>
+        </button>
+
+        <div class="play-switcher">
+          <label class="sr-only" for="play-game-select">快速切换游戏</label>
+          <select id="play-game-select" title="快速切换另一款纯国产游戏"></select>
+        </div>
+
+        <span class="play-tip-pill">点击画面锁定鼠标 · 按 <kbd>Esc</kbd> 释放指针</span>
+      </div>
+
+      <div class="play-dock-right">
+        <button class="dock-btn" id="play-btn-controls" type="button">键位速查</button>
+        <button class="dock-btn" id="play-btn-reload" type="button">重新加载</button>
+        <button class="dock-btn" id="play-btn-fullscreen" type="button">全屏沉浸</button>
+        <a class="dock-btn" id="play-btn-newtab" href="#" target="_blank" rel="noopener">新窗口运行</a>
+        <button class="dock-btn dock-btn-collapse" id="play-btn-collapse" type="button" title="收起顶部控制栏避免遮挡画面">收起</button>
+      </div>
+    </div>
+
+    <button class="play-dock-reveal hidden" id="play-dock-reveal" type="button" title="展开试玩控制台">
+      <span class="reveal-dot"></span>
+      <span id="play-reveal-label">试玩控制台</span>
+    </button>
+
+    <div class="play-frame-host" id="play-frame-host">
+      <div class="play-loading" id="play-loading">
+        <div class="play-spinner"></div>
+        <div class="play-loading-title" id="play-loading-title">正在初始化 WebGL2 3A 实机场景...</div>
+        <div class="play-loading-sub">首次载入 3D 资产与 PBR 贴图需要数秒，请稍候</div>
+      </div>
+    </div>
+
+    <!-- Slide-over Controls Cheatsheet during gameplay -->
+    <aside class="play-controls-drawer hidden" id="play-controls-drawer" aria-label="操作键位速查">
+      <div class="drawer-head">
+        <div>
+          <strong id="drawer-game-title">键位操作速查</strong>
+          <small>按 Esc 释放鼠标后可随时关闭此面板</small>
+        </div>
+        <button class="dock-btn" id="drawer-close" type="button">关闭</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

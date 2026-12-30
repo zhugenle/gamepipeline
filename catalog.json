@@ -1,0 +1,1405 @@
+{
+  "brand": {
+    "name": "Minimax 全流程实机试玩中心（一句话提示词全流程无人工反馈）",
+    "shortName": "MINIMAX FULL-PIPELINE ARCADE",
+    "tagline": "纯国产模型全链路合成 · 一句话提示词全流程无人工反馈 3A 第一人称动作射击作品库",
+    "scopeLabel": "纯国产专区",
+    "scopeNote": ""
+  },
+  "allowedGroups": [
+    "cn-domestic"
+  ],
+  "totalGames": 6,
+  "games": [
+    {
+      "slug": "rustflame-roar",
+      "folderName": "锈焰轰鸣-rustflame-roar",
+      "folderGroup": "cn-domestic",
+      "groupLabel": "纯国产",
+      "fullTitle": "锈焰轰鸣 · RUSTFLAME ROAR",
+      "titleCn": "锈焰轰鸣",
+      "titleEn": "RUSTFLAME ROAR",
+      "genreTag": "废土朋克",
+      "themeKey": "wasteland",
+      "badge": "Knowledge 全栈 · 废土载具 Boss",
+      "pitch": "焦橙沙暴夕阳下强攻铬牙帮炼油堡垒：摧毁三座劫持输油泵，用喷火铆钉与弹跳锯片引爆领主改造战车。",
+      "description": "焦橙沙暴夕阳下突袭铬牙帮霸占的废车拼装炼油堡：赶在油库引爆前摧毁三座劫持输油泵，再用喷火铆钉、弹跳锯片与燃油电弧罐把帮派领主的轰鸣战车连同镀铬油箱一起送上天。",
+      "setting": "",
+      "accent": "#ff7b29",
+      "accentSoft": "#ffb35c",
+      "secondary": "#3fd4ff",
+      "weapons": [
+        {
+          "slot": 1,
+          "name": "双管喷火铆钉冲锋枪",
+          "nameEn": "",
+          "role": "中距离压制 + 近距离点燃（双模式变形核心武器）",
+          "special": ""
+        },
+        {
+          "slot": 2,
+          "name": "气动高温锯片弹跳霰弹炮",
+          "nameEn": "",
+          "role": "破盾破甲 + 多目标弹跳链",
+          "special": ""
+        },
+        {
+          "slot": 3,
+          "name": "自制燃油电弧爆裂罐",
+          "nameEn": "",
+          "role": "范围爆破 + 电弧连锁 + 地面火池封路（战术投掷装置）",
+          "special": ""
+        }
+      ],
+      "enemies": [
+        {
+          "name": "焊枪掠夺狂徒",
+          "nameEn": "",
+          "role": "主要重复敌人 · 沿集装箱栈桥扑袭的快速突击兵",
+          "isBoss": false
+        },
+        {
+          "name": "镀铬重装暴徒",
+          "nameEn": "",
+          "role": "主要重复敌人 · 举汽车钢门重盾推进的重装精英",
+          "isBoss": false
+        },
+        {
+          "name": "废料旋翼机",
+          "nameEn": "",
+          "role": "主要重复敌人 · 盘旋抛雷的空中威胁",
+          "isBoss": false
+        },
+        {
+          "name": "帮派领主 Boss「轰鸣改造战车巨械」",
+          "nameEn": "",
+          "role": "首领 · 可打爆殉爆的巨型改造战车",
+          "isBoss": true
+        }
+      ],
+      "bossName": "帮派领主 Boss「轰鸣改造战车巨械」",
+      "controls": [
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "label": "移动",
+          "description": "前后左右移动"
+        },
+        {
+          "keys": [
+            "鼠标移动"
+          ],
+          "label": "视角",
+          "description": "转动视角与瞄准"
+        },
+        {
+          "keys": [
+            "空格"
+          ],
+          "label": "跳跃",
+          "description": "跳跃与攀上矮掩体"
+        },
+        {
+          "keys": [
+            "Shift"
+          ],
+          "label": "冲刺",
+          "description": "按住冲刺"
+        },
+        {
+          "keys": [
+            "Ctrl",
+            "C"
+          ],
+          "label": "滑铲 / 蹲伏",
+          "description": "冲刺中滑铲 4.5m；静止时蹲伏"
+        },
+        {
+          "keys": [
+            "鼠标左键"
+          ],
+          "label": "开火 / 投掷",
+          "description": "当前武装开火；爆裂罐按住蓄力远投"
+        },
+        {
+          "keys": [
+            "鼠标右键"
+          ],
+          "label": "精确瞄准",
+          "description": "开镜并收束弹道"
+        },
+        {
+          "keys": [
+            "R"
+          ],
+          "label": "换弹 / 加注燃料",
+          "description": "补充弹匣或喷火燃料"
+        },
+        {
+          "keys": [
+            "Digit1"
+          ],
+          "label": "武器 1",
+          "description": "切换到双管喷火铆钉冲锋枪"
+        },
+        {
+          "keys": [
+            "Digit2"
+          ],
+          "label": "武器 2",
+          "description": "切换到气动高温锯片弹跳霰弹炮"
+        },
+        {
+          "keys": [
+            "Digit3"
+          ],
+          "label": "武器 3",
+          "description": "切换到自制燃油电弧爆裂罐（单手，左臂收起）"
+        },
+        {
+          "keys": [
+            "Q"
+          ],
+          "label": "循环切换武器",
+          "description": "在当前武装与上一把之间快速切换"
+        }
+      ],
+      "techStack": {
+        "llm": "MiniMax M4",
+        "concept": "Seedream 5.5",
+        "model3d": "腾讯混元 3D",
+        "renderArch": "Knowledge 公开渲染栈",
+        "badges": [
+          "MiniMax M4",
+          "Seedream 5.5",
+          "腾讯混元 3D",
+          "Knowledge 公开渲染栈"
+        ]
+      },
+      "qa": {
+        "webgl2Verified": true,
+        "p95Ms": 14.2,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "media": {
+        "heroImage": "./media/rustflame-roar/reviews_s05_ui_gameplay.jpg",
+        "heroThumb": "./media/rustflame-roar/reviews_s05_ui_gameplay.jpg",
+        "cover": "./media/rustflame-roar/reviews_s05_ui_gameplay.jpg",
+        "coverThumb": "./thumbs/rustflame-roar/reviews_s05_ui_gameplay.jpg",
+        "keyArt": "./media/rustflame-roar/concept_master_keyframe.jpg",
+        "keyArtThumb": "./thumbs/rustflame-roar/concept_master_keyframe.jpg",
+        "trailerVideo": "./media/rustflame-roar/trailer.mp4",
+        "gallery": [
+          {
+            "rel": "reviews/s05_ui_gameplay.png",
+            "label": "实机战斗画面",
+            "tag": "GAMEPLAY",
+            "url": "./media/rustflame-roar/reviews_s05_ui_gameplay.jpg",
+            "thumbUrl": "./thumbs/rustflame-roar/reviews_s05_ui_gameplay.jpg"
+          },
+          {
+            "rel": "reviews/s05_ui_main_menu.png",
+            "label": "主菜单视觉",
+            "tag": "MAIN MENU",
+            "url": "./media/rustflame-roar/reviews_s05_ui_main_menu.jpg",
+            "thumbUrl": "./thumbs/rustflame-roar/reviews_s05_ui_main_menu.jpg"
+          },
+          {
+            "rel": "concept/master_keyframe.png",
+            "label": "主视觉概念图",
+            "tag": "KEY ART",
+            "url": "./media/rustflame-roar/concept_master_keyframe.jpg",
+            "thumbUrl": "./thumbs/rustflame-roar/concept_master_keyframe.jpg"
+          },
+          {
+            "rel": "reviews/final_showcase.png",
+            "label": "终审实机定格",
+            "tag": "SHOWCASE",
+            "url": "./media/rustflame-roar/reviews_final_showcase.jpg",
+            "thumbUrl": "./thumbs/rustflame-roar/reviews_final_showcase.jpg"
+          },
+          {
+            "rel": "reviews/s04_golden_shots.png",
+            "label": "场景八机位摄影",
+            "tag": "LEVEL ART",
+            "url": "./media/rustflame-roar/reviews_s04_golden_shots.jpg",
+            "thumbUrl": "./thumbs/rustflame-roar/reviews_s04_golden_shots.jpg"
+          },
+          {
+            "rel": "reviews/s06_vfx_burst.png",
+            "label": "实机战斗特效",
+            "tag": "VFX",
+            "url": "./media/rustflame-roar/reviews_s06_vfx_burst.jpg",
+            "thumbUrl": "./thumbs/rustflame-roar/reviews_s06_vfx_burst.jpg"
+          }
+        ]
+      },
+      "playUrl": "./games/rustflame-roar/dist/",
+      "hasDist": true,
+      "s07Status": "approved",
+      "createdAt": "2026-12-28T22:26:09.226Z",
+      "updatedAt": "2026-12-29T06:21:10.687Z"
+    },
+    {
+      "slug": "iso-ring-07",
+      "folderName": "隔离环七号-iso-ring-07",
+      "folderGroup": "cn-domestic",
+      "groupLabel": "纯国产",
+      "fullTitle": "隔离环七号 · ISO-RING 07",
+      "titleCn": "隔离环七号",
+      "titleEn": "ISO-RING 07",
+      "genreTag": "深空科幻",
+      "themeKey": "scifi",
+      "badge": "Knowledge 全栈 · 异形母皇 Boss",
+      "pitch": "失联深空科考船环形隔离舱：借助扇形运动追踪雷达与自动哨戒机枪，摧毁寄生巢核并击杀破塔而出的异形母皇。",
+      "description": "你是失联深空科考船里唯一醒着的人。环形生物隔离舱的中央培养主塔正在向外吐出冷青毒雾，三处气闸被寄生巢核封死，通风管与高架钢肋上挂满了会扑下来的东西——用一把高频脉冲步枪、一门热能喷火霰弹炮和一台可部署的自动哨戒机枪，在琥珀警灯与星云冷光交织的湿滑钛钢甲板上守住环形阵地，打爆巢核，再把破塔而出的异形母皇连同它的双侧酸囊与胸口核心一起送回塔里，最后冲进逃生舱。",
+      "setting": "",
+      "accent": "#2de3c2",
+      "accentSoft": "#7cf5de",
+      "secondary": "#f5a623",
+      "weapons": [
+        {
+          "slot": 1,
+          "name": "HX-7 高频脉冲突击步枪",
+          "nameEn": "",
+          "role": "中近距全能主力：高频脉冲连射，腰射压制幼体群，ADS 收束散布点射猎手喉囊与 Boss 酸囊；脉冲弹对生物甲壳有额外穿透。",
+          "special": ""
+        },
+        {
+          "slot": 2,
+          "name": "TF-12 热能喷火霰弹炮",
+          "nameEn": "",
+          "role": "近距清群与焚毁生物质：一次泵动喷射 8 枚热能弹丸并带出短促火舌，点燃目标造成持续灼烧；专治幼体群、巢核生物质与酸液猎手（灼烧时无法喷酸）。",
+          "special": ""
+        },
+        {
+          "slot": 3,
+          "name": "S-3 自动哨戒机枪部署器",
+          "nameEn": "",
+          "role": "阵地防守核心：部署后自动索敌的扇形扫描机枪，为玩家守住侧翼与背后；可被重壳破舱兽撞毁、被酸液腐蚀，需要回收补给与重新布防。",
+          "special": ""
+        }
+      ],
+      "enemies": [
+        {
+          "name": "寄生幼体",
+          "nameEn": "",
+          "role": "高速扑击群袭",
+          "isBoss": false
+        },
+        {
+          "name": "攀壁酸液猎手",
+          "nameEn": "",
+          "role": "攀壁酸液远程猎手",
+          "isBoss": false
+        },
+        {
+          "name": "重壳破舱兽",
+          "nameEn": "",
+          "role": "重甲正面冲锋压制",
+          "isBoss": false
+        },
+        {
+          "name": "异形母皇 // THE MATRIARCH",
+          "nameEn": "",
+          "role": "多阶段终局 Boss",
+          "isBoss": true
+        }
+      ],
+      "bossName": "异形母皇 // THE MATRIARCH",
+      "controls": [
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "label": "全向移动",
+          "description": "在环形甲板、塔基平台与二层检修廊之间走位"
+        },
+        {
+          "keys": [
+            "Shift",
+            "Space"
+          ],
+          "label": "冲刺 / 跳跃",
+          "description": "冲刺脱离酸液落点与冲锋预警带；跳跃可登上 1.1m 半掩体"
+        },
+        {
+          "keys": [
+            "C"
+          ],
+          "label": "蹲伏",
+          "description": "蹲入 1.1m 培养罐半掩体后射击，降低被幼体扑击命中率"
+        },
+        {
+          "keys": [
+            "LMB"
+          ],
+          "label": "开火 / 部署",
+          "description": "脉冲步枪连射、热能霰弹泵动喷射；持部署器时为精确部署哨戒机枪"
+        },
+        {
+          "keys": [
+            "RMB"
+          ],
+          "label": "精确瞄准 (ADS)",
+          "description": "收束散布点射猎手喉囊、巢核核心与母皇酸囊"
+        },
+        {
+          "keys": [
+            "R"
+          ],
+          "label": "换弹",
+          "description": "主动装填；准星同步显示环形装填进度"
+        },
+        {
+          "keys": [
+            "1",
+            "2",
+            "3"
+          ],
+          "label": "切换武装",
+          "description": "[1] HX-7 脉冲步枪 · [2] TF-12 热能喷火霰弹炮 · [3] S-3 哨戒机枪部署器"
+        },
+        {
+          "keys": [
+            "Q"
+          ],
+          "label": "追踪脉冲扫描",
+          "description": "运动追踪雷达主动扫描：22m 内显形全部寄生体并锁定巢核与 Boss 弱点"
+        },
+        {
+          "keys": [
+            "E"
+          ],
+          "label": "哨戒机枪部署 / 回收",
+          "description": "无需切槽，直接把哨戒机枪抛射到准星落点；已有哨戒时按 [E] 回收最近一台"
+        },
+        {
+          "keys": [
+            "F"
+          ],
+          "label": "枪托冲撞",
+          "description": "任何持枪状态下近身击退并打断幼体扑击与破舱兽冲锋起手（无匕首槽位）"
+        },
+        {
+          "keys": [
+            "TAB"
+          ],
+          "label": "目标与巢核档案",
+          "description": "按住查看三处巢核状态、气闸解锁进度与母皇弱点档案"
+        },
+        {
+          "keys": [
+            "H"
+          ],
+          "label": "键位速查",
+          "description": "随时展开 / 收起完整键位表（新手引导完成后仍可调用）"
+        }
+      ],
+      "techStack": {
+        "llm": "MiniMax M4",
+        "concept": "Seedream 5.5",
+        "model3d": "腾讯混元 3D",
+        "renderArch": "Knowledge 公开渲染栈",
+        "badges": [
+          "MiniMax M4",
+          "Seedream 5.5",
+          "腾讯混元 3D",
+          "Knowledge 公开渲染栈"
+        ]
+      },
+      "qa": {
+        "webgl2Verified": true,
+        "p95Ms": 20.2,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "media": {
+        "heroImage": "./media/iso-ring-07/reviews_s05_ui_gameplay.jpg",
+        "heroThumb": "./media/iso-ring-07/reviews_s05_ui_gameplay.jpg",
+        "cover": "./media/iso-ring-07/reviews_s05_ui_gameplay.jpg",
+        "coverThumb": "./thumbs/iso-ring-07/reviews_s05_ui_gameplay.jpg",
+        "keyArt": "./media/iso-ring-07/concept_master_keyframe.jpg",
+        "keyArtThumb": "./thumbs/iso-ring-07/concept_master_keyframe.jpg",
+        "trailerVideo": "./media/iso-ring-07/trailer.mp4",
+        "gallery": [
+          {
+            "rel": "reviews/s05_ui_gameplay.png",
+            "label": "实机战斗画面",
+            "tag": "GAMEPLAY",
+            "url": "./media/iso-ring-07/reviews_s05_ui_gameplay.jpg",
+            "thumbUrl": "./thumbs/iso-ring-07/reviews_s05_ui_gameplay.jpg"
+          },
+          {
+            "rel": "reviews/s05_ui_main_menu.png",
+            "label": "主菜单视觉",
+            "tag": "MAIN MENU",
+            "url": "./media/iso-ring-07/reviews_s05_ui_main_menu.jpg",
+            "thumbUrl": "./thumbs/iso-ring-07/reviews_s05_ui_main_menu.jpg"
+          },
+          {
+            "rel": "concept/master_keyframe.png",
+            "label": "主视觉概念图",
+            "tag": "KEY ART",
+            "url": "./media/iso-ring-07/concept_master_keyframe.jpg",
+            "thumbUrl": "./thumbs/iso-ring-07/concept_master_keyframe.jpg"
+          },
+          {
+            "rel": "reviews/final_showcase.png",
+            "label": "终审实机定格",
+            "tag": "SHOWCASE",
+            "url": "./media/iso-ring-07/reviews_final_showcase.jpg",
+            "thumbUrl": "./thumbs/iso-ring-07/reviews_final_showcase.jpg"
+          },
+          {
+            "rel": "reviews/s04_golden_shots.png",
+            "label": "场景八机位摄影",
+            "tag": "LEVEL ART",
+            "url": "./media/iso-ring-07/reviews_s04_golden_shots.jpg",
+            "thumbUrl": "./thumbs/iso-ring-07/reviews_s04_golden_shots.jpg"
+          },
+          {
+            "rel": "reviews/s06_vfx_burst.png",
+            "label": "实机战斗特效",
+            "tag": "VFX",
+            "url": "./media/iso-ring-07/reviews_s06_vfx_burst.jpg",
+            "thumbUrl": "./thumbs/iso-ring-07/reviews_s06_vfx_burst.jpg"
+          }
+        ]
+      },
+      "playUrl": "./games/iso-ring-07/dist/",
+      "hasDist": true,
+      "s07Status": "approved",
+      "createdAt": "2026-12-27T23:47:37.140Z",
+      "updatedAt": "2026-12-28T09:49:51.356Z"
+    },
+    {
+      "slug": "escapement-rain",
+      "folderName": "擒纵之雨-escapement-rain",
+      "folderGroup": "cn-domestic",
+      "groupLabel": "纯国产",
+      "fullTitle": "擒纵之雨 · ESCAPEMENT RAIN",
+      "titleCn": "擒纵之雨",
+      "titleEn": "ESCAPEMENT RAIN",
+      "genreTag": "奇观机关",
+      "themeKey": "clockwork",
+      "badge": "微缩奇观 · 水晶机械怀表",
+      "pitch": "缩小至昆虫尺寸置身暴雨崩塌的巨型水晶机械怀表内部，手持棱镜霰弹枪与游丝钉枪迎战发条机械蜂群。",
+      "description": "校时员被缩微机械缩小到昆虫尺度，潜入一座在暴雨中崩解的巨型水晶怀表机芯。机芯内的机械蜂群正在啃食擒纵机构，玩家必须用棱镜霰弹枪把光线折进蜂群、在表冠闸门击溃机械蜂后「发条女皇」，赶在发条张力耗尽前重新上弦，让崩塌的机芯停摆。",
+      "setting": "巨型水晶机械怀表机芯内部 · 陀飞轮大厅（56m × 56m 竞技场） · 阴暴黄昏：暴雨自破碎水晶穹顶与表冠闸门裂缝灌入，无直射日光，只有冷天光与局部暖灯",
+      "accent": "#e5b84b",
+      "accentSoft": "#f6d983",
+      "secondary": "#45d4c5",
+      "weapons": [
+        {
+          "slot": 1,
+          "name": "棱镜霰弹枪「折光」",
+          "nameEn": "Prism Shotgun 'Refraction'",
+          "role": "近中距爆发 · 折光链清群",
+          "special": ""
+        },
+        {
+          "slot": 2,
+          "name": "游丝钉枪「擒纵」",
+          "nameEn": "Hairspring Nailer 'Escapement'",
+          "role": "中远距精准 · 弱点钉杀与控场",
+          "special": ""
+        },
+        {
+          "slot": 3,
+          "name": "水晶擒纵叉刃「棘爪」",
+          "nameEn": "Crystal Escapement Fork Blade 'Pawl'",
+          "role": "近身斩杀 · 弹反与处决",
+          "special": ""
+        }
+      ],
+      "enemies": [
+        {
+          "name": "侦察蜂",
+          "nameEn": "Scout Wasp",
+          "role": "高速骚扰 · 正面俯冲",
+          "isBoss": false
+        },
+        {
+          "name": "护盾胡蜂",
+          "nameEn": "Aegis Hornet",
+          "role": "正面推进 · 护盾压制",
+          "isBoss": false
+        },
+        {
+          "name": "迫击工蜂",
+          "nameEn": "Mortar Drone",
+          "role": "远程曲射 · 区域封锁",
+          "isBoss": false
+        },
+        {
+          "name": "机械蜂后「发条女皇」",
+          "nameEn": "Clockwork Queen 'Regina'",
+          "role": "Boss · 三阶段",
+          "isBoss": true
+        },
+        {
+          "name": "机械蜂通用底盘 · 幼蜂群",
+          "nameEn": "Clockwork Bee Chassis (Brood)",
+          "role": "集群填充 · 数量压制",
+          "isBoss": false
+        }
+      ],
+      "bossName": "机械蜂后「发条女皇」",
+      "controls": [
+        {
+          "keys": [
+            "WASD"
+          ],
+          "label": "移动",
+          "description": ""
+        },
+        {
+          "keys": [
+            "鼠标"
+          ],
+          "label": "瞄准视角",
+          "description": ""
+        },
+        {
+          "keys": [
+            "鼠标左键"
+          ],
+          "label": "开火",
+          "description": ""
+        },
+        {
+          "keys": [
+            "鼠标右键（蓄力过载 / 游丝张力）"
+          ],
+          "label": "精准瞄准 / 副开火",
+          "description": ""
+        },
+        {
+          "keys": [
+            "F"
+          ],
+          "label": "近战反制",
+          "description": ""
+        },
+        {
+          "keys": [
+            "1 / 2 / 3 或滚轮"
+          ],
+          "label": "切换武装",
+          "description": ""
+        },
+        {
+          "keys": [
+            "R"
+          ],
+          "label": "换弹",
+          "description": ""
+        },
+        {
+          "keys": [
+            "Shift"
+          ],
+          "label": "冲刺",
+          "description": ""
+        },
+        {
+          "keys": [
+            "Ctrl 或 C"
+          ],
+          "label": "滑铲 / 蹲伏",
+          "description": ""
+        },
+        {
+          "keys": [
+            "Q"
+          ],
+          "label": "战术闪避",
+          "description": ""
+        },
+        {
+          "keys": [
+            "空格"
+          ],
+          "label": "跳跃 / 攀爬",
+          "description": ""
+        },
+        {
+          "keys": [
+            "E（长按上弦）"
+          ],
+          "label": "交互 / 技能",
+          "description": ""
+        }
+      ],
+      "techStack": {
+        "llm": "MiniMax M4",
+        "concept": "MiniMax H3",
+        "model3d": "腾讯混元 3D",
+        "renderArch": "PBR Lookdev 渲染管线",
+        "badges": [
+          "MiniMax M4",
+          "MiniMax H3",
+          "腾讯混元 3D",
+          "PBR Lookdev 渲染管线"
+        ]
+      },
+      "qa": {
+        "webgl2Verified": true,
+        "p95Ms": null,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "media": {
+        "heroImage": "./media/escapement-rain/reviews_s05_ui_gameplay.jpg",
+        "heroThumb": "./media/escapement-rain/reviews_s05_ui_gameplay.jpg",
+        "cover": "./media/escapement-rain/reviews_s05_ui_gameplay.jpg",
+        "coverThumb": "./thumbs/escapement-rain/reviews_s05_ui_gameplay.jpg",
+        "keyArt": "./media/escapement-rain/concept_master_keyframe.jpg",
+        "keyArtThumb": "./thumbs/escapement-rain/concept_master_keyframe.jpg",
+        "trailerVideo": "./media/escapement-rain/trailer.mp4",
+        "gallery": [
+          {
+            "rel": "reviews/s05_ui_gameplay.png",
+            "label": "实机战斗画面",
+            "tag": "GAMEPLAY",
+            "url": "./media/escapement-rain/reviews_s05_ui_gameplay.jpg",
+            "thumbUrl": "./thumbs/escapement-rain/reviews_s05_ui_gameplay.jpg"
+          },
+          {
+            "rel": "reviews/s05_ui_main_menu.png",
+            "label": "主菜单视觉",
+            "tag": "MAIN MENU",
+            "url": "./media/escapement-rain/reviews_s05_ui_main_menu.jpg",
+            "thumbUrl": "./thumbs/escapement-rain/reviews_s05_ui_main_menu.jpg"
+          },
+          {
+            "rel": "concept/master_keyframe.png",
+            "label": "主视觉概念图",
+            "tag": "KEY ART",
+            "url": "./media/escapement-rain/concept_master_keyframe.jpg",
+            "thumbUrl": "./thumbs/escapement-rain/concept_master_keyframe.jpg"
+          },
+          {
+            "rel": "reviews/final_showcase.png",
+            "label": "终审实机定格",
+            "tag": "SHOWCASE",
+            "url": "./media/escapement-rain/reviews_final_showcase.jpg",
+            "thumbUrl": "./thumbs/escapement-rain/reviews_final_showcase.jpg"
+          },
+          {
+            "rel": "reviews/s04_golden_shots.png",
+            "label": "场景八机位摄影",
+            "tag": "LEVEL ART",
+            "url": "./media/escapement-rain/reviews_s04_golden_shots.jpg",
+            "thumbUrl": "./thumbs/escapement-rain/reviews_s04_golden_shots.jpg"
+          },
+          {
+            "rel": "reviews/s06_vfx_burst.png",
+            "label": "实机战斗特效",
+            "tag": "VFX",
+            "url": "./media/escapement-rain/reviews_s06_vfx_burst.jpg",
+            "thumbUrl": "./thumbs/escapement-rain/reviews_s06_vfx_burst.jpg"
+          }
+        ]
+      },
+      "playUrl": "./games/escapement-rain/dist/",
+      "hasDist": true,
+      "s07Status": "approved",
+      "createdAt": "2026-12-20T13:59:43.502Z",
+      "updatedAt": "2026-12-21T10:57:22.180Z"
+    },
+    {
+      "slug": "orbital-outpost",
+      "folderName": "环星前哨-orbital-outpost",
+      "folderGroup": "cn-domestic",
+      "groupLabel": "纯国产",
+      "fullTitle": "环星前哨 · ORBITAL OUTPOST",
+      "titleCn": "环星前哨",
+      "titleEn": "ORBITAL OUTPOST",
+      "genreTag": "深空科幻",
+      "themeKey": "scifi",
+      "badge": "异星前哨 · 环状行星天幕",
+      "pitch": "外星球前哨停机坪暗红天幕之下，死守充能中的行星轨道发动机，迎战暴走勘探机械集群与深岩母机「碎星者」。",
+      "description": "外星球军事基地「环星前哨」的七号停机坪上，行星轨道发动机「擎天」正在为最后一次点火充能。被孢子侵蚀的勘探机械集群「掘潮」从南侧撕开的闸门涌入，目标是啃穿发动机。玩家在三层高差（台基 1.2m / 货运码头 1.8m / 检修栈桥 3.6m）与四条机动路线之间周旋，一边清除机械集群保护引擎完整度，一边把充能推进到 100%，最终击毁钻地而来的深岩母机「碎星者」，让光束射向环星。",
+      "setting": "外星球军事基地「环星前哨」· 七号停机坪（48m × 40m 竞技场） · 异星薄大气的暗红天幕：无直射恒星主光，环星反照与发动机等离子辉光构成全部照明；空气中飘散微光孢子，地表干燥多尘",
+      "accent": "#f05a3e",
+      "accentSoft": "#ff9070",
+      "secondary": "#4cd7f6",
+      "weapons": [
+        {
+          "slot": 1,
+          "name": "磁轨步枪「破晓」",
+          "nameEn": "Rail Rifle 'Daybreak'",
+          "role": "中远距精准 · 弱点贯穿",
+          "special": ""
+        },
+        {
+          "slot": 2,
+          "name": "等离子霰弹炮「熔炉」",
+          "nameEn": "Plasma Scatter 'Furnace'",
+          "role": "近中距爆发 · 群体压制",
+          "special": ""
+        },
+        {
+          "slot": 3,
+          "name": "热能切割刃「断岩」",
+          "nameEn": "Thermal Cutter 'Rockbreaker'",
+          "role": "近身斩杀 · 弹反与瘫痪",
+          "special": ""
+        }
+      ],
+      "enemies": [
+        {
+          "name": "钻探蛛「掘爪」",
+          "nameEn": "Drill Crawler",
+          "role": "高速集群近战",
+          "isBoss": false
+        },
+        {
+          "name": "测绘无人机「蜂标」",
+          "nameEn": "Survey Drone",
+          "role": "空中盘旋火力",
+          "isBoss": false
+        },
+        {
+          "name": "采掘重甲「岩甲」",
+          "nameEn": "Mining Hauler",
+          "role": "重甲精英推进",
+          "isBoss": false
+        },
+        {
+          "name": "深岩母机「碎星者」",
+          "nameEn": "Deepcore Mother Rig 'Starbreaker'",
+          "role": "多阶段终局 Boss",
+          "isBoss": true
+        }
+      ],
+      "bossName": "深岩母机「碎星者」",
+      "controls": [
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "label": "移动",
+          "description": "全向战术走位与掩体切换"
+        },
+        {
+          "keys": [
+            "鼠标"
+          ],
+          "label": "瞄准 / 视角",
+          "description": "点击画面锁定鼠标自由瞄准"
+        },
+        {
+          "keys": [
+            "左键"
+          ],
+          "label": "开火",
+          "description": "主副武器射击或部署装备"
+        },
+        {
+          "keys": [
+            "右键"
+          ],
+          "label": "精确瞄准 (ADS)",
+          "description": "收束散布或武器充能副功能"
+        },
+        {
+          "keys": [
+            "1",
+            "2",
+            "3"
+          ],
+          "label": "切换武装",
+          "description": "数字键或鼠标滚轮快速切枪"
+        },
+        {
+          "keys": [
+            "R"
+          ],
+          "label": "换弹",
+          "description": "补充弹匣 / 冷却散热"
+        },
+        {
+          "keys": [
+            "Shift"
+          ],
+          "label": "冲刺",
+          "description": "高速机动脱离火力压制"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "label": "跳跃",
+          "description": "跃上掩体与高台走廊"
+        },
+        {
+          "keys": [
+            "C / Ctrl"
+          ],
+          "label": "蹲伏 / 滑铲",
+          "description": "冲刺滑铲或低姿掩体射击"
+        },
+        {
+          "keys": [
+            "Q / E / F"
+          ],
+          "label": "战术技能 / 近战",
+          "description": "触发专属技能、交互或近战反制"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "label": "暂停 / 释放指针",
+          "description": "打开局内暂停菜单或释放鼠标"
+        }
+      ],
+      "techStack": {
+        "llm": "MiniMax M4",
+        "concept": "Seedream 5.5",
+        "model3d": "腾讯混元 3D",
+        "renderArch": "原生 WebGL2 3D",
+        "badges": [
+          "MiniMax M4",
+          "Seedream 5.5",
+          "腾讯混元 3D",
+          "原生 WebGL2 3D"
+        ]
+      },
+      "qa": {
+        "webgl2Verified": true,
+        "p95Ms": 27.9,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "media": {
+        "heroImage": "./media/orbital-outpost/reviews_s05_ui_gameplay.jpg",
+        "heroThumb": "./media/orbital-outpost/reviews_s05_ui_gameplay.jpg",
+        "cover": "./media/orbital-outpost/reviews_s05_ui_gameplay.jpg",
+        "coverThumb": "./thumbs/orbital-outpost/reviews_s05_ui_gameplay.jpg",
+        "keyArt": "./media/orbital-outpost/concept_master_keyframe.jpg",
+        "keyArtThumb": "./thumbs/orbital-outpost/concept_master_keyframe.jpg",
+        "trailerVideo": "./media/orbital-outpost/trailer.mp4",
+        "gallery": [
+          {
+            "rel": "reviews/s05_ui_gameplay.png",
+            "label": "实机战斗画面",
+            "tag": "GAMEPLAY",
+            "url": "./media/orbital-outpost/reviews_s05_ui_gameplay.jpg",
+            "thumbUrl": "./thumbs/orbital-outpost/reviews_s05_ui_gameplay.jpg"
+          },
+          {
+            "rel": "reviews/s05_ui_main_menu.png",
+            "label": "主菜单视觉",
+            "tag": "MAIN MENU",
+            "url": "./media/orbital-outpost/reviews_s05_ui_main_menu.jpg",
+            "thumbUrl": "./thumbs/orbital-outpost/reviews_s05_ui_main_menu.jpg"
+          },
+          {
+            "rel": "concept/master_keyframe.png",
+            "label": "主视觉概念图",
+            "tag": "KEY ART",
+            "url": "./media/orbital-outpost/concept_master_keyframe.jpg",
+            "thumbUrl": "./thumbs/orbital-outpost/concept_master_keyframe.jpg"
+          },
+          {
+            "rel": "reviews/final_showcase.png",
+            "label": "终审实机定格",
+            "tag": "SHOWCASE",
+            "url": "./media/orbital-outpost/reviews_final_showcase.jpg",
+            "thumbUrl": "./thumbs/orbital-outpost/reviews_final_showcase.jpg"
+          },
+          {
+            "rel": "reviews/s04_golden_shots.png",
+            "label": "场景八机位摄影",
+            "tag": "LEVEL ART",
+            "url": "./media/orbital-outpost/reviews_s04_golden_shots.jpg",
+            "thumbUrl": "./thumbs/orbital-outpost/reviews_s04_golden_shots.jpg"
+          },
+          {
+            "rel": "reviews/s06_vfx_burst.png",
+            "label": "实机战斗特效",
+            "tag": "VFX",
+            "url": "./media/orbital-outpost/reviews_s06_vfx_burst.jpg",
+            "thumbUrl": "./thumbs/orbital-outpost/reviews_s06_vfx_burst.jpg"
+          }
+        ]
+      },
+      "playUrl": "./games/orbital-outpost/dist/",
+      "hasDist": true,
+      "s07Status": "approved",
+      "createdAt": "2026-12-22T05:55:46.581Z",
+      "updatedAt": "2026-12-26T06:07:22.297Z"
+    },
+    {
+      "slug": "turbine-hold",
+      "folderName": "深井涡轮-turbine-hold",
+      "folderGroup": "cn-domestic",
+      "groupLabel": "纯国产",
+      "fullTitle": "深井涡轮 · TURBINE HOLD",
+      "titleCn": "深井涡轮",
+      "titleEn": "TURBINE HOLD",
+      "genreTag": "暴雨工业",
+      "themeKey": "industrial",
+      "badge": "深井阵地 · 蒸汽钠灯工业",
+      "pitch": "地下 240 米滴水蒸汽涡轮大厅：坚守高架控制平台，阻击焊蜂、爬壁机械猎犬与举盾哨兵机甲的窒息围攻。",
+      "description": "地下巨型涡轮大厅的夜班值守员：你要在一座被蒸汽、滴水与油污浸透的工业深渊里，独自守住南端高架控制平台与控制核心，阻击被篡改指令的设施安保机械——焊枪喷火的悬浮维修机在吊车钢梁间穿行，爬壁机械猎犬沿通风管与墙面突袭，举盾重装哨兵沿走道稳步压进，直到涡轮监工亲自登场。",
+      "setting": "地下 240 米深井式涡轮发电大厅（编号 TH-07），四面混凝土围合，顶部 16 米钢桁架与双桥式吊车 · 管道滴水、蒸汽弥漫、暖黄钠灯映照湿滑油污地面、浓雾中可见激光与金属火星",
+      "accent": "#f2a93b",
+      "accentSoft": "#ffd17a",
+      "secondary": "#40d0e0",
+      "weapons": [
+        {
+          "slot": 1,
+          "name": "MK-7「镇流」电弧铆钉步枪",
+          "nameEn": "MK-7 Ballast Arc-Rivet Rifle",
+          "role": "中距离持续压制，应对焊蜂与猎犬集群",
+          "special": "每第 12 发为「过热铆钉」：电弧过载，伤害 ×1.8 并可击穿哨兵正面护盾（护盾后伤害 60%）；连续 3 次命中弱点触发 0.6s 熔断硬直"
+        },
+        {
+          "slot": 2,
+          "name": "LP-9「穿雾」激光校准磁轨卡宾",
+          "nameEn": "LP-9 Fog-Cutter Laser-Sighted Rail Carbine",
+          "role": "远距离精确打击与破盾，专打哨兵冷却核心与焊蜂燃料罐",
+          "special": "扣住扳机 0.35s 蓄力后发射穿甲轨弹；全程投射一道穿透浓雾的青白引导激光（可被玩家当作瞄准线，也是本作招牌视觉）；对护盾伤害 ×2，可一击打断焊蜂推进器"
+        },
+        {
+          "slot": 3,
+          "name": "「熔裁」等离子割炬短刀",
+          "nameEn": "Melt-Cut Plasma Torch Blade",
+          "role": "贴身反制与处决，瘫痪机械关节",
+          "special": "命中机械关节造成 0.8s 瘫痪；对生命低于 25% 的猎犬与焊蜂触发处决；挥砍后 1.5s 内主武器换弹速度 +30%"
+        }
+      ],
+      "enemies": [
+        {
+          "name": "「焊蜂」悬浮维修机",
+          "nameEn": "Welder Hover Drone",
+          "role": "远程火力支援",
+          "isBoss": false
+        },
+        {
+          "name": "「管猎」爬壁机械猎犬",
+          "nameEn": "Duct-Crawler Hound",
+          "role": "高速集群突袭",
+          "isBoss": false
+        },
+        {
+          "name": "「闸卫」举盾重装哨兵机甲",
+          "nameEn": "Bulwark Shield Sentinel",
+          "role": "重装精英压制",
+          "isBoss": false
+        },
+        {
+          "name": "「涡轮监工」重装指挥机甲",
+          "nameEn": "Turbine Warden",
+          "role": "多阶段终局 Boss",
+          "isBoss": true
+        }
+      ],
+      "bossName": "「涡轮监工」重装指挥机甲",
+      "controls": [
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "label": "移动",
+          "description": "全向战术走位与掩体切换"
+        },
+        {
+          "keys": [
+            "鼠标"
+          ],
+          "label": "瞄准 / 视角",
+          "description": "点击画面锁定鼠标自由瞄准"
+        },
+        {
+          "keys": [
+            "左键"
+          ],
+          "label": "开火",
+          "description": "主副武器射击或部署装备"
+        },
+        {
+          "keys": [
+            "右键"
+          ],
+          "label": "精确瞄准 (ADS)",
+          "description": "收束散布或武器充能副功能"
+        },
+        {
+          "keys": [
+            "1",
+            "2",
+            "3"
+          ],
+          "label": "切换武装",
+          "description": "数字键或鼠标滚轮快速切枪"
+        },
+        {
+          "keys": [
+            "R"
+          ],
+          "label": "换弹",
+          "description": "补充弹匣 / 冷却散热"
+        },
+        {
+          "keys": [
+            "Shift"
+          ],
+          "label": "冲刺",
+          "description": "高速机动脱离火力压制"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "label": "跳跃",
+          "description": "跃上掩体与高台走廊"
+        },
+        {
+          "keys": [
+            "C / Ctrl"
+          ],
+          "label": "蹲伏 / 滑铲",
+          "description": "冲刺滑铲或低姿掩体射击"
+        },
+        {
+          "keys": [
+            "Q / E / F"
+          ],
+          "label": "战术技能 / 近战",
+          "description": "触发专属技能、交互或近战反制"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "label": "暂停 / 释放指针",
+          "description": "打开局内暂停菜单或释放鼠标"
+        }
+      ],
+      "techStack": {
+        "llm": "MiniMax M4",
+        "concept": "Seedream 5.5",
+        "model3d": "腾讯混元 3D",
+        "renderArch": "PBR Lookdev 渲染管线",
+        "badges": [
+          "MiniMax M4",
+          "Seedream 5.5",
+          "腾讯混元 3D",
+          "PBR Lookdev 渲染管线"
+        ]
+      },
+      "qa": {
+        "webgl2Verified": true,
+        "p95Ms": 27.8,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "media": {
+        "heroImage": "./media/turbine-hold/reviews_s05_ui_gameplay.jpg",
+        "heroThumb": "./media/turbine-hold/reviews_s05_ui_gameplay.jpg",
+        "cover": "./media/turbine-hold/reviews_s05_ui_gameplay.jpg",
+        "coverThumb": "./thumbs/turbine-hold/reviews_s05_ui_gameplay.jpg",
+        "keyArt": "./media/turbine-hold/concept_master_keyframe.jpg",
+        "keyArtThumb": "./thumbs/turbine-hold/concept_master_keyframe.jpg",
+        "trailerVideo": "./media/turbine-hold/trailer.mp4",
+        "gallery": [
+          {
+            "rel": "reviews/s05_ui_gameplay.png",
+            "label": "实机战斗画面",
+            "tag": "GAMEPLAY",
+            "url": "./media/turbine-hold/reviews_s05_ui_gameplay.jpg",
+            "thumbUrl": "./thumbs/turbine-hold/reviews_s05_ui_gameplay.jpg"
+          },
+          {
+            "rel": "reviews/s05_ui_main_menu.png",
+            "label": "主菜单视觉",
+            "tag": "MAIN MENU",
+            "url": "./media/turbine-hold/reviews_s05_ui_main_menu.jpg",
+            "thumbUrl": "./thumbs/turbine-hold/reviews_s05_ui_main_menu.jpg"
+          },
+          {
+            "rel": "concept/master_keyframe.png",
+            "label": "主视觉概念图",
+            "tag": "KEY ART",
+            "url": "./media/turbine-hold/concept_master_keyframe.jpg",
+            "thumbUrl": "./thumbs/turbine-hold/concept_master_keyframe.jpg"
+          },
+          {
+            "rel": "reviews/final_showcase.png",
+            "label": "终审实机定格",
+            "tag": "SHOWCASE",
+            "url": "./media/turbine-hold/reviews_final_showcase.jpg",
+            "thumbUrl": "./thumbs/turbine-hold/reviews_final_showcase.jpg"
+          },
+          {
+            "rel": "reviews/s04_golden_shots.png",
+            "label": "场景八机位摄影",
+            "tag": "LEVEL ART",
+            "url": "./media/turbine-hold/reviews_s04_golden_shots.jpg",
+            "thumbUrl": "./thumbs/turbine-hold/reviews_s04_golden_shots.jpg"
+          },
+          {
+            "rel": "reviews/s06_vfx_burst.png",
+            "label": "实机战斗特效",
+            "tag": "VFX",
+            "url": "./media/turbine-hold/reviews_s06_vfx_burst.jpg",
+            "thumbUrl": "./thumbs/turbine-hold/reviews_s06_vfx_burst.jpg"
+          }
+        ]
+      },
+      "playUrl": "./games/turbine-hold/dist/",
+      "hasDist": true,
+      "s07Status": "approved",
+      "createdAt": "2026-12-24T13:44:07.245Z",
+      "updatedAt": "2026-12-25T03:33:14.935Z"
+    },
+    {
+      "slug": "reactor-storm",
+      "folderName": "核堆暴雨-reactor-storm",
+      "folderGroup": "cn-domestic",
+      "groupLabel": "纯国产",
+      "fullTitle": "核堆暴雨 · REACTOR STORM",
+      "titleCn": "核堆暴雨",
+      "titleEn": "REACTOR STORM",
+      "genreTag": "暴雨工业",
+      "themeKey": "industrial",
+      "badge": "核堆防线 · 暴雨电弧硬核",
+      "pitch": "暴雨夜露天核电厂房警示红灯闪烁，最后一名值守工程师死守中央反应堆，击溃六波机械集群与三阶段熔毁统领。",
+      "description": "暴雨夜的露天核电厂房，警示红灯在雨幕中旋转。玩家是最后一名留守的检修工程师，必须守住中央核反应堆，在六波机械集群的围攻中撑到安全停堆。每一发子弹都要在湿亮的钢板上炸出火花，每一块装甲崩裂都要看得见断口与电弧。",
+      "setting": "",
+      "accent": "#38c7ff",
+      "accentSoft": "#8de2ff",
+      "secondary": "#ff4d4d",
+      "weapons": [
+        {
+          "slot": 1,
+          "name": "电弧线圈步枪「熔断」",
+          "nameEn": "ARC-9 COIL RIFLE",
+          "role": "双导轨电磁线圈枪管 + 裸露铜母线 + 碳黑枪身与安全黄警示条纹 + 青白电弧辉光",
+          "special": "过载蓄能"
+        },
+        {
+          "slot": 2,
+          "name": "熔断霰弹炮「破城」",
+          "nameEn": "BREACH-12 SHOTGUN",
+          "role": "粗短双管 + 外露弹仓 + 红热枪管 + 橘红枪口焰与黄铜弹壳",
+          "special": "破甲冲击"
+        },
+        {
+          "slot": 3,
+          "name": "高频等离子割刀「断路」",
+          "nameEn": "ARC-BLADE CUTTER",
+          "role": "工业切割刀造型 + 等离子青白刀身 + 橙色警示握柄 + 刀根散热鳍片",
+          "special": "断路斩"
+        }
+      ],
+      "enemies": [
+        {
+          "name": "拾荒爬行者",
+          "nameEn": "SCRAP CRAWLER",
+          "role": "成群贴地突进的近战单位，负责撕开防线并啃咬反应堆基座",
+          "isBoss": false
+        },
+        {
+          "name": "铆钉突击兵",
+          "nameEn": "RIVET TROOPER",
+          "role": "中距离火力单位，寻找掩体并以三连点射压制玩家",
+          "isBoss": false
+        },
+        {
+          "name": "电弧蜂",
+          "nameEn": "ARC WASP",
+          "role": "空中骚扰单位，盘旋后俯冲放电，优先攻击玩家",
+          "isBoss": false
+        },
+        {
+          "name": "壁垒重装",
+          "nameEn": "BULWARK",
+          "role": "正面防盾重装精英，直线推进并掩护友军，威胁反应堆结构",
+          "isBoss": false
+        },
+        {
+          "name": "熔毁统领",
+          "nameEn": "MELTDOWN OVERSEER",
+          "role": "终局 Boss，三阶段重装掘进机，目标是摧毁反应堆",
+          "isBoss": true
+        }
+      ],
+      "bossName": "熔毁统领",
+      "controls": [
+        {
+          "keys": [
+            "W",
+            "A",
+            "S",
+            "D"
+          ],
+          "label": "移动",
+          "description": "全向战术走位与掩体切换"
+        },
+        {
+          "keys": [
+            "鼠标"
+          ],
+          "label": "瞄准 / 视角",
+          "description": "点击画面锁定鼠标自由瞄准"
+        },
+        {
+          "keys": [
+            "左键"
+          ],
+          "label": "开火",
+          "description": "主副武器射击或部署装备"
+        },
+        {
+          "keys": [
+            "右键"
+          ],
+          "label": "精确瞄准 (ADS)",
+          "description": "收束散布或武器充能副功能"
+        },
+        {
+          "keys": [
+            "1",
+            "2",
+            "3"
+          ],
+          "label": "切换武装",
+          "description": "数字键或鼠标滚轮快速切枪"
+        },
+        {
+          "keys": [
+            "R"
+          ],
+          "label": "换弹",
+          "description": "补充弹匣 / 冷却散热"
+        },
+        {
+          "keys": [
+            "Shift"
+          ],
+          "label": "冲刺",
+          "description": "高速机动脱离火力压制"
+        },
+        {
+          "keys": [
+            "Space"
+          ],
+          "label": "跳跃",
+          "description": "跃上掩体与高台走廊"
+        },
+        {
+          "keys": [
+            "C / Ctrl"
+          ],
+          "label": "蹲伏 / 滑铲",
+          "description": "冲刺滑铲或低姿掩体射击"
+        },
+        {
+          "keys": [
+            "Q / E / F"
+          ],
+          "label": "战术技能 / 近战",
+          "description": "触发专属技能、交互或近战反制"
+        },
+        {
+          "keys": [
+            "Esc"
+          ],
+          "label": "暂停 / 释放指针",
+          "description": "打开局内暂停菜单或释放鼠标"
+        }
+      ],
+      "techStack": {
+        "llm": "MiniMax M4",
+        "concept": "MiniMax H3",
+        "model3d": "腾讯混元 3D",
+        "renderArch": "PBR Lookdev 渲染管线",
+        "badges": [
+          "MiniMax M4",
+          "MiniMax H3",
+          "腾讯混元 3D",
+          "PBR Lookdev 渲染管线"
+        ]
+      },
+      "qa": {
+        "webgl2Verified": true,
+        "p95Ms": 47.8,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "media": {
+        "heroImage": "./media/reactor-storm/reviews_s05_ui_gameplay.jpg",
+        "heroThumb": "./media/reactor-storm/reviews_s05_ui_gameplay.jpg",
+        "cover": "./media/reactor-storm/reviews_s05_ui_gameplay.jpg",
+        "coverThumb": "./thumbs/reactor-storm/reviews_s05_ui_gameplay.jpg",
+        "keyArt": "./media/reactor-storm/concept_master_keyframe.jpg",
+        "keyArtThumb": "./thumbs/reactor-storm/concept_master_keyframe.jpg",
+        "trailerVideo": "./media/reactor-storm/trailer.mp4",
+        "gallery": [
+          {
+            "rel": "reviews/s05_ui_gameplay.png",
+            "label": "实机战斗画面",
+            "tag": "GAMEPLAY",
+            "url": "./media/reactor-storm/reviews_s05_ui_gameplay.jpg",
+            "thumbUrl": "./thumbs/reactor-storm/reviews_s05_ui_gameplay.jpg"
+          },
+          {
+            "rel": "reviews/s05_ui_main_menu.png",
+            "label": "主菜单视觉",
+            "tag": "MAIN MENU",
+            "url": "./media/reactor-storm/reviews_s05_ui_main_menu.jpg",
+            "thumbUrl": "./thumbs/reactor-storm/reviews_s05_ui_main_menu.jpg"
+          },
+          {
+            "rel": "concept/master_keyframe.png",
+            "label": "主视觉概念图",
+            "tag": "KEY ART",
+            "url": "./media/reactor-storm/concept_master_keyframe.jpg",
+            "thumbUrl": "./thumbs/reactor-storm/concept_master_keyframe.jpg"
+          },
+          {
+            "rel": "reviews/final_showcase.png",
+            "label": "终审实机定格",
+            "tag": "SHOWCASE",
+            "url": "./media/reactor-storm/reviews_final_showcase.jpg",
+            "thumbUrl": "./thumbs/reactor-storm/reviews_final_showcase.jpg"
+          },
+          {
+            "rel": "reviews/s04_golden_shots.png",
+            "label": "场景八机位摄影",
+            "tag": "LEVEL ART",
+            "url": "./media/reactor-storm/reviews_s04_golden_shots.jpg",
+            "thumbUrl": "./thumbs/reactor-storm/reviews_s04_golden_shots.jpg"
+          },
+          {
+            "rel": "reviews/s06_vfx_burst.png",
+            "label": "实机战斗特效",
+            "tag": "VFX",
+            "url": "./media/reactor-storm/reviews_s06_vfx_burst.jpg",
+            "thumbUrl": "./thumbs/reactor-storm/reviews_s06_vfx_burst.jpg"
+          }
+        ]
+      },
+      "playUrl": "./games/reactor-storm/dist/",
+      "hasDist": true,
+      "s07Status": "approved",
+      "createdAt": "2026-12-20T11:27:06.823Z",
+      "updatedAt": "2026-12-21T10:57:29.451Z"
+    }
+  ]
+}
