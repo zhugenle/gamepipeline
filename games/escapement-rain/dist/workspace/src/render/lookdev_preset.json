@@ -1,0 +1,71 @@
+{
+  "schema": "prism-lookdev/parameters/v2",
+  "effects": {
+    "grade": {
+      "exposure": { "enabled": true, "ev": 0, "mapping": "filmic" },
+      "grade": { "enabled": true, "warmth": 0, "contrast": 1.12, "saturation": 1.06 },
+      "bloom": { "enabled": true, "strength": 0.26, "threshold": 1.45, "radius": 0.78 },
+      "lighting": {
+        "enabled": true,
+        "key": 4.4,
+        "fill": 2.2,
+        "sky": 2.9,
+        "azimuth": -24,
+        "elevation": 58,
+        "keyColor": "#b8e4ff",
+        "fillColor": "#ffd18a",
+        "skyColor": "#c5f3ff"
+      },
+      "contact": { "enabled": true, "strength": 0.9, "blur": 2.2, "reach": 0.8 },
+      "rim": { "enabled": true, "color": "#ffd782", "intensity": 0.3, "power": 3.6, "angle": -133 },
+      "fog": { "enabled": true, "density": 0.03, "near": 8.5, "height": 6, "falloff": 0.1, "color": "#6c8eb0", "scatter": 0.18 },
+      "vignette": { "enabled": true, "amount": 0.3, "onset": 0.24, "softness": 0.8 },
+      "grain": { "enabled": true, "amount": 0.02, "size": 1, "speed": 12, "seed": 151 }
+    },
+    "weather": {
+      "wet": { "enabled": true, "moisture": 0.64, "coverage": 0.57, "roughness": 0.07 },
+      "rain": { "enabled": true, "density": 0.9, "speed": 13, "angle": 10, "width": 1.2, "trail": 1.3, "brightness": 1.5, "splash": 1.1 },
+      "ripple": { "enabled": true, "frequency": 0.9, "radius": 0.4, "decay": 0.85 },
+      "snow": { "enabled": false, "density": 0.62, "size": 1.25, "speed": 0.85, "drift": 0.85 },
+      "snowpack": { "enabled": false, "coverage": 0.7, "depth": 0.3, "slope": 0.59, "sparkle": 1.4 },
+      "sand": { "enabled": false, "density": 0.55, "speed": 7, "direction": 15, "gust": 0.65, "lift": 3.5, "grains": 0.6 }
+    },
+    "climate": {
+      "dome": { "enabled": true, "period": "night", "zenith": "#35698c", "horizon": "#7fb4d6", "tint": 0 },
+      "sun": { "enabled": false, "azimuth": -62, "elevation": 18, "radius": 1.5, "glow": 1, "warmth": 0.4, "intensity": 0.35 },
+      "moon": { "enabled": true, "azimuth": 18, "elevation": 58, "radius": 2.2, "phase": 0.5, "halo": 1.1 },
+      "stars": { "enabled": false, "density": 0.5, "brightness": 1.2, "twinkle": 0.35, "size": 0.5, "glow": 0.5 },
+      "sky": { "enabled": true, "amount": 0.75, "rate": 0.6 },
+      "shade": { "enabled": true, "coverage": 0.55, "scale": 30, "softness": 0.12 },
+      "overcast": { "enabled": true, "density": 0.55, "brightness": 0.55 },
+      "wind": { "enabled": true, "angle": 8, "speed": 4.2, "gust": 0.5 }
+    },
+    "medium": {
+      "shaft": { "enabled": true, "strength": 0.32, "width": 0.5, "decay": 1.2 },
+      "motes": { "enabled": true, "count": 1600, "size": 1.25, "drift": 0.6 },
+      "mist": { "enabled": true, "height": 0.8, "density": 0.2, "flow": 0.7 }
+    },
+    "detail": {
+      "grain": { "enabled": true, "scale": 1.45, "amplitude": 0.92 },
+      "wear": { "enabled": true, "width": 0.015, "coverage": 0.56 },
+      "caustic": { "enabled": false, "scale": 1.15, "speed": 1, "strength": 3.6, "glint": 1, "scattering": 1 },
+      "deposit": { "enabled": false, "kind": "moss", "angle": 28, "coverage": 0.58, "humidity": 0.82 },
+      "bevel": { "enabled": true, "width": 0.003, "strength": 1, "angle": 38 }
+    },
+    "optics": {
+      "spill": { "enabled": true, "color": "#62f5e0", "radius": 5.8, "intensity": 0.9 },
+      "flare": { "enabled": true, "brightness": 0.7, "size": 1.2, "fade": 0.45 },
+      "streak": { "enabled": true, "length": 0.7, "width": 0.006, "threshold": 1.5 },
+      "dirt": { "enabled": true, "scale": 1.15, "intensity": 1.5 }
+    },
+    "screen": {
+      "ao": { "enabled": true, "radius": 0.65, "intensity": 1.32, "samples": 5, "denoise": 0.94 },
+      "ssr": { "enabled": true, "steps": 72, "distance": 18, "thickness": 0.24, "edge": 0.09, "cutoff": 0.52 }
+    },
+    "lens": {
+      "dof": { "enabled": false, "mode": "manual", "target": "near", "distance": 16.45, "width": 10, "radius": 11.5 },
+      "adapt": { "enabled": true, "minEV": -1, "maxEV": 0.6, "compensation": 0, "bright": 0.4, "dark": 0.8 },
+      "heat": { "enabled": false, "offset": 4, "speed": 1, "scale": 0.6, "falloff": 1.5, "source": "core" }
+    }
+  }
+}

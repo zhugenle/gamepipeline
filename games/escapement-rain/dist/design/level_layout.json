@@ -1,0 +1,331 @@
+{
+  "schema": "action-fps-pipeline/design/level-layout/v1",
+  "step": "S01",
+  "name": "机芯竞技场 · 陀飞轮大厅",
+  "units": "meter",
+  "up_axis": "Y",
+  "axes": { "x": "东(+)/西(-)", "z": "南(+)/北(-)", "y": "上(+)" },
+  "bounds": [-28, -28, 28, 28],
+  "floor": 0,
+  "grid_module_m": 8,
+  "tier_height_m": 3.6,
+  "wall_height_m": 9.6,
+  "wall_visual_height_m": 15.5,
+  "playable_interior_half_extent_m": 26.6,
+  "max_open_span_m": 8.5,
+  "max_open_span_rule": "任意方向上无掩体 / 立柱 / 平台 / 拱门投影打断的最大空地跨度必须 <= 9.5m（硬红线），本布局规划值 8.5m；S04 以 createCoverageProbe 实测 8 机位裸地占比 < 18% 为最终判定",
+  "compatibility": {
+    "contract": "bounds = [-28, -28, 28, 28]、floor = 0、平台甲板高度 3.6 / 7.2m，与既有 collision.glb 的竞技场米制范围完全一致",
+    "required_invariants": ["bounds", "floor", "max_open_span_m <= 9.5", "routes >= 3", "platforms >= 2 层高差"],
+    "s03_reconciliation": "S03 复用既有 collision.glb 前必须逐项核对本布局的平台甲板高度、坡道端点与掩体占位；若碰撞体与本布局偏差 > 0.5m，以本布局为准重建碰撞体或调整渲染布景，不得静默错位"
+  },
+  "collision_audit": {
+    "source": "projects/fps-minimax-m4-test/assets/models/collision.glb（只读核对，72144 bytes，15 个节点）",
+    "existing_nodes": [
+      { "node": "col_floor_baseplate", "world_min": [-29, -0.5, -29], "world_max": [29, 0, 29] },
+      { "node": "col_wall_north", "world_min": [-29, 0, -29], "world_max": [29, 12, -28] },
+      { "node": "col_wall_south", "world_min": [-29, 0, 28], "world_max": [29, 12, 29] },
+      { "node": "col_wall_west", "world_min": [-29, 0, -28], "world_max": [-28, 12, 28] },
+      { "node": "col_wall_east", "world_min": [28, 0, -28], "world_max": [29, 12, 28] },
+      { "node": "col_occ_p1", "world_min": [-22, 2.4, -10], "world_max": [-14, 3.6, -2] },
+      { "node": "col_occ_p2", "world_min": [14, 2.4, 2], "world_max": [22, 3.6, 10] },
+      { "node": "col_occ_p3", "world_min": [-21, 6.2, -22], "world_max": [-15, 7.2, -16] },
+      { "node": "col_occ_p4", "world_min": [15, 6.2, -11], "world_max": [21, 7.2, -5] },
+      { "node": "col_occ_tourbillon", "world_min": [-3.2, 0, -3.2], "world_max": [3.2, 7.5, 3.2] },
+      { "node": "col_occ_crown_gate", "world_min": [-5, 0, -27], "world_max": [5, 8, -25] },
+      { "node": "col_occ_wall_n", "world_min": [-28, 0, -28], "world_max": [28, 9.6, -26.6] },
+      { "node": "col_occ_wall_s", "world_min": [-28, 0, 26.6], "world_max": [28, 9.6, 28] },
+      { "node": "col_occ_wall_w", "world_min": [-28, 0, -28], "world_max": [-26.6, 9.6, 28] },
+      { "node": "col_occ_wall_e", "world_min": [26.6, 0, -28], "world_max": [28, 9.6, 28] }
+    ],
+    "aligned_invariants": ["floor 顶面 y = 0", "P1/P2 甲板 3.6m、底面 2.4m、8×8 占地", "P3/P4 甲板 7.2m、底面 6.2m、6×6 占地", "陀飞轮碰撞核 ±3.2m、高 7.5m", "表冠闸门 10×8×2m", "内墙 26.6-28m、高 9.6m"],
+    "missing_colliders": [
+      "三条坡道 RP1 / RP2 / RP3（当前 collision.glb 完全无坡道碰撞）",
+      "全部掩体簇 K1-K13（棱镜 / 珐琅 / 信标 / 蒸汽灯）",
+      "西平台台阶立柱与四角支撑立柱",
+      "四座发条肋拱门（若做成落地拱门）"
+    ],
+    "s03_action": "复用既有碰撞壳体，但必须按本布局补建坡道、掩体、立柱与拱门碰撞体；补建后重新核对 walkable_deck_heights_m 与 cover_heights_m"
+  },
+  "macro_layer": {
+    "perimeter_walls": {
+      "asset_id": "arch_watch_case_wall",
+      "module_width_m": 8.88,
+      "module_height_m": 15.5,
+      "module_depth_m": 1.61,
+      "modules_per_side": 6,
+      "placement": "四面沿 bounds 内沿连续排布，墙体中心线位于 ±27.4m（内表面 26.6m），6 × 8.88 = 53.28m 恰好覆盖 53.2m 内周长",
+      "note": "墙体上沿带夹板横梁与齿轨檐口；视觉墙高 15.5m 高于碰撞墙 9.6m，玩家最高可达 9.0m（P4 甲板 7.2 + 1.8），碰撞高度足够"
+    },
+    "overhead": [
+      { "id": "macro_dome", "asset_id": "arch_broken_crystal_dome", "position": [0, 15.5, 0], "size": [56.3, 5.03, 56.3], "note": "巨型破碎水晶穹顶坐落在表壳墙顶（顶面 20.5m），雨水与冷天光入口" },
+      { "id": "arch_main_s", "asset_id": "arch_mainspring_rib_arch", "variant": "gateway_arch", "position": [0, 0, 12], "rotation_y": 0, "size": [10.7, 7.85, 2.3], "note": "南主道发条肋拱门，跨越中路并框住中央陀飞轮" },
+      { "id": "arch_main_n", "asset_id": "arch_mainspring_rib_arch", "variant": "gateway_arch", "position": [0, 0, -11], "rotation_y": 0, "size": [10.7, 7.85, 2.3], "note": "北主道发条肋拱门，Boss 登场轴线门户" },
+      { "id": "arch_east", "asset_id": "arch_mainspring_rib_arch", "variant": "gateway_arch", "position": [8.6, 0, -3], "rotation_y": 90, "size": [10.7, 7.85, 2.3], "note": "东走廊拱门，10.7m 跨度恰好填满陀飞轮与 P2 之间 10.8m 的通道" },
+      { "id": "arch_west", "asset_id": "arch_mainspring_rib_arch", "variant": "gateway_arch", "position": [-8.6, 0, 3], "rotation_y": 90, "size": [10.7, 7.85, 2.3], "note": "西走廊拱门，填满陀飞轮与 P1 之间通道" }
+    ],
+    "floor": {
+      "asset_id": "arch_floor_plate_grate",
+      "tile_m": [8, 0.464, 8],
+      "tiles_per_side": 7,
+      "instances": 49,
+      "note": "8m 模数湿磨黄铜底板 + 局部铸铁格栅，顶面对齐 y = 0；格缝与水洼构成微观地表细节"
+    }
+  },
+  "landmarks": [
+    { "id": "landmark_tourbillon", "asset_id": "hero_landmark_tourbillon_carriage", "position": [0, 0, 0], "asset_scale": 0.82, "envelope_m": [6.41, 7.05, 5.78], "footprint_radius_m": 3.2, "height_m": 7.05, "rotation_y": 0, "role": "中央陀飞轮框架：全场最高光源与最终目标，缓慢自转；缩放 0.82 使视觉外包络与碰撞核 ±3.2m 完全对齐" },
+    { "id": "landmark_crown_gate", "asset_id": "arch_crown_gate", "position": [0, 4, -26], "asset_scale": 1.0, "envelope_m": [9.12, 8.26, 2.97], "rotation_y": 0, "role": "北侧表冠闸门，蜂巢裂口与 Boss 登场通道" },
+    { "id": "landmark_fallen_hand", "asset_id": "arch_fallen_hand_bridge", "position": [12, 1.8, 15.2], "asset_scale": 0.68, "rotation_y": 53.1, "role": "坠落时针形成的斜向坡道桥（即 RP1）" }
+  ],
+  "platforms": [
+    { "id": "P1", "name": "西摆轮平台", "tier": 1, "asset_id": "arch_giant_gear_platform", "asset_scale": 0.66, "center": [-18, 2.925, -6], "size": [8, 1.35, 8], "deck_y": 3.6, "underside_y": 2.4, "collision_box": { "min": [-22, 2.4, -10], "max": [-14, 3.6, -2] }, "note": "下方为可通行的遮蔽室内区（Z1），四角由轴承立柱支撑" },
+    { "id": "P2", "name": "东摆轮平台", "tier": 1, "asset_id": "arch_giant_gear_platform", "asset_scale": 0.66, "center": [18, 2.925, 6], "size": [8, 1.35, 8], "deck_y": 3.6, "underside_y": 2.4, "collision_box": { "min": [14, 2.4, 2], "max": [22, 3.6, 10] }, "note": "下方为可通行的遮蔽室内区（Z2），落针桥由此登顶" },
+    { "id": "P3", "name": "西北游丝高台", "tier": 2, "asset_id": "arch_giant_gear_platform", "asset_scale": 0.495, "center": [-18, 6.695, -19], "size": [6, 1.01, 6], "deck_y": 7.2, "underside_y": 6.2, "collision_box": { "min": [-21, 6.2, -22], "max": [-15, 7.2, -16] }, "note": "俯瞰北闸与 Boss 轴线的制高点" },
+    { "id": "P4", "name": "东北游丝高台", "tier": 2, "asset_id": "arch_giant_gear_platform", "asset_scale": 0.495, "center": [18, 6.695, -8], "size": [6, 1.01, 6], "deck_y": 7.2, "underside_y": 6.2, "collision_box": { "min": [15, 6.2, -11], "max": [21, 7.2, -5] }, "note": "俯瞰中央环廊与东北掩体簇" }
+  ],
+  "ramps": [
+    { "id": "RP1", "name": "落针桥坡道（时针）", "asset_id": "arch_fallen_hand_bridge", "start": [9.0, 0, 20.4], "end": [15.0, 3.6, 10.0], "width_m": 2.86, "length_m": 12.53, "run_m": 12.0, "rise_m": 3.6, "slope_deg": 16.7, "asset_scale": 0.68, "connects": ["ground", "P2"], "note": "原生资产自带 16.8° 倾角（18.39m 长 / 5.32m 高），等比缩放 0.68 后恰为 3.6m 落差与 12.0m 水平投影" },
+    { "id": "RP2", "name": "西北游丝肋拱坡道", "asset_id": "arch_mainspring_rib_arch", "variant": "walkable_ramp", "start": [-18, 3.6, -10], "end": [-18, 7.2, -16], "width_m": 2.3, "length_m": 7.0, "run_m": 6.0, "rise_m": 3.6, "slope_deg": 31.0, "asset_scale": 0.654, "connects": ["P1", "P3"], "note": "P1 与 P3 之间仅 6m 空隙，坡度 31°（< 45° 可行走上限）；S03 需确认该变体为可行走直肋并补建坡道碰撞" },
+    { "id": "RP3", "name": "东北游丝肋拱坡道", "asset_id": "arch_mainspring_rib_arch", "variant": "walkable_ramp", "start": [18, 3.6, 2], "end": [18, 7.2, -5], "width_m": 2.3, "length_m": 7.87, "run_m": 7.0, "rise_m": 3.6, "slope_deg": 27.2, "asset_scale": 0.735, "connects": ["P2", "P4"], "note": "P2 与 P4 之间 7m 空隙，坡度 27.2°" }
+  ],
+  "vertical_mobility": [
+    "地面 → P2：落针桥坡道 RP1（16.7°）",
+    "地面 → P1：两级轴承立柱台阶（1.2m + 2.4m）+ 攀爬（mantle 上限 1.25m）",
+    "P1 → P3：西北游丝肋拱坡道 RP2",
+    "P2 → P4：东北游丝肋拱坡道 RP3",
+    "高台 → 地面：直接跃下，无坠落伤害"
+  ],
+  "routes": [
+    { "id": "R1", "name": "中路 · 擒纵大道", "type": "ground_main", "length_m": 50, "waypoints": [[0, 0, 24.5], [0, 0, 17.5], [0, 0, 9], [-6.8, 0, 5.8], [-6.8, 0, 0], [-6.8, 0, -6.6], [0, 0, -9], [-1.9, 0, -13.2], [-1.2, 0, -16], [0, 0, -22]], "risk": "正面火力与 Boss 登场轴线", "cover_density": "中" },
+    { "id": "R2", "name": "西路 · 发条回廊", "type": "ground_flank", "length_m": 66, "waypoints": [[0, 0, 24.5], [-8.5, 0, 19.4], [-16, 0, 15.5], [-16.2, 0, 7], [-16.6, 0, 0.5], [-16.6, 0, -6], [-16.6, 0, -10.5], [-14.6, 0, -16.2], [-7, 0, -20], [-2.0, 0, -19.2], [0, 0, -22]], "risk": "绕后包抄线，经 P1 平台下方遮蔽区与 RP2 坡道下方", "cover_density": "高" },
+    { "id": "R3", "name": "东路 · 游丝栈道", "type": "elevated_flank", "length_m": 74, "waypoints": [[0, 0, 24.5], [7, 0, 20], [9, 0, 20.4], [15, 3.6, 10], [18, 3.6, 6], [18, 3.6, 2], [18, 7.2, -5], [18, 7.2, -8], [16.5, 0, -13.0], [15, 0, -19.5], [9.5, 0, -23.5], [0, 0, -23]], "risk": "高台暴露但视野最好，最后一段自 P4 跃下切入 Boss 侧翼", "cover_density": "中" },
+    { "id": "R4", "name": "内圈 · 摆轮环线", "type": "ring_maneuver", "length_m": 52, "waypoints": [[-6.5, 0, 6.5], [-6.5, 0, -6.5], [6.5, 0, -6.5], [6.5, 0, 6.5]], "closed": true, "risk": "近战周旋与折光链光路利用区，被 Boss 冲击波覆盖", "cover_density": "中（依赖中央地标与环廊掩体）" },
+    { "id": "R5", "name": "西北高台线", "type": "elevated_flank", "length_m": 62, "waypoints": [[0, 0, 24.5], [-15.5, 0, 12.5], [-18.4, 0, 1.6], [-18.4, 1.2, 0.7], [-18.4, 2.4, -1.1], [-18.4, 3.6, -2.5], [-18, 3.6, -10], [-18, 7.2, -16], [-18, 7.2, -19], [-12, 0, -20], [-7.5, 0, -19.4], [-2.0, 0, -19.2], [0, 0, -22]], "risk": "经台阶立柱登 P1 再上 P3，制高点但撤离路线单一", "cover_density": "中" }
+  ],
+  "cover_clusters": [
+    { "id": "K1", "name": "南门入口簇", "center": [0, 0, 16], "items": [
+      { "asset_id": "prop_enamel_full_cover", "position": [-2.6, 0, 15.2], "rotation_y": 0, "cover_type": "full_2.2m", "footprint_m": [1.87, 1.39] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [2.8, 0, 16.4], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_steam_lamp", "position": [-1.8, 0, 13.6], "rotation_y": 0, "cover_type": "light_source", "footprint_m": [1.14, 1.05] }
+    ] },
+    { "id": "K2", "name": "西南簇", "center": [-13, 0, 11], "items": [
+      { "asset_id": "prop_prism_cover_cluster", "position": [-13.5, 0, 11.5], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_enamel_full_cover", "position": [-10.2, 0, 8.8], "rotation_y": 90, "cover_type": "full_2.2m", "footprint_m": [1.39, 1.87] },
+      { "asset_id": "prop_micro_fasteners_pack", "position": [-12, 0, 9.5], "rotation_y": 0, "cover_type": "micro_detail", "scatter_radius_m": 3 }
+    ] },
+    { "id": "K3", "name": "东南簇", "center": [13, 0, 13], "items": [
+      { "asset_id": "prop_enamel_full_cover", "position": [12.5, 0, 13], "rotation_y": 0, "cover_type": "full_2.2m", "footprint_m": [1.87, 1.39] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [15.6, 0, 11], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_steam_lamp", "position": [14, 0, 15.5], "rotation_y": 0, "cover_type": "light_source", "footprint_m": [1.14, 1.05] }
+    ] },
+    { "id": "K4", "name": "西平台下簇（室内区 Z1）", "center": [-18, 0, -6], "items": [
+      { "asset_id": "arch_bearing_pillar", "position": [-21.5, 0, -9.5], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 2.4 },
+      { "asset_id": "arch_bearing_pillar", "position": [-14.5, 0, -9.5], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 2.4 },
+      { "asset_id": "arch_bearing_pillar", "position": [-21.5, 0, -2.5], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 2.4 },
+      { "asset_id": "arch_bearing_pillar", "position": [-14.5, 0, -2.5], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 2.4 },
+      { "asset_id": "prop_prism_cover_cluster", "position": [-19.6, 0, -6], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_enamel_full_cover", "position": [-15.2, 0, -5.2], "rotation_y": 90, "cover_type": "full_2.2m", "footprint_m": [1.39, 1.87] }
+    ] },
+    { "id": "K5", "name": "东平台下簇（室内区 Z2）", "center": [18, 0, 6], "items": [
+      { "asset_id": "arch_bearing_pillar", "position": [14.5, 0, 2.5], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 2.4 },
+      { "asset_id": "arch_bearing_pillar", "position": [21.5, 0, 2.5], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 2.4 },
+      { "asset_id": "arch_bearing_pillar", "position": [14.5, 0, 9.5], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 2.4 },
+      { "asset_id": "arch_bearing_pillar", "position": [21.5, 0, 9.5], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 2.4 },
+      { "asset_id": "prop_prism_cover_cluster", "position": [19.6, 0, 6], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_enamel_full_cover", "position": [15.4, 0, 8.6], "rotation_y": 0, "cover_type": "full_2.2m", "footprint_m": [1.87, 1.39] }
+    ] },
+    { "id": "K6", "name": "西北簇", "center": [-11, 0, -16], "items": [
+      { "asset_id": "prop_prism_cover_cluster", "position": [-11.5, 0, -15.5], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_escapement_beacon", "position": [-13.5, 0, -18.5], "rotation_y": 0, "cover_type": "full_2.6m", "footprint_m": [1.8, 1.25] },
+      { "asset_id": "prop_steam_lamp", "position": [-8.5, 0, -13], "rotation_y": 0, "cover_type": "light_source", "footprint_m": [1.14, 1.05] }
+    ] },
+    { "id": "K7", "name": "东北簇", "center": [11, 0, -15], "items": [
+      { "asset_id": "prop_enamel_full_cover", "position": [10.5, 0, -14.5], "rotation_y": 90, "cover_type": "full_2.2m", "footprint_m": [1.39, 1.87] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [13, 0, -17.5], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_escapement_beacon", "position": [8, 0, -19], "rotation_y": 0, "cover_type": "full_2.6m", "footprint_m": [1.8, 1.25] }
+    ] },
+    { "id": "K8", "name": "北闸前簇（Boss 前场）", "center": [0, 0, -16], "items": [
+      { "asset_id": "prop_enamel_full_cover", "position": [0, 0, -13.2], "rotation_y": 0, "cover_type": "full_2.2m", "footprint_m": [1.87, 1.39] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [-3.2, 0, -15.5], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [3.4, 0, -16.4], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [-4.5, 0, -21.5], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [4.5, 0, -21.5], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] }
+    ] },
+    { "id": "K9", "name": "南侧两翼填充", "center": [0, 0, 21], "items": [
+      { "asset_id": "prop_prism_cover_cluster", "position": [-9, 0, 21], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_enamel_full_cover", "position": [10.5, 0, 22.5], "rotation_y": 0, "cover_type": "full_2.2m", "footprint_m": [1.87, 1.39] }
+    ] },
+    { "id": "K10", "name": "四角支撑簇", "center": [0, 0, 0], "items": [
+      { "asset_id": "arch_bearing_pillar", "position": [-21, 0, -23], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 15.5 },
+      { "asset_id": "arch_bearing_pillar", "position": [21, 0, -23], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 15.5 },
+      { "asset_id": "arch_bearing_pillar", "position": [-21, 0, 23], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 15.5 },
+      { "asset_id": "arch_bearing_pillar", "position": [21, 0, 23], "rotation_y": 0, "cover_type": "full_pillar", "target_height_m": 15.5 },
+      { "asset_id": "prop_micro_fasteners_pack", "position": [-20, 0, -22], "rotation_y": 0, "cover_type": "micro_detail", "scatter_radius_m": 2.5 },
+      { "asset_id": "prop_micro_fasteners_pack", "position": [20, 0, 22], "rotation_y": 0, "cover_type": "micro_detail", "scatter_radius_m": 2.5 }
+    ] },
+    { "id": "K11", "name": "中段断点簇", "center": [0, 0, 2], "items": [
+      { "asset_id": "prop_prism_cover_cluster", "position": [-11.5, 0, 4], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [-7.5, 0, 14.5], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_enamel_full_cover", "position": [11.5, 0, -1.5], "rotation_y": 90, "cover_type": "full_2.2m", "footprint_m": [1.39, 1.87] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [7, 0, 12.5], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] }
+    ] },
+    { "id": "K12", "name": "中央环廊簇", "center": [0, 0, 0], "items": [
+      { "asset_id": "prop_prism_cover_cluster", "position": [4.6, 0, 4.6], "rotation_y": 45, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_enamel_full_cover", "position": [-4.8, 0, -4.8], "rotation_y": 45, "cover_type": "full_2.2m", "footprint_m": [1.87, 1.39] },
+      { "asset_id": "prop_micro_fasteners_pack", "position": [4.4, 0, 1.6], "rotation_y": 0, "cover_type": "micro_detail", "scatter_radius_m": 2 },
+      { "asset_id": "prop_micro_fasteners_pack", "position": [-5, 0, 5], "rotation_y": 0, "cover_type": "micro_detail", "scatter_radius_m": 2 }
+    ] },
+    { "id": "K13", "name": "西平台台阶簇（攀爬入口）", "center": [-18.4, 0, -0.2], "items": [
+      { "asset_id": "arch_bearing_pillar", "position": [-18.4, 0, 0.7], "rotation_y": 0, "cover_type": "step_1.2m", "target_height_m": 1.2 },
+      { "asset_id": "arch_bearing_pillar", "position": [-18.4, 0, -1.1], "rotation_y": 0, "cover_type": "step_2.4m", "target_height_m": 2.4 }
+    ] },
+    { "id": "K14", "name": "西南角簇", "center": [-20, 0, 13], "items": [
+      { "asset_id": "prop_enamel_full_cover", "position": [-20.5, 0, 16.5], "rotation_y": 0, "cover_type": "full_2.2m", "footprint_m": [1.87, 1.39] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [-18.5, 0, 9.5], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [-22.8, 0, 12.6], "rotation_y": 90, "cover_type": "half_1.2m", "footprint_m": [0.92, 2.6] },
+      { "asset_id": "prop_enamel_full_cover", "position": [-23.4, 0, 5.6], "rotation_y": 0, "cover_type": "full_2.2m", "footprint_m": [1.87, 1.39] },
+      { "asset_id": "prop_micro_fasteners_pack", "position": [-21, 0, 14.5], "rotation_y": 0, "cover_type": "micro_detail", "scatter_radius_m": 3 }
+    ] },
+    { "id": "K15", "name": "东南角簇", "center": [20.5, 0, 15], "items": [
+      { "asset_id": "prop_prism_cover_cluster", "position": [20.5, 0, 17.5], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_enamel_full_cover", "position": [22.6, 0, 12.6], "rotation_y": 90, "cover_type": "full_2.2m", "footprint_m": [1.39, 1.87] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [15.8, 0, 21.6], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_micro_fasteners_pack", "position": [21, 0, 15], "rotation_y": 0, "cover_type": "micro_detail", "scatter_radius_m": 3 }
+    ] },
+    { "id": "K16", "name": "东北角簇", "center": [20, 0, -18], "items": [
+      { "asset_id": "prop_enamel_full_cover", "position": [20.5, 0, -17.5], "rotation_y": 0, "cover_type": "full_2.2m", "footprint_m": [1.87, 1.39] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [17.2, 0, -22.2], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [23.4, 0, -21.2], "rotation_y": 90, "cover_type": "half_1.2m", "footprint_m": [0.92, 2.6] }
+    ] },
+    { "id": "K17", "name": "出生点两翼簇", "center": [0, 0, 22], "items": [
+      { "asset_id": "prop_prism_cover_cluster", "position": [-6.6, 0, 23.4], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_prism_cover_cluster", "position": [-2.6, 0, 20.2], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_enamel_full_cover", "position": [5.2, 0, 22.8], "rotation_y": 0, "cover_type": "full_2.2m", "footprint_m": [1.87, 1.39] },
+      { "asset_id": "prop_micro_fasteners_pack", "position": [0, 0, 22.6], "rotation_y": 0, "cover_type": "micro_detail", "scatter_radius_m": 2 }
+    ] },
+    { "id": "K18", "name": "中南断点簇", "center": [0, 0, 9], "items": [
+      { "asset_id": "prop_prism_cover_cluster", "position": [-3.4, 0, 9.2], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_enamel_full_cover", "position": [3.6, 0, 8.8], "rotation_y": 90, "cover_type": "full_2.2m", "footprint_m": [1.39, 1.87] }
+    ] },
+    { "id": "K19", "name": "西南中段簇", "center": [-14, 0, 18], "items": [
+      { "asset_id": "prop_prism_cover_cluster", "position": [-14.2, 0, 18.2], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] }
+    ] },
+    { "id": "K20", "name": "北环廊簇", "center": [0, 0, -8.5], "items": [
+      { "asset_id": "prop_prism_cover_cluster", "position": [-4.2, 0, -8.9], "rotation_y": 0, "cover_type": "half_1.2m", "footprint_m": [2.6, 0.92] },
+      { "asset_id": "prop_enamel_full_cover", "position": [2.6, 0, -8.4], "rotation_y": 90, "cover_type": "full_2.2m", "footprint_m": [1.39, 1.87] }
+    ] }
+  ],
+  "micro_layer": {
+    "asset_id": "prop_micro_fasteners_pack",
+    "method": "createStaticCells 空间分格实例化",
+    "targets": ["地表螺钉 / 铆钉 / 垫片散件", "格缝积水与雨滴贴花", "平台下方油渍与碎晶"],
+    "note": "微观层保证任何机位近景都有可读细节，避免裸地；严禁把微细节放大 >= 2x 凑覆盖率"
+  },
+  "span_verification": {
+    "method": "规划期以掩体 / 立柱 / 拱门 / 平台外包络之间的净距估算，并用 ._tmp/S01/rev0/span_probe_v2.mjs 在 0.25m 栅格上复测最大空圆直径；S04 以 createCoverageProbe 实测裸地占比为最终判定",
+    "samples": [
+      { "between": ["K1 蒸汽灯", "arch_main_s 西拱脚"], "span_m": 2.08 },
+      { "between": ["K17 出生点棱镜", "K1 蒸汽灯"], "span_m": 5.62 },
+      { "between": ["K19 西南中段棱镜", "K2 西南棱镜"], "span_m": 5.78 },
+      { "between": ["K14 西南角珐琅", "K19 西南中段棱镜"], "span_m": 4.11 },
+      { "between": ["K8 北闸珐琅", "K20 北环廊珐琅"], "span_m": 3.32 },
+      { "between": ["K16 东北角珐琅", "K7 东北棱镜"], "span_m": 5.27 },
+      { "between": ["K3 东南蒸汽灯", "K15 东南角棱镜"], "span_m": 4.74 }
+    ],
+    "planned_max_m": 8.5,
+    "probe_verified_max_m": 8.38,
+    "probe_verified_at": [-9.6, -7.35],
+    "probe_checks": { "route_obstacle_hits": 0, "camera_inside_obstacle": 0 },
+    "hard_limit_m": 9.5
+  },
+  "wetMap": {
+    "coverage_default": 0.86,
+    "rain_entry": "雨水自中央破碎水晶穹顶破口与北侧表冠闸门裂缝灌入；露天区形成积水，平台下方与落针桥下仅潮湿",
+    "surface_policy": "斑驳微反射：粗糙度由噪声遮罩在 0.18-0.55 之间斑驳分布，仅 wetMap.puddles 指定低洼处形成镜面水洼；严禁把整片地面做成纯镜面反光板",
+    "zones": [
+      { "id": "wet_open", "region": "穹顶破口正下方、环廊外缘与四角露天区", "moisture": 0.95 },
+      { "id": "wet_sheltered", "region": "P1 / P2 平台下方与落针桥桥面下", "moisture": 0.35 }
+    ],
+    "puddles": [
+      { "id": "puddle_s", "center": [0, 20], "radius_m": 3.5, "depth_m": 0.03 },
+      { "id": "puddle_sw", "center": [-9, 13], "radius_m": 2.8, "depth_m": 0.03 },
+      { "id": "puddle_se", "center": [10, 17], "radius_m": 3.0, "depth_m": 0.03 },
+      { "id": "puddle_w", "center": [-9.5, 4], "radius_m": 2.2, "depth_m": 0.02 },
+      { "id": "puddle_e", "center": [9.5, -5], "radius_m": 2.4, "depth_m": 0.02 },
+      { "id": "puddle_nw", "center": [-4, -18], "radius_m": 3.0, "depth_m": 0.03 },
+      { "id": "puddle_ne", "center": [5, -20], "radius_m": 2.6, "depth_m": 0.03 },
+      { "id": "puddle_west", "center": [-20, 8], "radius_m": 2.2, "depth_m": 0.02 },
+      { "id": "puddle_east", "center": [20, -16], "radius_m": 2.4, "depth_m": 0.02 }
+    ]
+  },
+  "localProbe": {
+    "zones": [
+      { "id": "zone_west_interior", "label": "西平台下方室内区", "interior": true, "min": [-22, 0, -10], "max": [-14, 3.6, -2] },
+      { "id": "zone_east_interior", "label": "东平台下方室内区", "interior": true, "min": [14, 0, 2], "max": [22, 3.6, 10] },
+      { "id": "zone_dome_open", "label": "穹顶破口露天区", "interior": false, "min": [-9, 0, -9], "max": [9, 12, 9] }
+    ],
+    "note": "最多 3 个视差盒；其余区域按室外（exterior）处理"
+  },
+  "occluders": [
+    { "id": "occ_p1", "min": [-22, 2.4, -10], "max": [-14, 3.6, -2] },
+    { "id": "occ_p2", "min": [14, 2.4, 2], "max": [22, 3.6, 10] },
+    { "id": "occ_p3", "min": [-21, 6.2, -22], "max": [-15, 7.2, -16] },
+    { "id": "occ_p4", "min": [15, 6.2, -11], "max": [21, 7.2, -5] },
+    { "id": "occ_tourbillon", "min": [-3.2, 0, -3.2], "max": [3.2, 7.5, 3.2] },
+    { "id": "occ_crown_gate", "min": [-5, 0, -27], "max": [5, 8, -25] },
+    { "id": "occ_wall_n", "min": [-28, 0, -28], "max": [28, 9.6, -26.6] },
+    { "id": "occ_wall_s", "min": [-28, 0, 26.6], "max": [28, 9.6, 28] },
+    { "id": "occ_wall_w", "min": [-28, 0, -28], "max": [-26.6, 9.6, 28] },
+    { "id": "occ_wall_e", "min": [26.6, 0, -28], "max": [28, 9.6, 28] }
+  ],
+  "planned_solid_occluders": [
+    { "id": "occ_rp1", "min": [8.0, 0, 10.0], "max": [16.0, 3.6, 21.4], "note": "落针桥坡道包络（S03 需按实际斜面生成碰撞）" },
+    { "id": "occ_rp2", "min": [-19.15, 3.6, -16], "max": [-16.85, 7.2, -10], "note": "西北游丝肋拱坡道" },
+    { "id": "occ_rp3", "min": [16.85, 3.6, -5], "max": [19.15, 7.2, 2], "note": "东北游丝肋拱坡道" },
+    { "id": "occ_pillar_steps", "min": [-18.9, 0, -2], "max": [-17.1, 2.4, 1.6], "note": "西平台两级台阶立柱" },
+    { "id": "occ_arch_main_s", "min": [-5.35, 0, 10.85], "max": [5.35, 7.85, 13.15], "note": "南拱门（仅拱脚与拱肋为实心，拱洞可通行）" },
+    { "id": "occ_arch_main_n", "min": [-5.35, 0, -12.15], "max": [5.35, 7.85, -9.85], "note": "北拱门" }
+  ],
+  "light_anchors": [
+    { "id": "emitter_tourbillon_core", "position": [0, 6.2, 0], "color": "#ffb347" },
+    { "id": "emitter_steam_lamp_nw", "position": [-8.5, 2.6, -13], "color": "#ffcf7a" },
+    { "id": "emitter_steam_lamp_se", "position": [14, 2.6, 15.5], "color": "#ffcf7a" },
+    { "id": "emitter_hive_breach", "position": [0, 4, -25], "color": "#ff4d5e" }
+  ],
+  "spawns": {
+    "player": { "position": [0, 0, 24.5], "facing": "-Z" },
+    "enemy_ground": [
+      { "id": "spawn_north_gate", "position": [0, 0, -24] },
+      { "id": "spawn_nw", "position": [-20, 0, -23] },
+      { "id": "spawn_ne", "position": [20, 0, -23] },
+      { "id": "spawn_west", "position": [-24, 0, 0] },
+      { "id": "spawn_east", "position": [24, 0, 0] }
+    ],
+    "enemy_air": [
+      { "id": "spawn_air_n", "position": [0, 6, -20] },
+      { "id": "spawn_air_w", "position": [-20, 6, 0] },
+      { "id": "spawn_air_e", "position": [20, 6, 0] }
+    ],
+    "boss": { "position": [0, 4, -23], "facing": "+Z" },
+    "pickups": [
+      { "id": "pickup_ring", "position": [0, 0, 7.5], "type": "ammo_and_shield" },
+      { "id": "pickup_under_p1", "position": [-17, 0, -6], "type": "ammo_and_shield" },
+      { "id": "pickup_under_p2", "position": [17, 0, 6], "type": "ammo_and_shield" },
+      { "id": "pickup_p4", "position": [18, 7.2, -8], "type": "ammo_and_shield" },
+      { "id": "pickup_p3", "position": [-18, 7.2, -19], "type": "ammo_and_shield" }
+    ]
+  },
+  "collision_contract": {
+    "walkable_deck_heights_m": [0, 3.6, 7.2],
+    "cover_heights_m": { "half": 1.2, "full": 2.2, "beacon": 2.6 },
+    "player_capsule_m": { "radius": 0.35, "height": 1.8 },
+    "max_walkable_slope_deg": 45,
+    "must_support": [
+      "平台下方 2.4m 净空可通行",
+      "三条坡道连续可行走（无断阶）",
+      "两级台阶立柱可连续攀爬（1.2m / 2.4m / 3.6m）",
+      "拱门拱洞净空 >= 3.5m 可通行"
+    ],
+    "note": "S03 需据此补建 / 核对 collision.glb，物理碰撞体与高精渲染模型完全解耦"
+  }
+}

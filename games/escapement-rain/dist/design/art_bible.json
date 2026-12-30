@@ -1,0 +1,324 @@
+{
+  "schema": "action-fps-pipeline/design/art-bible/v1",
+  "step": "S01",
+  "title": "《擒纵之雨》3A 美术圣经",
+  "style_keywords": ["暴雨湿反射", "维多利亚黄铜机芯", "水晶折射", "真空管琥珀辉光", "昆虫尺度巨构", "蒸汽朋克 HUD"],
+  "reference_mood": "暴雨中的钟表机芯内部：湿亮黄铜与珐琅表盘在青灰雨幕中反射琥珀与青白双色光；宏观是巨构齿轮、破碎水晶穹顶与齿轨檐口，微观是螺钉、水洼与雨滴涟漪",
+  "art_direction_principles": [
+    "冷环境 + 暖结构 + HDR 点缀：环境基调永远偏冷，黄铜只作为结构对比，发光只服务于战斗可读性",
+    "尺度叙事：每一帧都要同时读到巨构（穹顶 / 齿轮 / 表壳墙）与微观（螺钉 / 铆钉 / 积水）",
+    "折光即主题：水晶与珐琅表面必须真的把光折出去，折光链是玩法也是画面母题",
+    "材质真实：金属反射靠高动态 IBL 与局部灯，湿地面是斑驳微反射而非镜面反光板"
+  ],
+  "color_script": {
+    "ratio": "60-30-10",
+    "base_60": {
+      "role": "环境基调：深湿青铜与冷灰暴雨钢架构（雨幕、雾气、湿地面、穹顶外天光）",
+      "share_pct": 60,
+      "colors": [
+        { "name": "冷灰暴雨钢", "hex": "#2a3238", "usage": "湿地面基底、机芯暗部、阴影" },
+        { "name": "深湿青铜", "hex": "#3a3226", "usage": "氧化青铜结构暗部与梁柱底色" },
+        { "name": "雨雾灰青", "hex": "#5f7f88", "usage": "体积雾、雨幕、远景空气透视" },
+        { "name": "穹顶暮蓝", "hex": "#2c4654", "usage": "破碎水晶穹顶外的阴暴天色" }
+      ]
+    },
+    "contrast_30": {
+      "role": "金属与架构对比色：拉丝黄铜、蓝钢、珐琅",
+      "share_pct": 30,
+      "colors": [
+        { "name": "拉丝黄铜", "hex": "#b8914a", "usage": "齿轮、框架、枪身主色" },
+        { "name": "古铜阴影", "hex": "#6f5226", "usage": "结构暗部与氧化层" },
+        { "name": "蓝钢", "hex": "#35507a", "usage": "指针、弹簧、桥体与钉枪机匣" },
+        { "name": "奶油珐琅", "hex": "#ede0c4", "usage": "表盘、刻度环、掩体面板、HUD 文字" },
+        { "name": "油渍铸铁", "hex": "#231a12", "usage": "底腔、立柱与重型结构，HUD 面板底面" }
+      ]
+    },
+    "accent_10": {
+      "role": "HDR 战斗引导发光色（仅光源、弱点、武器与技能）",
+      "share_pct": 10,
+      "colors": [
+        { "name": "琥珀蒸汽灯", "hex": "#ffb347", "hdr_intensity": 2.0, "usage": "陀飞轮灯组、蒸汽灯、弹药与普通敌人弱点" },
+        { "name": "棱镜青蓝折光", "hex": "#7df9ff", "hdr_intensity": 2.4, "usage": "棱镜霰弹枪、折光链、玩家全部光效" },
+        { "name": "猩红蜂巢警告", "hex": "#ff4d5e", "hdr_intensity": 2.6, "usage": "蜂巢裂口、Boss 弱点、危险告警" }
+      ]
+    },
+    "rules": [
+      "任何时刻画面 HDR 发光面积不超过 10%，发光只服务于战斗可读性",
+      "敌我光色永不混用：玩家青白、普通敌人琥珀、Boss 猩红",
+      "环境主色必须保持冷调，黄铜暖色只作为结构对比出现，避免整体发黄",
+      "UI 继承 H01 的黄铜 / 珐琅 / 翡翠 / 琥珀体系，与场景 60-30-10 不冲突"
+    ]
+  },
+  "material_quota_plan": {
+    "weighting": "按可见表面积加权（weight_by_visible_surface_area = true）",
+    "specular_threshold": "粗糙度 <= 0.55 计为带反射材质",
+    "metallic_threshold": "金属度 >= 0.5 计为金属材质",
+    "specularRatio": 0.88,
+    "metallicRatio": 0.58,
+    "quota_floor": { "min_specular_ratio": 0.7, "min_metallic_ratio": 0.4 },
+    "note": "规划值按下方材质槽面积加权自洽核算（反射 88% / 金属 58%），均高于硬红线；S03 复用资产包实测反射 0.9992 / 金属 0.5966，本规划留出安全余量",
+    "slots": [
+      { "id": "mat_wet_brass", "name": "湿磨拉丝黄铜", "core": true, "visible_area_pct": 21, "metallic": 1.0, "roughness": 0.22, "specular": true, "glb_material_aliases": ["brushed_brass"], "used_by": ["arch_giant_gear_platform", "arch_crown_gate", "weapon_primary", "prop_escapement_beacon", "prop_steam_lamp"], "notes": "雨水覆盖后粗糙度进一步降低，是全场景主要反射来源" },
+      { "id": "mat_verdigris_bronze", "name": "氧化青铜", "core": true, "visible_area_pct": 12, "metallic": 0.9, "roughness": 0.44, "specular": true, "glb_material_aliases": ["oxidized_bronze"], "used_by": ["arch_watch_case_wall", "arch_floor_plate_grate", "arch_broken_crystal_dome"], "notes": "带铜绿斑驳，粗糙度偏高以打破大面积统一反射" },
+      { "id": "mat_blued_steel", "name": "蓝钢", "core": true, "visible_area_pct": 11, "metallic": 1.0, "roughness": 0.30, "specular": true, "glb_material_aliases": ["blued_steel"], "used_by": ["arch_fallen_hand_bridge", "arch_mainspring_rib_arch", "weapon_secondary", "prop_micro_fasteners_pack"], "notes": "指针与游丝主材，冷调金属对比黄铜" },
+      { "id": "mat_cast_iron", "name": "油渍铸铁", "core": true, "visible_area_pct": 8, "metallic": 0.85, "roughness": 0.52, "specular": true, "glb_material_aliases": ["cast_iron", "iron_dark"], "used_by": ["arch_bearing_pillar", "arch_floor_plate_grate"], "notes": "重型结构与格栅，接近反射阈值边缘以提供粗糙度对比" },
+      { "id": "mat_enamel_cream", "name": "奶油珐琅", "core": true, "visible_area_pct": 11, "metallic": 0.0, "roughness": 0.18, "specular": true, "glb_material_aliases": ["gloss_enamel"], "used_by": ["prop_enamel_full_cover", "arch_crown_gate", "weapon_secondary", "hero_landmark_tourbillon_carriage"], "notes": "非金属高光，折光链的折射面之一" },
+      { "id": "mat_crystal_quartz", "name": "水晶 / 石英", "core": true, "visible_area_pct": 13, "metallic": 0.0, "roughness": 0.08, "specular": true, "glb_material_aliases": ["faceted_crystal"], "used_by": ["arch_broken_crystal_dome", "prop_prism_cover_cluster", "weapon_melee", "weapon_primary"], "notes": "折光链载体，须保持低粗糙度与清晰棱面" },
+      { "id": "mat_emissive_glass", "name": "琥珀真空管发光玻璃", "core": true, "visible_area_pct": 4, "metallic": 0.0, "roughness": 0.15, "specular": true, "glb_material_aliases": ["emerald_lens", "amber_tube"], "used_by": ["prop_steam_lamp", "prop_escapement_beacon", "hero_landmark_tourbillon_carriage"], "notes": "自发光体，emissive 强度随 HDR 配额控制" },
+      { "id": "mat_wax_comb", "name": "蜂蜡巢脾", "core": true, "visible_area_pct": 12, "metallic": 0.0, "roughness": 0.62, "specular": false, "glb_material_aliases": ["wax_comb"], "used_by": ["enemy", "enemy_scout_wasp", "enemy_aegis_hornet", "enemy_mortar_drone", "enemy_queen_boss"], "notes": "唯一刻意的高粗糙度非反射材质，用于把反射占比控制在 88% 并形成敌我材质对比" },
+      { "id": "mat_copper_conduit", "name": "紫铜导管", "core": false, "visible_area_pct": 3, "metallic": 1.0, "roughness": 0.36, "specular": true, "glb_material_aliases": ["copper_conduit"], "used_by": ["arch_mainspring_rib_arch", "prop_micro_fasteners_pack"], "notes": "点缀件：蒸汽管路与铆钉" },
+      { "id": "mat_chrome_spindle", "name": "镀铬轴芯", "core": false, "visible_area_pct": 3, "metallic": 1.0, "roughness": 0.12, "specular": true, "glb_material_aliases": ["chrome_spindle"], "used_by": ["arch_bearing_pillar", "arch_giant_gear_platform", "arch_crown_gate"], "notes": "点缀件：轴承与轴芯高光" },
+      { "id": "mat_ruby_bearing", "name": "红宝石轴承", "core": false, "visible_area_pct": 2, "metallic": 0.0, "roughness": 0.10, "specular": true, "glb_material_aliases": ["ruby_bearing"], "used_by": ["hero_landmark_tourbillon_carriage", "enemy_queen_boss", "arch_bearing_pillar"], "notes": "点缀件：Boss 弱点核心与轴承" }
+    ],
+    "area_accounting": { "core_slots_pct": 92, "accent_slots_pct": 8, "total_pct": 100, "specular_pct": 88, "metallic_pct": 58 }
+  },
+  "lookdev_plan": {
+    "mode": "C",
+    "quality": "high",
+    "scale": 1,
+    "render_contract": {
+      "single_view_render_per_frame": true,
+      "forbid_renderer_render_bypass": true,
+      "forbid_per_frame_view_update": true,
+      "diagnostics_must_be_empty": true,
+      "note": "每帧仅一次 view.render(timestampMs / 1000)，禁止循环内 view.update(preset) 以免重置 TAA"
+    },
+    "mandatory_effects": [
+      { "code": "A01", "path": "climate.dome", "enabled": true, "theme_value": "阴暴暮蓝天穹，zenith #2c4654 / horizon #5f7f88" },
+      { "code": "B02", "path": "weather.wet", "enabled": true, "theme_value": "moisture 0.72 / coverage 0.86，斑驳粗糙度微反射" },
+      { "code": "C01", "path": "grade.fog", "enabled": true, "theme_value": "density 0.022 / height 6 / color #5f7f88" },
+      { "code": "C03", "path": "medium.motes", "enabled": true, "theme_value": "count 1400 / size 1.1，雨雾中悬浮微粒" },
+      { "code": "C04", "path": "medium.mist", "enabled": true, "theme_value": "height 0.7 / density 0.42 / flow 0.8" },
+      { "code": "D02", "path": "climate.shade", "enabled": true, "theme_value": "coverage 0.72 / scale 26，穹顶碎片投影" },
+      { "code": "D04", "path": "climate.wind", "enabled": true, "theme_value": "angle 8 / speed 4.2 / gust 0.45" },
+      { "code": "E01", "path": "grade.lighting", "enabled": true, "theme_value": "key 3.2 / fill 1.15 / sky 1.25，冷天光主导" },
+      { "code": "E02", "path": "grade.contact", "enabled": true, "theme_value": "strength 0.92 / blur 2.0 / reach 0.8" },
+      { "code": "E03", "path": "grade.rim", "enabled": true, "theme_value": "color #ffd782 / intensity 0.3 / power 3.6" },
+      { "code": "E04", "path": "optics.spill", "enabled": true, "theme_value": "color #48ffcf / radius 5.8 / intensity 0.85" },
+      { "code": "E05", "path": "screen.ao", "enabled": true, "theme_value": "radius 0.65 / intensity 1.32 / samples 5" },
+      { "code": "F01", "path": "detail.grain", "enabled": true, "theme_value": "scale 1.45 / amplitude 0.92" },
+      { "code": "F02", "path": "detail.wear", "enabled": true, "theme_value": "width 0.015 / coverage 0.56" },
+      { "code": "F05", "path": "screen.ssr", "enabled": true, "theme_value": "steps 72 / distance 18 / thickness 0.24" },
+      { "code": "F06", "path": "detail.bevel", "enabled": true, "theme_value": "width 0.003 / strength 1 / angle 38" },
+      { "code": "G02", "path": "lens.adapt", "enabled": true, "theme_value": "minEV -1 / maxEV 1.5" },
+      { "code": "G03", "path": "optics.flare", "enabled": true, "theme_value": "brightness 0.64 / size 1.16 / fade 0.42" },
+      { "code": "H01", "path": "grade.exposure", "enabled": true, "theme_value": "ev -0.35 / mapping filmic" },
+      { "code": "H02", "path": "grade.grade", "enabled": true, "theme_value": "warmth 0 / contrast 1.1 / saturation 1" },
+      { "code": "H03", "path": "grade.bloom", "enabled": true, "theme_value": "strength 0.34 / threshold 1.23 / radius 0.76" },
+      { "code": "H04", "path": "grade.vignette", "enabled": true, "theme_value": "amount 0.36 / onset 0.22 / softness 0.79" },
+      { "code": "H05", "path": "grade.grain", "enabled": true, "theme_value": "amount 0.028（<= 0.03 红线）" }
+    ],
+    "mandatory_effects_count": 23,
+    "theme_optional_effects": [
+      { "code": "B01", "path": "weather.rain", "enabled": true, "theme_value": "density 0.78 / speed 9.4 / angle 2 / trail 1.1" },
+      { "code": "B03", "path": "weather.ripple", "enabled": true, "theme_value": "frequency 0.75 / radius 0.34 / decay 0.86" },
+      { "code": "D03", "path": "climate.overcast", "enabled": true, "theme_value": "density 0.88 / brightness 0.62" },
+      { "code": "C02", "path": "medium.shaft", "enabled": true, "theme_value": "strength 0.3 / width 0.5，穹顶破口冷天光柱" },
+      { "code": "F03", "path": "detail.caustic", "enabled": true, "theme_value": "scale 1.15 / strength 2.6，水晶焦散" },
+      { "code": "G04", "path": "optics.streak", "enabled": true, "theme_value": "length 0.7 / width 0.006 / threshold 1.6" },
+      { "code": "G05", "path": "optics.dirt", "enabled": true, "theme_value": "scale 1.12 / intensity 1.65" }
+    ],
+    "disabled_effects": [
+      { "code": "B04", "path": "weather.snow", "reason": "题材为暴雨，不叠加降雪" },
+      { "code": "B05", "path": "weather.snowpack", "reason": "同上" },
+      { "code": "B06", "path": "weather.sand", "reason": "同上" },
+      { "code": "C05", "path": "lens.heat", "reason": "机芯无高温热源" }
+    ],
+    "emitters": [
+      { "id": "emitter_tourbillon_core", "position": [0, 6.2, 0], "color": "#ffb347", "type": "PointLight", "intensity": 3.2, "distance": 26, "decay": 2, "role": "中央陀飞轮琥珀灯组，全场最高光源与视觉中心" },
+      { "id": "emitter_steam_lamp_nw", "position": [-8.5, 2.6, -13], "color": "#ffcf7a", "type": "PointLight", "intensity": 2.4, "distance": 16, "decay": 2, "role": "西北蒸汽灯，照亮西北簇与 Boss 前场侧翼" },
+      { "id": "emitter_steam_lamp_se", "position": [14, 2.6, 15.5], "color": "#ffcf7a", "type": "PointLight", "intensity": 2.4, "distance": 16, "decay": 2, "role": "东南蒸汽灯，照亮出生点东侧与落针桥坡脚" },
+      { "id": "emitter_hive_breach", "position": [0, 4, -25], "color": "#ff4d5e", "type": "PointLight", "intensity": 2.8, "distance": 20, "decay": 2, "role": "表冠闸门蜂巢裂口猩红辉光，Boss 登场信号" }
+    ],
+    "emitter_contract": "场景内真实发光体 1-4 盏；所有战斗 / VFX 点光必须常驻 visible=true、仅调制 intensity，禁止中途切换 visible 触发 Lookdev 重编译",
+    "lighting_hierarchy": {
+      "ibl": "scene.environment 使用高动态 HalfFloatType PMREM 环境贴图（阴暴冷天光 + 琥珀补光），杜绝高金属场景死黑",
+      "sky_light": "破碎水晶穹顶投下冷天光（#c5f3ff 系），作为环境主光方向",
+      "local_lights": "4 盏 emitters + 平台下方补光，冷暖对比由琥珀灯承担",
+      "priority_rule": "中央陀飞轮与主交火区照度必须高于外墙背景，严禁背景刺眼而主角死黑的主次倒置",
+      "forbidden": "暴雨阴暴场景不得出现任何直射晴日主光"
+    },
+    "anti_crushed_black": {
+      "min_local_lights": 2,
+      "ibl_required": true,
+      "grain_amount_max": 0.03,
+      "check": "8 机位逐帧检查暗部，不得出现纯黑块；金属暗部必须能读出环境反射"
+    },
+    "weather_atmosphere": {
+      "theme": "暴雨",
+      "must_read_in_static_frame": true,
+      "requirements": [
+        "3D 雨丝 / 雨滴粒子必须在每一帧可见",
+        "fog.density >= 0.02 提供远近层次",
+        "weather.rain.density >= 0.72 且开启 weather.ripple",
+        "optics.dirt 与 optics.streak 打开以强化镜头上的雨感",
+        "禁止用过度 sheltered 遮罩把天气藏起来"
+      ]
+    },
+    "wet_surface_policy": {
+      "mode": "斑驳微反射",
+      "rule": "暴雨湿地面使用粗糙度噪声遮罩（0.18-0.55 斑驳分布）+ 局部水洼高反射，严禁整片地面做成纯镜面反光板",
+      "puddles": "仅在 level_layout.wetMap.puddles 指定的低洼处形成镜面水洼，其余区域为潮湿微反射"
+    },
+    "performance": {
+      "p95_ms_target": 33.33,
+      "strategies": ["静态网格合批", "HUD 脏值门控", "InstancedBufferAttribute 局部更新", "帧循环零分配"],
+      "forbidden": ["降低分辨率", "关闭已启用特效", "降低采样精度"]
+    },
+    "climate_sun_enabled": false,
+    "climate_sun_policy": "本作为暴雨阴暴气象，禁用晴日直射通道，改由 HDR PMREM 环境光 + 穹顶冷天光 + 局部暖色点光构成全部照明"
+  },
+  "ui_kit_plan": {
+    "kit": "ui-kits/H01@0.4.0",
+    "code": "H01",
+    "slug": "h01-steampunk-clockwork-hud",
+    "version": "0.4.0",
+    "selection_rationale": "题材为维多利亚蒸汽朋克钟表机芯 + 暴雨 + 黄铜 / 珐琅 / 真空管视觉，H01 的做旧铆钉黄铜框体、珐琅表盘与琥珀辉光管与场景 60-30-10 色本天然同源；其 FPS 战术态势套件（罗盘带 / 血甲 / 弹药 / 首领血条 / 受击方向弧）覆盖本作全部 HUD 需求，且中心视野透传满足零遮挡红线",
+    "style_anchors": {
+      "silhouette": "维多利亚机械蒸汽朋克黄铜美学：做旧氧化铆钉黄铜框体（#b8914a / #6f5226 / #231a12）配 Canvas 2D 斜切法兰角撑与开槽黄铜铆钉、顶部齿轨黄铜罗盘带（N // 014°）、左下炼金翡翠玻璃生命瓶 + 爱迪生钨丝灯 + 奶油珐琅指针气压表、右下六发黄铜左轮弹巢（6/6）+ 暖琥珀辉光真空管与双联拨片阀门",
+      "typography": "维多利亚古典衬线字体（Georgia / Palatino / Times New Roman / 宋体）配强制等宽数字（lining-nums tabular-nums），辉光真空管读数采用暖琥珀发光阴极灯丝数字",
+      "palette": "做旧黄铜高光（#e2c179 / #b8914a）+ 古铜阴影（#6f5226）+ 油渍铸铁底腔（#231a12）+ 炼金翡翠液（#28b57d / #66f2b2）+ 奶油珐琅表盘（#ede0c4）+ 暖琥珀辉光管（#ff9e36 / #ffd890）+ 过压猩红警示弧（#b83226 / #e35d46）"
+    },
+    "color_system": {
+      "surface": "#231a12",
+      "text": "#ede0c4",
+      "accent": "#e2a547",
+      "danger": "#ef6852",
+      "focus": "#ffd890",
+      "gap": "10px",
+      "scale": "13px",
+      "motion": "140ms",
+      "source": "H01 README 公开主题变量 --h01-*，宿主容器或 .h01-scope 覆盖后调用 repaint() 重绘 Canvas 2D"
+    },
+    "main_menu": {
+      "concept_file": "concept/ui_main_menu_concept.png",
+      "role": "ui_main_menu",
+      "stage": "全屏 3D 怀表舞台：暴雨中的陀飞轮缓慢自转，蒸汽灯与琥珀真空管辉光，中心 (640,360) 区域 100% 透传给 3D 场景",
+      "layout": [
+        "顶部居中：齿轨黄铜罗盘带 + 标题铭牌《擒纵之雨 · ESCAPEMENT RAIN》",
+        "左侧竖轨：铆钉黄铜锅炉调度栏（标头、齿轮档位选择器承载武器预选与难度、指令牌）",
+        "右下：紧凑左轮 / 辉光管待命舱 + 主按钮「上弦 · 部署」+ 铆钉黄铜键位铭牌",
+        "中心：完全留空给 3D 舞台，不放任何面板"
+      ],
+      "preselect_widgets": "武器预选用 createModeSelector / createOptionCards（3 档棱镜调校 + 2 档游丝型），难度用 3 档齿轮档位选择器，选中态点亮琥珀齿轮轴心",
+      "impact_notes": "首屏必须有强冲击：陀飞轮 + 暴雨 + 琥珀辉光构成主视觉，左轨用黄铜机械感而非扁平列表，CTA 为悬浮黄铜阀轮而非圆角胶囊"
+    },
+    "gameplay_hud": {
+      "concept_file": "concept/ui_gameplay_hud_concept.png",
+      "role": "ui_gameplay_hud",
+      "quadrants": {
+        "top_center": "齿轨黄铜罗盘带（航向 + 目标方位），非阻塞",
+        "top_left": "左上紧凑指令铭牌（当前波次目标），折叠为单行",
+        "top_right": "右上暂歇键（暂停）",
+        "bottom_left": "炼金翡翠生命瓶（HP）+ 爱迪生钨丝灯 + 奶油珐琅气压表（护甲 / 发条张力）总成",
+        "bottom_center": "蒸汽谐波录波计（折光链充能 / 擒纵锁定进度）",
+        "bottom_right": "六发黄铜左轮弹巢（主武器 6/6）+ 暖琥珀辉光真空管（副武器弹药）总成"
+      },
+      "center_rule": "中心 30% 瞄准视野零遮挡，准星仅保留极细十字与命中反馈；Boss 血条贴顶不进入中心区",
+      "boss_bar": "顶部首领多阶段血甲条：阶段刻度 + 延迟灰条 + 弱点暴露窗",
+      "feedback_layers": "受击方向弧、击杀流、战斗飘字均为独立 Canvas 2D 层，pointer-events 透传"
+    },
+    "decorative_extensions": [
+      "齿轮档位选择器：把武器 / 难度预选做成可旋转的黄铜档位盘",
+      "发条张力条：把崩塌倒计时做成上弦发条条（贴合擒纵主题）",
+      "折光链指示器：底部录波计用青白光谱条显示折光段数",
+      "蜂巢裂口告警：猩红过压弧用于 Boss 登场与阶段转换横幅",
+      "结算落印：完成态 PRESSURE SEALED 翡翠黄铜齿轮印，失败态 VALVE BLOWN 猩红泄压印"
+    ],
+    "redlines": [
+      "严禁裸露 <input type=checkbox|radio>、<select> 等原生控件，必须复用套件原子工厂",
+      "严禁用 Unicode 字符充当核心图标，必须使用 drawStyleIcon 或 Canvas 2D 矢量绘制",
+      "严禁单色线框盒或一刀切圆角胶囊破坏蒸汽朋克画风",
+      "严格继承基准字体、字重与语言语境，数字强制等宽",
+      "遵循 COLOR_SYSTEM，不硬编码旧色并挂载 _prismRepaint 回调"
+    ],
+    "s05_note": "S05 仅参照两张 UI 概念图的布局与样式，不受概念图中 3D 模型与场景约束（3D 严格沿用 S03/S04）"
+  },
+  "vfx_plan": {
+    "library": "@prism/vfx",
+    "catalog_cli": "node pipeline/libraries/vfx/vfx-cli.mjs stats|search|info",
+    "selection_note": "以下编号均通过 vfx-cli 动态查表确认存在于当前目录（253 个特效 / 15 个分类），S06 按需精确导入 @prism/vfx/effects/<CODE>，禁止导入根 barrel",
+    "primary_fire": [
+      { "code": "GUN31", "name": "蒸汽朋克黄铜齿轮棱镜齐射", "variant": "aether_chronometer", "use": "主武器膛口：齿轮组 + 棱镜齐射" },
+      { "code": "GUN03", "name": "霰弹多弹丸光扇与膛压", "variant": "buckshot_fan", "use": "8 弹丸光扇本体" },
+      { "code": "GUN28", "name": "霓虹棱镜光谱折射散射枪", "variant": "crystal_split", "use": "蓄力过载收束光矛" },
+      { "code": "GUN05", "name": "武器蓄力聚能与过载释放", "variant": "plasma_overcharge", "use": "蓄力聚能过程" },
+      { "code": "BEM07", "name": "晶体棱镜多段折射光谱激光", "variant": "newton_spectrum_split", "use": "折光链二次光束" }
+    ],
+    "secondary_fire": [
+      { "code": "GUN25", "name": "超音速钨钢箭弹密集簇射", "variant": "tungsten_darts", "use": "游丝钉枪钉束" },
+      { "code": "GUN02", "name": "高速弹道曳光连发", "variant": "ap_tungsten", "use": "钉枪曳光" },
+      { "code": "GUN04", "name": "物理黄铜抛壳与弹链退壳", "variant": "brass_556", "use": "黄铜抛壳" }
+    ],
+    "hit_and_crit": [
+      { "code": "IMP01", "name": "多材质碰撞火花与飞溅系统", "variant": "metal", "use": "金属命中火花" },
+      { "code": "IMP03", "name": "玻璃与水晶晶面爆裂飞散", "variant": "amethyst_crystal", "use": "水晶 / 棱镜碎裂" },
+      { "code": "IMP06", "name": "通用弹孔、焦坑与斩痕投影贴花", "variant": "bullet_metal", "use": "弹孔与焦痕贴花" },
+      { "code": "FBK02", "name": "目标局部受击闪白与微抖", "variant": "weakpoint_crimson", "use": "弱点暴击闪白" }
+    ],
+    "melee_or_skill": [
+      { "code": "MEL01", "name": "3D 弯曲刀光斩击与弹反星芒", "variant": "light_slash", "use": "棘爪斩击刀光" },
+      { "code": "TRL17", "name": "高速武器挥砍热浪残光拖尾", "variant": "molten_katana_amber", "use": "刃身残光拖尾" },
+      { "code": "FBK01", "name": "短暂停帧 Hit Stop 与慢动作", "variant": "crit_32ms", "use": "弹反 / 暴击顿帧" },
+      { "code": "FBK07", "name": "子弹时间时空波纹与色相聚焦", "variant": "chrono_gold_focus", "use": "擒纵时刻慢动作" }
+    ],
+    "explosion_or_heavy_impact": [
+      { "code": "EXP01", "name": "复合湍流火球爆破", "variant": "fuel_blast", "use": "迫击炮弹落地爆破" },
+      { "code": "SHK01", "name": "通用冲击波与空气环形折射", "variant": "heavy_slam", "use": "Boss 贴地冲击波" },
+      { "code": "SHK03", "name": "贴地高速环形尘浪冲击波", "variant": "concrete_urban_wave", "use": "冲击波地面尘浪" },
+      { "code": "EXP07", "name": "高温熔炉钢水飞溅与焦炭爆", "variant": "molten_copper_green", "use": "Boss 阶段转换熔铜爆" }
+    ],
+    "movement_dash_or_slide": [
+      { "code": "TRL01", "name": "通用镜头朝向运动丝带拖尾", "variant": "dash_ribbon", "use": "闪避冲刺拖尾" },
+      { "code": "AUR06", "name": "角色冲刺菲涅尔透明残影", "variant": "cyber_ghost", "use": "闪避残影" },
+      { "code": "TRL16", "name": "高速劈浪白沫水花流体拖尾", "variant": "stormy_deep_foam", "use": "湿地滑铲水花" },
+      { "code": "ENV01", "name": "飞行器低飞与滑铲地面尘浪", "variant": "slide_kickup", "use": "滑铲地面扰动" },
+      { "code": "ENV03", "name": "积水荡开与水面交互涟漪波纹", "variant": "rain_splash_cluster", "use": "水洼涟漪与雨滴溅落" }
+    ],
+    "player_damaged": [
+      { "code": "FBK05", "name": "速度线、受击方向楔与低血心跳", "variant": "damage_wedge", "use": "受击方向楔与低血心跳" },
+      { "code": "FBK04", "name": "WebGL2 镜头折射、模糊与色散", "variant": "crit_chroma_split", "use": "受击 / 暴击屏幕色散" },
+      { "code": "FBK03", "name": "镜头震动、武器后坐与 FOV", "variant": "shotgun_kick", "use": "后坐与镜头创伤" }
+    ],
+    "enemy_and_boss": [
+      { "code": "PRJ04", "name": "蜂群微型制导光弹齐发", "variant": "emerald_wasps", "use": "侦察蜂尾针 / 蜂后弹幕" },
+      { "code": "PRJ03", "name": "多联装导弹巢与迫击炮齐射", "variant": "mortar_barrage", "use": "迫击工蜂曲射" },
+      { "code": "AUR01", "name": "六边形能量护盾球面受击波纹", "variant": "aegis_pulse", "use": "护盾胡蜂正面护盾" },
+      { "code": "AUR02", "name": "六边形能量护盾击碎崩解", "variant": "aegis_cyan_break", "use": "护盾破碎" },
+      { "code": "SCN04", "name": "多轴技能领域与 AoE 预警圈", "variant": "aoe_circle_warn", "use": "迫击落点与 Boss 领域预警" },
+      { "code": "BEM19", "name": "程序化分支闪电与连锁电弧", "variant": "chain_jump", "use": "Boss 第三阶段连锁电弧" },
+      { "code": "ENV02", "name": "重型直升机旋翼下洗环形涡流", "variant": "rain_helipad_spray", "use": "Boss 悬停时雨雾下洗" },
+      { "code": "AUR09", "name": "物体边缘燃烧溶解粒子消散", "variant": "ember_burn", "use": "敌人击毁消散" },
+      { "code": "STR06", "name": "高压蒸汽与工业管道泄压喷射", "variant": "pressure_steam", "use": "蒸汽灯与管道泄压环境蒸汽" }
+    ],
+    "screen_fx_contract": {
+      "layer": "#combat-screen-fx 独立 WebGL2 全屏层",
+      "rules": [
+        "真实帧采样：径向模糊 / RGB 像素色散 / 冲击波折射",
+        "严禁调用 view.update，零 TAA 重置",
+        "中心 30% 瞄准视野完全清零",
+        "使用解析阻尼弹簧驱动，禁止逐帧 new 分配"
+      ],
+      "codes": ["FBK04", "FBK05", "FBK03", "FBK07"]
+    },
+    "mesh_contract": [
+      "所有 VFX 网格标记 prismShadow:false / prismContact:false / noLOD:true",
+      "粒子走对象池，帧循环零分配",
+      "火花与碎片必须用相机法向软光条带 InstancedBufferGeometry Shader，严禁 BoxGeometry + MeshBasicMaterial",
+      "弹道必须由 uProgress / travel 驱动飞行光头与尾迹推进",
+      "6 个核心动作各至少 3 个反馈通道"
+    ]
+  },
+  "s02_concept_brief": {
+    "must_deliver": [
+      "concept/master_keyframe.png（全局画风锚点）",
+      "concept/ui_main_menu_concept.png（role: ui_main_menu, ui_kit_code: H01）",
+      "concept/ui_gameplay_hud_concept.png（role: ui_gameplay_hud, ui_kit_code: H01）",
+      "concept/env_locations_board.png（>= 4 个地点构图板）",
+      "concept/lighting_mood_sheet.png（打光与气象指导板）",
+      "去光照 #808080 正交设定图（武器 / 手臂 / 敌人 / Boss / 地标 / 建筑件 / 道具簇）"
+    ],
+    "ui_mockup_rule": "两张 UI 概念图必须严格复现 H01 的边框工艺、字体排版、色彩与装饰语言；仅供 S05/S08 参照布局与样式，不约束 3D 模型与场景",
+    "ortho_rule": "正交设定图必须去光照、纯 #808080 中性灰底、物体完整无裁切，并在 concept_manifest.json 记录不越界 regions[*].bbox_px"
+  }
+}
