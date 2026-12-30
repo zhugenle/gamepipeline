@@ -1,0 +1,944 @@
+{
+  "schema": "action-fps-pipeline/asset-manifest/v1",
+  "project": "3a-fps-boss-ui-12282226",
+  "budget3d_cny": 70,
+  "sourcing_policy": {
+    "forbid_local_3d_reuse": "严禁复用 vaults/models-3d 或历史项目 3D 模型",
+    "external_vault": "辅助道具、装饰性物品、氛围建筑、环境基础配件与 4K PBR 材质优先从 15 个免费 3D/PBR 网站实时联网下载（S02A 探源后锁定真实 URL 与许可）",
+    "blender_procedural": "碰撞壳、网上下载不到或高度定制的模型、辅助建筑、道具、装饰性物品与环境结构",
+    "hunyuan_suite": "严格仅限主要重复敌人、大 Boss、宏伟主体地标、最主要复杂武器、主角手臂与生物类（本项目 8 件，上限 10 件）"
+  },
+  "track_counts": {
+    "hunyuan_suite": 8,
+    "blender_procedural": 18,
+    "external_vault": 14
+  },
+  "notes": "S02A 出完 L1 定调后按 concept_manifest.json#sourcing_resolution 实锤分轨；本文件在 S01 审批后保持不可变",
+  "assets": [
+    {
+      "asset_id": "landmark_oil_derrick",
+      "name": "中央巨型改造油井钻塔",
+      "category": "landmark",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        16,
+        44,
+        16
+      ],
+      "tri_budget": 120000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "宏伟主体地标：四脚桁架塔身、顶部喷火燃烧臂、挂满镀铬排气管与悬吊车架的巨型改造油井钻塔",
+      "notes": "需 6–7 视角（两张链式 4K 设定图），原生 4096 贴图，120k 三角面上限；所有 L1/L3 概念图必须锁定同一造型",
+      "output_path": "assets/models/landmark/landmark_oil_derrick.glb",
+      "concept_views": [
+        "front",
+        "back",
+        "left",
+        "right",
+        "left_front",
+        "right_front",
+        "top"
+      ],
+      "rig_mode": "none"
+    },
+    {
+      "asset_id": "boss_raider_war_rig",
+      "name": "帮派领主 Boss「轰鸣改造战车巨械」",
+      "category": "boss",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        9.5,
+        5.2,
+        4.6
+      ],
+      "tri_budget": 90000,
+      "material_quota_tag": "mat_chrome_exhaust",
+      "description": "大 Boss：八轮装甲战车，双侧镀铬涡轮油箱与车顶喷火炮塔均可独立打爆殉爆",
+      "notes": "必须拆为层级 part_* 子网格：part_turbo_tank_l / part_turbo_tank_r / part_flame_turret / part_reactor_core / part_wheel_1..8 / part_blade / part_saw_arm；单结构件 1 Primitive，零共面",
+      "output_path": "assets/models/boss/boss_raider_war_rig.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "back",
+        "top"
+      ],
+      "rig_mode": "rigid_parts",
+      "sockets": [
+        "socket_reactor",
+        "socket_turret_pivot"
+      ]
+    },
+    {
+      "asset_id": "enemy_welder_raider",
+      "name": "焊枪掠夺狂徒",
+      "category": "enemy",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.75,
+        1.85,
+        0.55
+      ],
+      "tri_budget": 22000,
+      "material_quota_tag": "mat_painted_scrap_metal",
+      "description": "主要重复敌人（人形）：焊工面罩、废铁护肩、背部燃料罐的焊枪掠夺狂徒",
+      "notes": "设定图必须为对称 A/T-Pose 且不持械；焊枪与燃料罐作为独立刚体装备骨骼挂接",
+      "output_path": "assets/models/enemies/enemy_welder_raider.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "back"
+      ],
+      "rig_mode": "organic_short_b",
+      "sockets": [
+        "socket_hand_r",
+        "socket_back"
+      ]
+    },
+    {
+      "asset_id": "enemy_chrome_brute",
+      "name": "镀铬重装暴徒",
+      "category": "enemy",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        1.15,
+        2.25,
+        0.85
+      ],
+      "tri_budget": 26000,
+      "material_quota_tag": "mat_chrome_exhaust",
+      "description": "主要重复敌人（人形）：镀铬焊接重甲与厚重肩甲的镀铬重装暴徒",
+      "notes": "设定图必须为对称 A/T-Pose 且不持盾；钢门重盾为独立刚体装备 prop_car_door_shield",
+      "output_path": "assets/models/enemies/enemy_chrome_brute.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "back"
+      ],
+      "rig_mode": "organic_short_b",
+      "sockets": [
+        "socket_hand_l",
+        "socket_head"
+      ]
+    },
+    {
+      "asset_id": "enemy_scrap_rotorcraft",
+      "name": "废料旋翼机",
+      "category": "enemy",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        2.6,
+        1.3,
+        2.6
+      ],
+      "tri_budget": 18000,
+      "material_quota_tag": "mat_painted_scrap_metal",
+      "description": "主要重复敌人（机械）：双旋翼废料拼装机体与腹部抛雷舱的废料旋翼机",
+      "notes": "层级 part_*：part_rotor_l / part_rotor_r / part_body / part_bomb_bay / part_fuel_tank",
+      "output_path": "assets/models/enemies/enemy_scrap_rotorcraft.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ],
+      "rig_mode": "rigid_parts"
+    },
+    {
+      "asset_id": "weapon_rivet_flamer_smg",
+      "name": "双管喷火铆钉冲锋枪",
+      "category": "weapon",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.86,
+        0.32,
+        0.12
+      ],
+      "tri_budget": 32000,
+      "material_quota_tag": "mat_chrome_exhaust",
+      "description": "最主要复杂武器：上管铆钉弹链供弹、下管喷火燃料管的双管冲锋枪",
+      "notes": "英雄武器 15k–45k 三角面；跨材质间距 ≥2mm 零共面；两个枪口插槽分别驱动铆钉与喷火特效",
+      "output_path": "assets/models/weapons/weapon_rivet_flamer_smg.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ],
+      "rig_mode": "none",
+      "sockets": [
+        "socket_grip_r",
+        "socket_grip_l",
+        "socket_muzzle_rivet",
+        "socket_muzzle_flame"
+      ]
+    },
+    {
+      "asset_id": "weapon_sawblade_scattergun",
+      "name": "气动高温锯片弹跳霰弹炮",
+      "category": "weapon",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.98,
+        0.34,
+        0.16
+      ],
+      "tri_budget": 30000,
+      "material_quota_tag": "mat_chrome_exhaust",
+      "description": "主要复杂武器：气动储气罐、锯片弹鼓与宽口炮管的弹跳霰弹炮",
+      "notes": "英雄武器 15k–45k 三角面；跨材质间距 ≥2mm 零共面",
+      "output_path": "assets/models/weapons/weapon_sawblade_scattergun.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ],
+      "rig_mode": "none",
+      "sockets": [
+        "socket_grip_r",
+        "socket_grip_l",
+        "socket_muzzle_saw"
+      ]
+    },
+    {
+      "asset_id": "player_arms",
+      "name": "第一人称主角手臂",
+      "category": "player_arms",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.9,
+        0.35,
+        0.78
+      ],
+      "tri_budget": 24000,
+      "material_quota_tag": "mat_canvas_tarp",
+      "description": "第一人称主角手臂：厚帆布袖口与焊工手套，左右手严格解剖镜像",
+      "notes": "总纵深 ≥0.65m、手腕后向延伸 ≥0.50m；必须导出独立 part_arm_l / part_arm_r 与 socket_hand_l / socket_hand_r，严禁双臂横截面外露",
+      "output_path": "assets/models/hero/player_arms.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ],
+      "rig_mode": "rigid_parts",
+      "sockets": [
+        "socket_hand_l",
+        "socket_hand_r"
+      ]
+    },
+    {
+      "asset_id": "collision_arena",
+      "name": "整场实心碰撞壳",
+      "category": "collision",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        68,
+        14,
+        68
+      ],
+      "tri_budget": 4000,
+      "material_quota_tag": "",
+      "description": "由 build-collision.py 依据 level_layout.json 生成的整场实心碰撞壳（玩家 / 敌人 / 弹道共用）",
+      "notes": "可破坏任务目标与弱点不得被烘入永久静态碰撞盒",
+      "output_path": "assets/models/collision.glb",
+      "concept_views": []
+    },
+    {
+      "asset_id": "gadget_fuel_arc_canister",
+      "name": "自制燃油电弧爆裂罐",
+      "category": "gadget",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        0.22,
+        0.34,
+        0.22
+      ],
+      "tri_budget": 9000,
+      "material_quota_tag": "mat_painted_scrap_metal",
+      "description": "战术投掷装置：旧油罐罐体、电弧电极与燃油液位管的自制爆裂罐",
+      "notes": "英雄级程序化件：需独立 L2a 设定图；主菜单维修台与第一人称单手持握共用",
+      "output_path": "assets/models/weapons/gadget_fuel_arc_canister.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ],
+      "sockets": [
+        "socket_grip_r",
+        "socket_throw"
+      ]
+    },
+    {
+      "asset_id": "prop_car_door_shield",
+      "name": "汽车钢门重盾",
+      "category": "gear",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        1.25,
+        1.15,
+        0.14
+      ],
+      "tri_budget": 6000,
+      "material_quota_tag": "mat_painted_scrap_metal",
+      "description": "镀铬重装暴徒的可破坏装备：割下车门改造的钢门重盾（带喷漆骷髅齿轮徽记）",
+      "notes": "骨骼挂接刚体装备，破盾后飞入共享残骸池",
+      "output_path": "assets/models/gear/prop_car_door_shield.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "back"
+      ],
+      "sockets": [
+        "socket_shield_grip"
+      ]
+    },
+    {
+      "asset_id": "prop_welder_torch",
+      "name": "掠夺狂徒焊枪",
+      "category": "gear",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        0.16,
+        0.62,
+        0.12
+      ],
+      "tri_budget": 4000,
+      "material_quota_tag": "mat_chrome_exhaust",
+      "description": "焊枪掠夺狂徒手持焊枪（骨骼挂接可破坏装备）",
+      "notes": "枪口插槽驱动焊弧与喷火特效",
+      "output_path": "assets/models/gear/prop_welder_torch.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right"
+      ],
+      "sockets": [
+        "socket_torch_grip",
+        "socket_torch_tip"
+      ]
+    },
+    {
+      "asset_id": "arch_bus_shell",
+      "name": "废弃大巴车身模块",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        12,
+        3.2,
+        2.6
+      ],
+      "tri_budget": 14000,
+      "material_quota_tag": "mat_painted_scrap_metal",
+      "description": "二层栈桥基础单元：车窗镂空、钣金锈蚀的废弃大巴车身",
+      "notes": "模块化复用：外排双层、内排单层，顶部即栈桥走道",
+      "output_path": "assets/models/arch/arch_bus_shell.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "arch_container_module",
+      "name": "锈蚀集装箱模块",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        6.1,
+        2.6,
+        2.44
+      ],
+      "tri_budget": 6000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "栈桥与掩体单元：带波纹侧板与喷漆帮派标记的锈蚀集装箱",
+      "output_path": "assets/models/arch/arch_container_module.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "arch_catwalk_segment",
+      "name": "钢板栈桥走道模块",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        6,
+        1.1,
+        2
+      ],
+      "tri_budget": 5000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "钢板栈桥走道与护栏模块（格栅走道 + 铆钉护栏）",
+      "output_path": "assets/models/arch/arch_catwalk_segment.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "arch_pipe_gantry",
+      "name": "高架输油管廊模块",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        12,
+        7.5,
+        3.2
+      ],
+      "tri_budget": 12000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "高架输油管廊模块：双层管架、检修走道、阀门与立柱",
+      "notes": "北侧管廊主体，立柱同时充当掩体",
+      "output_path": "assets/models/arch/arch_pipe_gantry.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "arch_oil_tank_silo",
+      "name": "储油罐",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        7,
+        9,
+        7
+      ],
+      "tri_budget": 10000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "储油罐：油库压力叙事与远景天际线构件（带爬梯、压力表与喷漆编号）",
+      "output_path": "assets/models/arch/arch_oil_tank_silo.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "arch_pump_station",
+      "name": "被劫持的输油泵",
+      "category": "objective",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        3.6,
+        3.4,
+        3.2
+      ],
+      "tri_budget": 12000,
+      "material_quota_tag": "mat_chrome_exhaust",
+      "description": "可破坏任务目标：泵体、压力表、焊锁与铁链固定的被劫持输油泵（全场 3 座）",
+      "notes": "目标件：需独立 L2a 设定图；level_layout 中已标 destructible / objective_target，碰撞壳必须跳过",
+      "output_path": "assets/models/arch/arch_pump_station.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "back"
+      ]
+    },
+    {
+      "asset_id": "arch_wreck_ramp",
+      "name": "斜坡战车残骸掩体",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        7.5,
+        2.4,
+        4.2
+      ],
+      "tri_budget": 9000,
+      "material_quota_tag": "mat_painted_scrap_metal",
+      "description": "可攀爬斜坡 + 半掩体：斜躺的报废战车残骸（东侧集装箱巷入口）",
+      "output_path": "assets/models/arch/arch_wreck_ramp.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "arch_gate_breach",
+      "name": "南闸门门楼与破口",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        14,
+        4,
+        3
+      ],
+      "tri_budget": 9000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "玩家入场通道：钢板门楼、被撞开的闸门与帮派喷漆横幅",
+      "output_path": "assets/models/arch/arch_gate_breach.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "arch_derrick_base_platform",
+      "name": "钻塔基座平台与泵房",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        14,
+        1.2,
+        14
+      ],
+      "tri_budget": 8000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "地标底座：钻塔基座平台、泵房与旧厂工牌",
+      "output_path": "assets/models/arch/arch_derrick_base_platform.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "arch_steel_deck_tile",
+      "name": "泼油钢板地面模块",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        4,
+        0.12,
+        4
+      ],
+      "tri_budget": 800,
+      "material_quota_tag": "mat_oil_stained_deck",
+      "description": "4m 网格钢板地面模块：焊缝、铆钉与反光机油泼洒",
+      "notes": "低面数高复用模块，实例化铺满钻塔底院与主通道",
+      "output_path": "assets/models/arch/arch_steel_deck_tile.glb",
+      "concept_views": [
+        "front",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "prop_menu_workbench",
+      "name": "主菜单实体维修台",
+      "category": "menu_stage",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        2.6,
+        1.05,
+        0.95
+      ],
+      "tri_budget": 8000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "主菜单 MM02 构图承载：钢台面、虎钳、转速表与工具挂板的实体维修台",
+      "notes": "主菜单专用真实 GLB：三件武装平放其上，零悬空",
+      "output_path": "assets/models/menu/prop_menu_workbench.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "prop_hanging_car_frame",
+      "name": "悬吊车架",
+      "category": "decor",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        4.2,
+        1.5,
+        1.8
+      ],
+      "tri_budget": 6000,
+      "material_quota_tag": "mat_painted_scrap_metal",
+      "description": "钻塔与管廊悬挂件：被拆空的废车骨架与吊链",
+      "output_path": "assets/models/props/prop_hanging_car_frame.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "prop_chrome_exhaust_stack",
+      "name": "镀铬排气管组",
+      "category": "decor",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        0.6,
+        4.2,
+        0.6
+      ],
+      "tri_budget": 3000,
+      "material_quota_tag": "mat_chrome_exhaust",
+      "description": "钻塔与罐体装饰件：成组镀铬排气管（场景高光来源）",
+      "output_path": "assets/models/props/prop_chrome_exhaust_stack.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "asset_id": "prop_scrap_pile",
+      "name": "废料堆掩体",
+      "category": "decor",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        3.2,
+        1.4,
+        2.6
+      ],
+      "tri_budget": 5000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "废钢、轮胎与钣金混合的废料堆掩体",
+      "output_path": "assets/models/props/prop_scrap_pile.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "right",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "pbr_rusty_steel_plate_4k",
+      "name": "4K 锈蚀钢板材质",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        4,
+        0.02,
+        4
+      ],
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "4K PBR 锈蚀钢板材质（BaseColor / Normal / ORM）",
+      "search_keywords": [
+        "rusty steel plate",
+        "rusted metal",
+        "corrugated steel"
+      ],
+      "source_hint": "ambientcg / polyhaven",
+      "notes": "S02A 联网探源后锁定真实 URL 与许可；非网格材质不参与 GLB 对账"
+    },
+    {
+      "asset_id": "pbr_oil_stained_metal_4k",
+      "name": "4K 油渍金属地面材质",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        4,
+        0.02,
+        4
+      ],
+      "material_quota_tag": "mat_oil_stained_deck",
+      "description": "4K PBR 油渍金属地面材质（低粗糙度反光）",
+      "search_keywords": [
+        "oil stained metal",
+        "dirty metal floor",
+        "greasy steel"
+      ],
+      "source_hint": "ambientcg / polyhaven"
+    },
+    {
+      "asset_id": "pbr_chrome_worn_4k",
+      "name": "4K 磨损镀铬材质",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        2,
+        0.02,
+        2
+      ],
+      "material_quota_tag": "mat_chrome_exhaust",
+      "description": "4K PBR 磨损镀铬金属材质（高金属度低粗糙度）",
+      "search_keywords": [
+        "chrome metal",
+        "polished steel",
+        "worn metal"
+      ],
+      "source_hint": "ambientcg / polyhaven"
+    },
+    {
+      "asset_id": "pbr_painted_scrap_metal_4k",
+      "name": "4K 掉漆喷漆金属材质",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        2,
+        0.02,
+        2
+      ],
+      "material_quota_tag": "mat_painted_scrap_metal",
+      "description": "4K PBR 掉漆喷漆金属材质（废车钣金）",
+      "search_keywords": [
+        "painted metal scratched",
+        "chipped paint metal",
+        "peeling paint"
+      ],
+      "source_hint": "ambientcg / polyhaven"
+    },
+    {
+      "asset_id": "pbr_sand_ground_4k",
+      "name": "4K 荒漠沙地材质",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        4,
+        0.02,
+        4
+      ],
+      "material_quota_tag": "mat_sand_ground",
+      "description": "4K PBR 荒漠沙地材质（堡垒外缘与缺口地面）",
+      "search_keywords": [
+        "desert sand",
+        "dry ground",
+        "arid soil"
+      ],
+      "source_hint": "ambientcg / polyhaven"
+    },
+    {
+      "asset_id": "pbr_rubber_tire_4k",
+      "name": "4K 橡胶材质",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1,
+        0.02,
+        1
+      ],
+      "material_quota_tag": "mat_dark_oil_rubber",
+      "description": "4K PBR 橡胶材质（轮胎、软管与密封件）",
+      "search_keywords": [
+        "rubber",
+        "tire rubber",
+        "black rubber"
+      ],
+      "source_hint": "ambientcg / polyhaven"
+    },
+    {
+      "asset_id": "prop_fuel_drum",
+      "name": "燃油桶",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.6,
+        0.9,
+        0.6
+      ],
+      "tri_budget": 2500,
+      "material_quota_tag": "mat_painted_scrap_metal",
+      "description": "可引爆环境道具：锈蚀燃油桶",
+      "search_keywords": [
+        "oil drum",
+        "steel barrel",
+        "fuel barrel"
+      ],
+      "source_hint": "polyhaven / kenney / quaternius（Tier B 需 Blender 倒角 + 4K PBR 升级）",
+      "output_path": "assets/models/props/prop_fuel_drum.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "prop_supply_crate",
+      "name": "补给箱",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1.1,
+        0.8,
+        0.8
+      ],
+      "tri_budget": 3000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "弹药 / 护甲 / 爆裂罐补给箱",
+      "search_keywords": [
+        "metal crate",
+        "supply crate",
+        "ammo box"
+      ],
+      "source_hint": "polyhaven / blenderkit",
+      "output_path": "assets/models/props/prop_supply_crate.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "prop_tire_stack",
+      "name": "轮胎堆掩体",
+      "category": "decor",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1.6,
+        1.2,
+        1.6
+      ],
+      "tri_budget": 4000,
+      "material_quota_tag": "mat_dark_oil_rubber",
+      "description": "旧轮胎堆（半掩体与场景点缀）",
+      "search_keywords": [
+        "tire stack",
+        "tyre pile",
+        "old tires"
+      ],
+      "source_hint": "polyhaven / sketchfab CC0",
+      "output_path": "assets/models/props/prop_tire_stack.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "prop_engine_block",
+      "name": "报废发动机缸体",
+      "category": "decor",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1.1,
+        0.8,
+        0.7
+      ],
+      "tri_budget": 6000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "废料堆与掩体点缀的报废发动机缸体",
+      "search_keywords": [
+        "engine block",
+        "v8 engine",
+        "car engine"
+      ],
+      "source_hint": "polyhaven / blenderkit",
+      "output_path": "assets/models/props/prop_engine_block.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "prop_jerrycan",
+      "name": "军用油桶",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.35,
+        0.47,
+        0.17
+      ],
+      "tri_budget": 2000,
+      "material_quota_tag": "mat_painted_scrap_metal",
+      "description": "爆裂罐与补给箱点缀用军用油桶",
+      "search_keywords": [
+        "jerrycan",
+        "fuel can",
+        "gas can"
+      ],
+      "source_hint": "polyhaven / kenney",
+      "output_path": "assets/models/props/prop_jerrycan.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "prop_cable_reel",
+      "name": "电缆卷盘",
+      "category": "decor",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1.4,
+        1.4,
+        0.9
+      ],
+      "tri_budget": 3000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "掩体与装饰用电缆卷盘",
+      "search_keywords": [
+        "cable reel",
+        "cable spool",
+        "wire drum"
+      ],
+      "source_hint": "polyhaven / blenderkit",
+      "output_path": "assets/models/props/prop_cable_reel.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "prop_gas_cylinder",
+      "name": "工业气瓶",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.3,
+        1.2,
+        0.3
+      ],
+      "tri_budget": 2000,
+      "material_quota_tag": "mat_chrome_exhaust",
+      "description": "焊枪狂徒补给与场景点缀的工业气瓶",
+      "search_keywords": [
+        "gas cylinder",
+        "industrial gas bottle",
+        "oxygen tank"
+      ],
+      "source_hint": "polyhaven / sketchfab CC0",
+      "output_path": "assets/models/props/prop_gas_cylinder.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ]
+    },
+    {
+      "asset_id": "prop_chain_hoist",
+      "name": "手拉葫芦与铁链",
+      "category": "decor",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.8,
+        1.6,
+        0.6
+      ],
+      "tri_budget": 3000,
+      "material_quota_tag": "mat_rusty_steel_plate",
+      "description": "悬吊车架配套的手拉葫芦与铁链",
+      "search_keywords": [
+        "chain hoist",
+        "chain block",
+        "manual winch"
+      ],
+      "source_hint": "polyhaven / blenderkit",
+      "output_path": "assets/models/props/prop_chain_hoist.glb",
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ]
+    }
+  ]
+}

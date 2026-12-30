@@ -1,0 +1,166 @@
+{
+  "schema": "action-fps-pipeline/golden-shots/v1",
+  "note": "8 个黄金验收机位：覆盖地标仰拍、二层俯瞰、掩体近景、高架管廊、地面反光、环形车道、材质特写与全局回望；S04 拍摄时隐藏 UI 层",
+  "shots": [
+    {
+      "id": "G01",
+      "name": "南闸门逆光仰拍钻塔",
+      "position": [
+        1.5,
+        1.7,
+        26
+      ],
+      "target": [
+        0,
+        16,
+        0
+      ],
+      "fov": 58,
+      "focal_subject": "中央巨型改造油井钻塔与顶部喷火",
+      "foreground": "闸门通道两侧的钢板掩体与机油拖痕",
+      "midground": "环形车道与钻塔基座平台",
+      "background": "焦橙沙暴天穹与油塔剪影",
+      "forbidden": "中心区域出现大面积裸地或黑顶压死"
+    },
+    {
+      "id": "G02",
+      "name": "西侧大巴栈桥二层俯瞰",
+      "position": [
+        -28.2,
+        4.9,
+        10
+      ],
+      "target": [
+        -25,
+        0.8,
+        -6
+      ],
+      "fov": 62,
+      "focal_subject": "二层废弃大巴叠搭栈桥与西泵",
+      "foreground": "栈桥护栏、悬吊车架与铆钉钢板",
+      "midground": "西泵与外院掩体簇",
+      "background": "钻塔桁架与沙尘带",
+      "forbidden": "栈桥平台穿帮切屏或悬空"
+    },
+    {
+      "id": "G03",
+      "name": "东侧集装箱巷与战车残骸斜坡",
+      "position": [
+        22,
+        1.7,
+        16
+      ],
+      "target": [
+        26,
+        1.6,
+        -6
+      ],
+      "fov": 60,
+      "focal_subject": "集装箱叠搭巷道与斜坡战车残骸掩体",
+      "foreground": "残骸斜坡与轮胎堆",
+      "midground": "集装箱栈桥与东泵",
+      "background": "钻塔与夕阳逆光",
+      "forbidden": "巷道尽头出现无打断的空地"
+    },
+    {
+      "id": "G04",
+      "name": "北侧高架输油管廊与北泵",
+      "position": [
+        -8,
+        7.2,
+        -24
+      ],
+      "target": [
+        0,
+        5.6,
+        -26
+      ],
+      "fov": 55,
+      "focal_subject": "高架输油管廊与被劫持的北泵",
+      "foreground": "管廊走道格栅与阀门",
+      "midground": "北泵、焊锁与压力表",
+      "background": "储油罐与沙暴天际线",
+      "forbidden": "管廊下方出现纯黑空洞"
+    },
+    {
+      "id": "G05",
+      "name": "钻塔底院机油钢板反光",
+      "position": [
+        -9,
+        1.6,
+        10
+      ],
+      "target": [
+        3,
+        1,
+        -4
+      ],
+      "fov": 62,
+      "focal_subject": "泼满反光机油的钢板地面与掩体簇",
+      "foreground": "半掩体与油膜反光",
+      "midground": "钻塔基座平台与输油管线",
+      "background": "钻塔桁架与顶部焰光",
+      "forbidden": "地面反光被洗成纯白或出现大面积裸地"
+    },
+    {
+      "id": "G06",
+      "name": "环形车道全景",
+      "position": [
+        -21,
+        2.4,
+        -15
+      ],
+      "target": [
+        0,
+        10,
+        0
+      ],
+      "fov": 60,
+      "focal_subject": "环形车道（首领战场地）与钻塔全景",
+      "foreground": "车道边缘掩体与油桶",
+      "midground": "环形车道与基座平台",
+      "background": "钻塔全貌与沙暴",
+      "forbidden": "车道被掩体堵塞或出现平台穿帮"
+    },
+    {
+      "id": "G07",
+      "name": "镀铬排气管与悬吊车架特写",
+      "position": [
+        -6,
+        2.9,
+        -6
+      ],
+      "target": [
+        0,
+        10,
+        0
+      ],
+      "fov": 45,
+      "focal_subject": "钻塔挂满的镀铬排气管与悬吊车架",
+      "foreground": "铆钉桁架与焊缝",
+      "midground": "镀铬排气管组与悬吊车架",
+      "background": "焰光与逆光尘带",
+      "forbidden": "金属暗部死黑或高光过曝成白块"
+    },
+    {
+      "id": "G08",
+      "name": "管廊高空回望全堡",
+      "position": [
+        10,
+        7.2,
+        -24
+      ],
+      "target": [
+        -2,
+        1.5,
+        16
+      ],
+      "fov": 70,
+      "focal_subject": "自北管廊回望整座炼油堡的立体拓扑",
+      "foreground": "管廊护栏与压力表",
+      "midground": "钻塔、环形车道与两侧栈桥",
+      "background": "南闸门门楼与沙暴天际线",
+      "forbidden": "远景缺少天际线层次或出现大片空白地面"
+    }
+  ]
+}

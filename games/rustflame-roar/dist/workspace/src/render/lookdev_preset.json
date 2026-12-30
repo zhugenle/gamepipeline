@@ -1,0 +1,154 @@
+{
+  "schema": "action-fps-pipeline/knowledge-render-preset/v1",
+  "renderer": "three-knowledge-postprocessing",
+  "mode": "knowledge",
+  "scale": 1,
+  "toneMapping": "ACESFilmic",
+  "exposure": 0.732,
+  "environmentIntensity": 1.0,
+  "sky": {
+    "recipeUid": "render.sky.sunset",
+    "sunAzimuthDeg": -45,
+    "sunElevationDeg": 11,
+    "sunRadiusDeg": 2.1,
+    "power": 1,
+    "warmth": 0.84,
+    "glow": 1,
+    "tint": 0,
+    "bandStrength": 1,
+    "bandExtent": 1,
+    "overcast": 0.2,
+    "overcastBrightness": 0.9,
+    "cloud": 0.5,
+    "cloudTint": 0.85,
+    "iblSize": 256
+  },
+  "shadows": {
+    "enabled": true,
+    "type": "PCFSoftShadowMap",
+    "mapSize": 2048
+  },
+  "ao": {
+    "enabled": true,
+    "recipeUid": "render.screen.ao",
+    "halfRes": true,
+    "aoRadius": 1.4,
+    "distanceFalloff": 1,
+    "intensity": 2.2
+  },
+  "display": {
+    "recipeUid": "render.grade.exposure",
+    "ev": -0.85,
+    "baseGain": 1
+  },
+  "bloom": {
+    "enabled": true,
+    "recipeUid": "render.grade.bloom",
+    "strength": 0.28,
+    "radius": 0.76,
+    "threshold": 1.23
+  },
+  "grade": {
+    "enabled": true,
+    "recipeUid": "render.grade.grade",
+    "warmth": 0.18,
+    "contrast": 1.22,
+    "saturation": 1.0
+  },
+  "vignette": {
+    "enabled": true,
+    "amount": 0.36,
+    "onset": 0.22,
+    "softness": 0.79
+  },
+  "grain": {
+    "enabled": true,
+    "amount": 0.022
+  },
+  "haze": {
+    "enabled": true,
+    "recipeUid": "render.env.sand",
+    "density": 0.016,
+    "near": 12,
+    "height": 2.4,
+    "falloff": 0.22,
+    "color": "#d98b4a"
+  },
+  "sand": {
+    "enabled": true,
+    "recipeUid": "render.weather.sand",
+    "density": 0.3,
+    "speed": 6.2,
+    "direction": -21,
+    "gust": 0.68,
+    "lift": 2.2,
+    "grains": 0.18,
+    "bandShape": 1.3,
+    "bandFrequency": 2.2,
+    "bandContrast": 1.1
+  },
+  "heat": {
+    "enabled": true,
+    "recipeUid": "render.lens.heat",
+    "source": "air",
+    "offset": 2.5,
+    "speed": 1.15,
+    "scale": 0.7,
+    "falloff": 4
+  },
+  "flare": {
+    "enabled": true,
+    "recipeUid": "render.optics.flare",
+    "brightness": 0.64,
+    "size": 1.16,
+    "fade": 0.42,
+    "threshold": 1.6
+  },
+  "lighting": {
+    "recipeUid": "render.grade.lighting",
+    "key": {
+      "color": "#ffac62",
+      "intensity": 5.6,
+      "distance": 105,
+      "shadow": {
+        "mapSize": 2048,
+        "left": -52,
+        "right": 52,
+        "bottom": -24,
+        "top": 46,
+        "near": 10,
+        "far": 170,
+        "bias": -0.0004,
+        "normalBias": 0.04
+      }
+    },
+    "fill": {
+      "color": "#b4ffef",
+      "intensity": 0.494,
+      "azimuthOffsetRad": 2.2934,
+      "polarRad": 1.27,
+      "distance": 60
+    },
+    "hemisphere": {
+      "sky": "#c5f3ff",
+      "intensity": 0.217,
+      "groundScale": 0.38
+    }
+  },
+  "bevel": {
+    "enabled": true,
+    "mode": "shader_bevel",
+    "recipeUid": "render.detail.bevel",
+    "width": 0.012,
+    "radius": 0.012,
+    "strength": 1,
+    "angle": 38
+  },
+  "wear": {
+    "enabled": true,
+    "recipeUid": "render.detail.wear",
+    "width": 0.022,
+    "coverage": 0.78
+  },
+  "lookdevProfileId": "wasteland_desert_combat"
+}

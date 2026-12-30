@@ -1,0 +1,42 @@
+{
+  "schema": "action-fps-pipeline/ui-assets-manifest/v1",
+  "updatedAt": "2026-12-29T02:35:49.685Z",
+  "title_treatment": {
+    "mode": "stylized_font",
+    "font_family": "Anton",
+    "css_file": "workspace/src/ui/assets/fonts.css"
+  },
+  "fonts": [
+    {
+      "family": "Anton",
+      "role": "title",
+      "source": "google-fonts",
+      "source_url": "https://fonts.googleapis.com/css2?family=Anton:wght@400&display=swap",
+      "license": "OFL-1.1",
+      "css_file": "workspace/src/ui/assets/fonts.css",
+      "files": [
+        "workspace/src/ui/assets/fonts/anton_01.woff2",
+        "workspace/src/ui/assets/fonts/anton_02.woff2",
+        "workspace/src/ui/assets/fonts/anton_03.woff2"
+      ],
+      "fetchedAt": "2026-12-29T02:34:01.986Z"
+    },
+    {
+      "family": "Barlow Condensed",
+      "role": "display",
+      "source": "google-fonts",
+      "source_url": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap",
+      "license": "OFL-1.1",
+      "css_file": "workspace/src/ui/assets/fonts.css",
+      "files": [
+        "workspace/src/ui/assets/fonts/barlow_condensed_01.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_02.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_03.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_04.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_05.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_06.woff2"
+      ],
+      "fetchedAt": "2026-12-29T02:35:49.684Z"
+    }
+  ]
+}

@@ -1,0 +1,749 @@
+{
+  "schema": "action-fps-pipeline/game-spec/v1",
+  "project": "3a-fps-boss-ui-12282226",
+  "title": "锈焰轰鸣 RUSTFLAME ROAR",
+  "high_concept": "焦橙沙暴夕阳下突袭铬牙帮霸占的废车拼装炼油堡：赶在油库引爆前摧毁三座劫持输油泵，再用喷火铆钉、弹跳锯片与燃油电弧罐把帮派领主的轰鸣战车连同镀铬油箱一起送上天。",
+  "genre": {
+    "subgenre": "废土朋克 · 目标突袭型动作 FPS（含巨型载具 Boss 战）",
+    "camera": "第一人称（真实挂载 player_arms 视模，零悬空枪械）",
+    "pacing": "南闸门突入 → 三座输油泵自由顺序强攻（每座触发一次改装 3 选 1）→ Boss 三阶段 → 胜利",
+    "session_length_min": [
+      14,
+      20
+    ],
+    "target_resolution": "1920x1080",
+    "frame_budget_p95_ms": 33.33
+  },
+  "core_loop": [
+    "突入并读清战场：夕阳逆光下的钻塔地标 + 三座输油泵空间标记 + 油库倒计时",
+    "选择一条绕行路线接近目标泵：西侧大巴栈桥 / 中线钻塔底院 / 东侧集装箱巷 / 高架管廊",
+    "用三件机制迥异的武装破解不同威胁：喷火铆钉压制杂兵、弹跳锯片切盾破甲、电弧爆裂罐封路并引爆油箱",
+    "摧毁泵 → 战地改装 3 选 1 → 敌方增援升级 → 倒计时获得缓冲",
+    "三泵全毁 → 领主战车绕塔登场 → 打爆弱点打断大招 → 多段殉爆解体 → 胜利"
+  ],
+  "player": {
+    "health": 100,
+    "armor": {
+      "max": 100,
+      "regen_delay_sec": 4,
+      "regen_per_sec": 22,
+      "note": "脱战 ≤4s 自动回复，掩体后可持续回甲"
+    },
+    "post_hit_grace_sec": 0.25,
+    "movement": {
+      "walk_mps": 5.2,
+      "sprint_mps": 7.8,
+      "crouch_mps": 2.8,
+      "jump_height_m": 1.15,
+      "step_height_m": 0.45,
+      "slide_distance_m": 4.5,
+      "slide_damage_reduction": 0.3
+    },
+    "viewmodel": {
+      "arms_asset": "player_arms",
+      "min_effective_depth_m": 0.65,
+      "per_weapon_grip": "每把武器独立握持配置见 weapons[*].gripMode；单手装备自动收起左臂，严禁左臂穿模与断臂横截面外露"
+    }
+  },
+  "weapons": [
+    {
+      "id": "weapon_rivet_flamer_smg",
+      "asset_id": "weapon_rivet_flamer_smg",
+      "name": "双管喷火铆钉冲锋枪",
+      "slot": 1,
+      "role": "中距离压制 + 近距离点燃（双模式变形核心武器）",
+      "gripMode": "two_handed",
+      "mode_toggle_key": "V",
+      "modes": [
+        {
+          "id": "rivet",
+          "name": "铆钉连射",
+          "fire_input": "LMB",
+          "damage": 14,
+          "rpm": 780,
+          "mag": 45,
+          "reserve": 270,
+          "effective_range_m": 45,
+          "headshot_mult": 1.8,
+          "projectile": "高速铆钉弹道（带飞行曳光窗），命中钢板溅射火星",
+          "note": "默认模式，远程点射与持续压制"
+        },
+        {
+          "id": "flame",
+          "name": "喷火",
+          "fire_input": "LMB（按 V 切到喷火模式后）",
+          "dps": 55,
+          "range_m": 9,
+          "cone_deg": 22,
+          "fuel_max": 100,
+          "fuel_per_sec": 9,
+          "ignite": {
+            "dps": 12,
+            "duration_sec": 3
+          },
+          "note": "锥形持续火流，点燃敌人与地面机油形成火墙；燃料靠击杀与补给回收"
+        }
+      ],
+      "ads": {
+        "fov_deg": [
+          78,
+          40
+        ],
+        "note": "机械照门，喷火模式下收束锥角"
+      },
+      "reload_sec": 2.2,
+      "sockets": [
+        "socket_grip_r",
+        "socket_grip_l",
+        "socket_muzzle_rivet",
+        "socket_muzzle_flame"
+      ],
+      "counter": "焊枪掠夺狂徒 / 废料旋翼机（点燃油箱）",
+      "weak_against": "镀铬重装暴徒的钢门重盾（正面格挡 85%）"
+    },
+    {
+      "id": "weapon_sawblade_scattergun",
+      "asset_id": "weapon_sawblade_scattergun",
+      "name": "气动高温锯片弹跳霰弹炮",
+      "slot": 2,
+      "role": "破盾破甲 + 多目标弹跳链",
+      "gripMode": "two_handed",
+      "fire": {
+        "input": "LMB",
+        "damage": 120,
+        "bounces": 3,
+        "bounce_damage_decay": 0.65,
+        "bounce_seek_radius_m": 4,
+        "rpm": 55,
+        "mag": 5,
+        "reserve": 30,
+        "reload_sec": 2.6,
+        "spread_deg": 6,
+        "ads_spread_mult": 0.6,
+        "note": "发射高温锯片弹，命中后最多弹跳 3 次并自动寻找 4m 内下一个目标"
+      },
+      "pneumatic_pressure": {
+        "full_pressure": 100,
+        "cost_per_shot": 34,
+        "regen_per_sec": 55,
+        "regen_delay_sec": 1.2,
+        "note": "连续射击掉压掉射速，停火 1.2s 回满，形成节奏窗口"
+      },
+      "special": {
+        "shield_damage_mult": 3,
+        "armor_pierce": true,
+        "note": "锯片可切穿汽车钢门重盾并继续弹跳"
+      },
+      "sockets": [
+        "socket_grip_r",
+        "socket_grip_l",
+        "socket_muzzle_saw"
+      ],
+      "counter": "镀铬重装暴徒 / Boss 镀铬涡轮油箱",
+      "weak_against": "远距离成群旋翼机"
+    },
+    {
+      "id": "gadget_fuel_arc_canister",
+      "asset_id": "gadget_fuel_arc_canister",
+      "name": "自制燃油电弧爆裂罐",
+      "slot": 3,
+      "role": "范围爆破 + 电弧连锁 + 地面火池封路（战术投掷装置）",
+      "gripMode": "one_handed",
+      "throw": {
+        "input": "LMB（按住蓄力远投）",
+        "fuse_sec": 0.8,
+        "carry_max": 3,
+        "cooldown_sec": 1.5,
+        "radius_m": 5.5,
+        "damage_center": 180,
+        "damage_edge": 60
+      },
+      "arc_chain": {
+        "targets": 3,
+        "range_m": 6,
+        "damage": 45,
+        "stun_sec": 1.2
+      },
+      "fire_pool": {
+        "duration_sec": 6,
+        "dps": 20,
+        "radius_m": 3.2
+      },
+      "special": {
+        "boss_tank_mult": 2.5,
+        "note": "命中 Boss 镀铬涡轮油箱触发殉爆"
+      },
+      "sockets": [
+        "socket_grip_r",
+        "socket_throw"
+      ],
+      "counter": "成群敌人 / Boss 油箱 / 旋翼机投雷落点",
+      "weak_against": "单体重装暴徒（需先破盾）"
+    }
+  ],
+  "tactical_actions": [
+    {
+      "id": "buttstock_bash",
+      "name": "枪托冲撞",
+      "key": "F",
+      "damage": 55,
+      "knockback_m": 3.5,
+      "shield_damage": 250,
+      "stagger_sec": 0.9,
+      "cooldown_sec": 1.2,
+      "note": "近身反制，无需匕首；可破钢门重盾并把敌人推下栈桥"
+    },
+    {
+      "id": "slide",
+      "name": "滑铲",
+      "key": "Ctrl（冲刺中）",
+      "distance_m": 4.5,
+      "damage_reduction": 0.3,
+      "cooldown_sec": 1
+    },
+    {
+      "id": "interact",
+      "name": "拾取补给",
+      "key": "E",
+      "note": "补给箱：弹药 / 护甲板 / 爆裂罐"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_welder_raider",
+      "asset_id": "enemy_welder_raider",
+      "name": "焊枪掠夺狂徒",
+      "type": "enemy",
+      "role": "主要重复敌人 · 沿集装箱栈桥扑袭的快速突击兵",
+      "rig_mode": "organic_short_b",
+      "hp": 90,
+      "speed_mps": 5.6,
+      "behavior": [
+        "栈桥巡逻",
+        "发现玩家后沿最近路线扑袭",
+        "近距焊枪喷火",
+        "被点燃后乱窜并引燃同伴"
+      ],
+      "attacks": [
+        {
+          "id": "torch_flare",
+          "name": "焊枪喷火",
+          "telegraph_sec": 0.7,
+          "range_m": 5,
+          "damage": 18,
+          "note": "面罩抬起 + 焊枪预热红光"
+        },
+        {
+          "id": "arc_poke",
+          "name": "焊弧盲射",
+          "telegraph_sec": 0.6,
+          "range_m": 14,
+          "damage": 12,
+          "note": "中距离冷蓝焊弧点射"
+        }
+      ],
+      "weakpoints": [
+        {
+          "id": "fuel_pack",
+          "name": "背部燃料罐",
+          "hp": 40,
+          "on_break": "殉爆：自身死亡并对 3.5m 内造成 60 伤害"
+        }
+      ],
+      "destructible_parts": [
+        {
+          "part": "part_fuel_pack",
+          "effect": "殉爆"
+        },
+        {
+          "part": "part_torch",
+          "effect": "失去喷火攻击"
+        }
+      ],
+      "articulation": "骨骼蒙皮（头/躯干/四肢）+ 骨骼挂接可破坏焊枪与燃料罐",
+      "drops": [
+        "铆钉弹",
+        "喷火燃料"
+      ],
+      "counter": "喷火点燃 / 爆裂罐电弧麻痹 / 枪托冲撞推下栈桥"
+    },
+    {
+      "id": "enemy_chrome_brute",
+      "asset_id": "enemy_chrome_brute",
+      "name": "镀铬重装暴徒",
+      "type": "enemy",
+      "role": "主要重复敌人 · 举汽车钢门重盾推进的重装精英",
+      "rig_mode": "organic_short_b",
+      "hp": 340,
+      "speed_mps": 2.6,
+      "behavior": [
+        "正面举盾推进",
+        "格挡正面 85% 伤害",
+        "盾击破防",
+        "盾破后硬直并改用霰弹"
+      ],
+      "attacks": [
+        {
+          "id": "shield_slam",
+          "name": "钢门盾击",
+          "telegraph_sec": 1,
+          "range_m": 3.2,
+          "damage": 45,
+          "knockback_m": 4,
+          "note": "抬盾后仰 + 盾面反光闪白"
+        },
+        {
+          "id": "scrap_shotgun",
+          "name": "废料霰弹",
+          "telegraph_sec": 0.9,
+          "range_m": 12,
+          "damage": 30,
+          "note": "盾破后启用"
+        }
+      ],
+      "weakpoints": [
+        {
+          "id": "shield_gap",
+          "name": "盾缝与头盔",
+          "note": "仅侧后与盾缝可造成全额伤害"
+        }
+      ],
+      "destructible_parts": [
+        {
+          "part": "part_car_door_shield",
+          "hp": 260,
+          "effect": "破盾：失去格挡、硬直 2.6s、盾体飞入共享残骸池"
+        },
+        {
+          "part": "part_helmet",
+          "effect": "头盔击落：暴露头部弱点倍率 ×2"
+        }
+      ],
+      "articulation": "骨骼蒙皮 + 独立刚体可破坏钢门重盾（prop_car_door_shield）",
+      "drops": [
+        "护甲板",
+        "锯片弹"
+      ],
+      "counter": "锯片弹跳切盾 / 枪托冲撞破盾 / 绕侧后"
+    },
+    {
+      "id": "enemy_scrap_rotorcraft",
+      "asset_id": "enemy_scrap_rotorcraft",
+      "name": "废料旋翼机",
+      "type": "enemy",
+      "role": "主要重复敌人 · 盘旋抛雷的空中威胁",
+      "rig_mode": "rigid_parts",
+      "hp": 150,
+      "speed_mps": 9,
+      "behavior": [
+        "6–9m 高度盘旋",
+        "周期性抛雷",
+        "被击伤后拉升规避",
+        "旋翼被毁后失控坠毁"
+      ],
+      "attacks": [
+        {
+          "id": "bomb_drop",
+          "name": "抛雷",
+          "telegraph_sec": 0.9,
+          "damage": 55,
+          "radius_m": 3.5,
+          "note": "舱门打开 + 蜂鸣 + 落点地面红圈预警（零穿地）"
+        }
+      ],
+      "weakpoints": [
+        {
+          "id": "rotor",
+          "name": "双旋翼",
+          "hp": 60,
+          "on_break": "失控坠毁并对落点 4m 内造成 70 伤害"
+        }
+      ],
+      "destructible_parts": [
+        {
+          "part": "part_rotor_l",
+          "effect": "失衡坠毁"
+        },
+        {
+          "part": "part_rotor_r",
+          "effect": "失衡坠毁"
+        },
+        {
+          "part": "part_bomb_bay",
+          "effect": "失去抛雷能力"
+        }
+      ],
+      "articulation": "层级 part_* 刚体关节（旋翼自转、舱门开合、机身倾斜）",
+      "drops": [
+        "爆裂罐"
+      ],
+      "counter": "喷火点燃油箱 / 锯片打断旋翼 / 爆裂罐范围伤害"
+    },
+    {
+      "id": "boss_raider_war_rig",
+      "asset_id": "boss_raider_war_rig",
+      "name": "帮派领主 Boss「轰鸣改造战车巨械」",
+      "type": "boss",
+      "role": "首领 · 可打爆殉爆的巨型改造战车",
+      "rig_mode": "rigid_parts",
+      "hp": 9000,
+      "mechanics_ref": "game_spec.boss（阶段/前摇/弱点/死亡演出的唯一真源）",
+      "destructible_parts": [
+        {
+          "part": "part_turbo_tank_l",
+          "effect": "殉爆并削弱转向与冲撞"
+        },
+        {
+          "part": "part_turbo_tank_r",
+          "effect": "殉爆并削弱转向与冲撞"
+        },
+        {
+          "part": "part_flame_turret",
+          "effect": "殉爆并打断大招"
+        },
+        {
+          "part": "part_reactor_core",
+          "effect": "暴露后伤害 ×2"
+        }
+      ],
+      "articulation": "层级 part_* 关节（八轮滚动、车头铲刃升降、炮塔回转、链锯吊臂摆动、油箱可脱离）",
+      "drops": [
+        "胜利"
+      ]
+    }
+  ],
+  "boss": {
+    "id": "boss_raider_war_rig",
+    "name": "帮派领主 Boss「轰鸣改造战车巨械」",
+    "asset_id": "boss_raider_war_rig",
+    "arena": "环形车道（绕钻塔半径约 20m，宽 ≥6m）",
+    "entrance": "三泵全毁后油塔泄压阀爆鸣，Boss 从北侧管廊下方破墙驶入，沿环形车道逆时针绕塔半圈后正对玩家，触发名牌与弱点扫描",
+    "hp": 9000,
+    "locomotion": "实时朝向追踪（yaw = atan2(-dx, -dz)，严禁 lookAt 或固定朝向），沿环形车道巡游与冲撞，遵守 resolveCircleObstacles 不穿掩体；转弯半径 6m",
+    "phases": [
+      {
+        "id": "p1",
+        "name": "碾压巡游",
+        "hp_range": [
+          1,
+          0.66
+        ],
+        "behavior": "绕塔巡游 + 铲刃冲撞 + 炮塔喷火横扫，周期 6s",
+        "weakpoints_active": [
+          "tank_l",
+          "tank_r"
+        ]
+      },
+      {
+        "id": "p2",
+        "name": "烈焰拖网",
+        "hp_range": [
+          0.66,
+          0.33
+        ],
+        "trigger": "HP ≤ 66% 或任一涡轮油箱被打爆",
+        "behavior": "加速并拖出燃烧尾迹，新增链锯吊臂横扫与燃油抛洒，召唤旋翼机与狂徒增援",
+        "weakpoints_active": [
+          "tank_l",
+          "tank_r",
+          "turret"
+        ]
+      },
+      {
+        "id": "p3",
+        "name": "殉爆临界",
+        "hp_range": [
+          0.33,
+          0
+        ],
+        "trigger": "HP ≤ 33% 且双侧油箱均已殉爆",
+        "behavior": "车身起火、冲撞连发、熔毁大招蓄力（可被打爆炮塔打断），反应炉暴露",
+        "weakpoints_active": [
+          "turret",
+          "reactor"
+        ]
+      }
+    ],
+    "telegraphed_attacks": [
+      {
+        "id": "ram",
+        "name": "铲刃冲撞",
+        "telegraph_sec": 1.2,
+        "cue": "引擎轰鸣升调 + 车头铲刃抬起 + 地面橙红预警带",
+        "damage": 70,
+        "dodge": "侧向滑铲离开预警带或躲到全掩体后"
+      },
+      {
+        "id": "turret_sweep",
+        "name": "车顶喷火炮塔横扫",
+        "telegraph_sec": 0.9,
+        "cue": "炮塔转向 + 喷口发红 + 蜂鸣",
+        "damage_per_sec": 28,
+        "dodge": "贴地掩体后或绕到车后"
+      },
+      {
+        "id": "saw_arm",
+        "name": "链锯吊臂横扫",
+        "telegraph_sec": 1,
+        "phase": "p2",
+        "cue": "吊臂抬起 + 锯链空转火花",
+        "damage": 55,
+        "dodge": "后撤离开扇形范围"
+      },
+      {
+        "id": "fuel_spray",
+        "name": "燃油抛洒",
+        "telegraph_sec": 0.8,
+        "phase": "p2",
+        "cue": "尾部喷口喷油 + 地面油膜反光",
+        "damage": 20,
+        "note": "留下可被点燃的油膜"
+      },
+      {
+        "id": "meltdown",
+        "name": "熔毁大招",
+        "telegraph_sec": 1.5,
+        "phase": "p3",
+        "cue": "全车警灯 + 反应炉过载红光 + 环形预警",
+        "damage": 120,
+        "interrupt": "打爆车顶喷火炮塔可打断"
+      }
+    ],
+    "weakpoints": [
+      {
+        "id": "tank_l",
+        "name": "左侧镀铬涡轮油箱",
+        "hp": 1000,
+        "break_effect": "殉爆（对 Boss 造成 1200 伤害）+ 该侧推进器失效（转向变慢 35%、冲撞冷却 +2s）+ 溅射火池",
+        "counter": "锯片破甲 / 爆裂罐 ×2.5"
+      },
+      {
+        "id": "tank_r",
+        "name": "右侧镀铬涡轮油箱",
+        "hp": 1000,
+        "break_effect": "殉爆（对 Boss 造成 1200 伤害）+ 该侧推进器失效（转向变慢 35%、冲撞冷却 +2s）+ 溅射火池",
+        "counter": "锯片破甲 / 爆裂罐 ×2.5"
+      },
+      {
+        "id": "turret",
+        "name": "车顶喷火炮塔",
+        "hp": 1200,
+        "phase": "p2",
+        "break_effect": "殉爆 900 伤害 + 失去喷火横扫 + 打断熔毁大招",
+        "counter": "高处管廊俯射 / 锯片弹跳"
+      },
+      {
+        "id": "reactor",
+        "name": "驾驶舱后反应炉",
+        "phase": "p3",
+        "note": "双油箱与炮塔全毁后暴露，伤害 ×2"
+      }
+    ],
+    "counterplay": [
+      "弱点标签由 spatial_markers 非重叠三向扇形排布，靠近中心 30% 自动抬升避让",
+      "每次大招前 ≥0.8s 动作前摇 + 地面预警（水平烘焙环仅绕 rotation.y 自转，零穿地）",
+      "打断成功触发硬直 2.2s 并暴露反应炉"
+    ],
+    "death_sequence": {
+      "min_duration_sec": 2.4,
+      "stages": [
+        "0.0s 炮塔炸飞并拖出火尾",
+        "0.6s 双侧油箱二次殉爆，车身被掀离地面",
+        "1.2s 车身解体为多面体残骸并落入共享残骸池",
+        "1.8s 残骸燃烧、浓烟升腾、反应炉熄灭",
+        "2.4s 切胜利尾声"
+      ]
+    },
+    "qa_hook": "window.__FPS_QA__.spawnBoss()"
+  },
+  "match_flow": {
+    "timer": {
+      "label": "油库引爆倒计时",
+      "standard_sec": 840,
+      "pump_destroyed_bonus_sec": 90,
+      "on_zero": "油库引爆 → 失败结算"
+    },
+    "stages": [
+      {
+        "id": "breach",
+        "name": "南闸门突入",
+        "objective": "突入堡垒并抵达钻塔底院",
+        "spawn": [
+          {
+            "enemy": "enemy_welder_raider",
+            "count": 3
+          }
+        ],
+        "on_complete": "进入 pumps 阶段"
+      },
+      {
+        "id": "pumps",
+        "name": "摧毁三座劫持输油泵",
+        "objective": "摧毁输油泵 0/3",
+        "order": "自由顺序（西 / 东 / 北）",
+        "pump_guards": {
+          "pump_west": [
+            {
+              "enemy": "enemy_welder_raider",
+              "count": 5
+            },
+            {
+              "enemy": "enemy_scrap_rotorcraft",
+              "count": 2
+            }
+          ],
+          "pump_east": [
+            {
+              "enemy": "enemy_chrome_brute",
+              "count": 2
+            },
+            {
+              "enemy": "enemy_welder_raider",
+              "count": 4
+            }
+          ],
+          "pump_north": [
+            {
+              "enemy": "enemy_welder_raider",
+              "count": 4
+            },
+            {
+              "enemy": "enemy_chrome_brute",
+              "count": 1
+            },
+            {
+              "enemy": "enemy_scrap_rotorcraft",
+              "count": 3
+            }
+          ]
+        },
+        "on_each_destroyed": "战地改装 3 选 1 + 增援波次 + 倒计时 +90s",
+        "on_all_destroyed": "进入 boss 阶段"
+      },
+      {
+        "id": "boss",
+        "name": "击败帮派领主",
+        "objective": "击败「轰鸣改造战车巨械」",
+        "reinforcements": [
+          {
+            "enemy": "enemy_scrap_rotorcraft",
+            "count": 2
+          },
+          {
+            "enemy": "enemy_welder_raider",
+            "count": 3
+          }
+        ],
+        "on_complete": "进入 victory 阶段"
+      },
+      {
+        "id": "victory",
+        "name": "夺回堡垒",
+        "objective": "油库压力释放，钻塔转为安全焰"
+      }
+    ]
+  },
+  "progression": {
+    "type": "pump_break_mod_choice",
+    "summary": "每摧毁一座输油泵触发战地改装台 3 选 1（共 3 次）；击杀掉落废料零件用于补给箱兑换",
+    "trigger": "pump_destroyed",
+    "picks": 3,
+    "currency": {
+      "id": "scrap",
+      "name": "废料零件",
+      "source": "击杀与拆解掉落",
+      "use": "补给箱兑换弹药 / 护甲板 / 爆裂罐"
+    },
+    "upgrade_pool": [
+      {
+        "id": "mod_rivet_core",
+        "name": "穿甲铆钉弹芯",
+        "effect": "铆钉伤害 +35% 并穿透 1 个目标",
+        "hud": "改装槽图标 + 伤害数字变黄"
+      },
+      {
+        "id": "mod_pressure_tank",
+        "name": "加压燃料罐",
+        "effect": "喷火射程 +40%、燃料上限 +50%",
+        "hud": "燃料液位管上限刻度外扩"
+      },
+      {
+        "id": "mod_saw_rebound",
+        "name": "锯片回弹",
+        "effect": "锯片弹跳次数 +2",
+        "hud": "弹跳计数灯增加两枚"
+      },
+      {
+        "id": "mod_arc_chain",
+        "name": "电弧连锁",
+        "effect": "爆裂罐连锁目标 +2、冷却 -25%",
+        "hud": "爆裂罐图标显示 5 连锁"
+      },
+      {
+        "id": "mod_chrome_plate",
+        "name": "镀铬护甲板",
+        "effect": "护甲上限 +50、脱战回复延迟 -1s",
+        "hud": "护甲刻度外扩"
+      },
+      {
+        "id": "mod_scrap_recycle",
+        "name": "废料回收",
+        "effect": "补给掉落 +50%、弹药上限 +25%",
+        "hud": "弹药表上限刻度外扩"
+      },
+      {
+        "id": "mod_turbo_boots",
+        "name": "涡轮靴",
+        "effect": "冲刺速度 +15%、滑铲距离 +30%",
+        "hud": "速度表红线区外扩"
+      },
+      {
+        "id": "mod_overdrive_bolt",
+        "name": "过载枪机",
+        "effect": "射速 +20%、换弹时间 -20%",
+        "hud": "射速指示灯常亮"
+      }
+    ],
+    "feedback": "HUD 左下改装槽实时显示已装模组图标与层数，枪械手感与数值即时变化"
+  },
+  "difficulty": {
+    "default": "standard",
+    "tiers": [
+      {
+        "id": "recruit",
+        "label": "入门",
+        "enemy_damage_mult": 0.65,
+        "enemy_hp_mult": 0.85,
+        "timer_sec": 1080,
+        "supply_mult": 1.4
+      },
+      {
+        "id": "standard",
+        "label": "标准（默认）",
+        "enemy_damage_mult": 1,
+        "enemy_hp_mult": 1,
+        "timer_sec": 840,
+        "supply_mult": 1
+      },
+      {
+        "id": "veteran",
+        "label": "老兵",
+        "enemy_damage_mult": 1.35,
+        "enemy_hp_mult": 1.15,
+        "timer_sec": 720,
+        "supply_mult": 0.8
+      }
+    ],
+    "armor_regen_delay_sec": 4,
+    "post_hit_grace_sec": 0.25,
+    "note": "默认锁定标准难度：初见玩家凭走位掩体与护甲回复即可打通至击败 Boss"
+  },
+  "win_lose": {
+    "victory": "三座输油泵全毁且 Boss 被击败 → 油库压力释放 → 胜利结算",
+    "defeat": [
+      "玩家生命归零",
+      "油库倒计时归零（油库引爆）"
+    ],
+    "restart": "结算页一键重开或返回主菜单"
+  }
+}

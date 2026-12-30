@@ -1,0 +1,524 @@
+{
+  "schema": "action-fps-pipeline/art-bible/v1",
+  "project": "3a-fps-boss-ui-12282226",
+  "theme": "废土朋克 · 焦橙沙暴夕阳 · 镀铬锈钢炼油堡垒",
+  "style_pillars": [
+    "夕阳逆光的焦橙沙暴",
+    "镀铬锈钢与反光机油",
+    "废车拼装的立体战区",
+    "汽车转速表 × 废土喷漆 UI"
+  ],
+  "color_script": {
+    "ratio": "60-30-10",
+    "dominant_60": {
+      "name": "焦橙沙暴环境基调",
+      "hex": [
+        "#C96A1E",
+        "#E08A32",
+        "#8A4A1C",
+        "#3A2418"
+      ],
+      "usage": "天穹与沙尘、锈钢、地面机油反光、远景雾色"
+    },
+    "secondary_30": {
+      "name": "镀铬与冷钢架构",
+      "hex": [
+        "#C9CFD6",
+        "#7C8794",
+        "#2B3138",
+        "#5A4A3C"
+      ],
+      "usage": "镀铬排气管与涡轮油箱、钢门重盾、集装箱、悬吊车架"
+    },
+    "accent_10": {
+      "name": "HDR 战斗引导发光",
+      "hex": [
+        "#4FD8FF",
+        "#FF7A1A",
+        "#FF3B2F",
+        "#FFC400"
+      ],
+      "usage": "冷蓝焊弧、喷火橙、危险红、目标黄（仅用于引导与危险提示）"
+    },
+    "lighting_mood": "低角度落日逆光 + 钻塔焰光 + 冷蓝焊弧三层光源",
+    "rules": [
+      "场景整体暖调，战斗引导与危险提示必须用冷蓝 / 亮黄 / 危险红从暖色里跳出来",
+      "禁止出现与世界观无关的高饱和紫、青绿植被或洁净纯白",
+      "UI 强调色与场景强调色同源，保证引导可读"
+    ]
+  },
+  "material_quota_plan": {
+    "specularRatio": 0.72,
+    "metallicRatio": 0.65,
+    "specular_roughness_threshold": 0.55,
+    "metallic_threshold": 0.5,
+    "weighting": "按可见表面积加权",
+    "slots": [
+      {
+        "id": "mat_rusty_steel_plate",
+        "name": "锈蚀钢板",
+        "area_ratio": 0.22,
+        "metallic": 0.62,
+        "roughness": 0.48,
+        "specular": true,
+        "usage": "钻塔桁架、集装箱、管廊、栈桥",
+        "source_hint": "pbr_rusty_steel_plate_4k"
+      },
+      {
+        "id": "mat_oil_stained_deck",
+        "name": "泼油钢板地面",
+        "area_ratio": 0.18,
+        "metallic": 0.52,
+        "roughness": 0.16,
+        "specular": true,
+        "usage": "钻塔底院与主通道地面（机油反光）",
+        "source_hint": "pbr_oil_stained_metal_4k"
+      },
+      {
+        "id": "mat_chrome_exhaust",
+        "name": "镀铬排气管与涡轮",
+        "area_ratio": 0.1,
+        "metallic": 1,
+        "roughness": 0.1,
+        "specular": true,
+        "usage": "排气管、涡轮油箱、喷火炮塔",
+        "source_hint": "pbr_chrome_worn_4k"
+      },
+      {
+        "id": "mat_painted_scrap_metal",
+        "name": "喷漆废车钣金",
+        "area_ratio": 0.15,
+        "metallic": 0.55,
+        "roughness": 0.4,
+        "specular": true,
+        "usage": "大巴车身、悬吊车架、钢门重盾",
+        "source_hint": "pbr_painted_scrap_metal_4k"
+      },
+      {
+        "id": "mat_dark_oil_rubber",
+        "name": "机油橡胶与轮胎",
+        "area_ratio": 0.07,
+        "metallic": 0,
+        "roughness": 0.46,
+        "specular": true,
+        "usage": "轮胎、软管、密封件",
+        "source_hint": "pbr_rubber_tire_4k"
+      },
+      {
+        "id": "mat_sand_ground",
+        "name": "荒漠沙地",
+        "area_ratio": 0.14,
+        "metallic": 0,
+        "roughness": 0.86,
+        "specular": false,
+        "usage": "堡垒外缘与缺口地面",
+        "source_hint": "pbr_sand_ground_4k"
+      },
+      {
+        "id": "mat_concrete_bunker",
+        "name": "混凝土基座",
+        "area_ratio": 0.08,
+        "metallic": 0,
+        "roughness": 0.78,
+        "specular": false,
+        "usage": "泵房基座、闸门墩",
+        "source_hint": "程序化建模"
+      },
+      {
+        "id": "mat_canvas_tarp",
+        "name": "帆布与防尘布",
+        "area_ratio": 0.06,
+        "metallic": 0,
+        "roughness": 0.9,
+        "specular": false,
+        "usage": "遮阳布、补给遮盖",
+        "source_hint": "程序化建模"
+      }
+    ],
+    "note": "规划值需在 S04 实测达标；不足时优先增加金属与反光构件，不得降低阈值"
+  },
+  "lookdev_plan": {
+    "mode": "knowledge",
+    "profile_id": "wasteland_desert_combat",
+    "profile_usage": "采用该档案明确列出的备选组合（沙尘环境 + 夕阳时段）；固定天穹方案不适用，因为本作需要可调的低角度落日逆光",
+    "environment": {
+      "selection": "沙尘环境（常规环境，UID 见 knowledge_plan.render）",
+      "pairing_rule": "必须且仅搭配 1 个天空时段"
+    },
+    "sky_period": {
+      "selection": "夕阳时段（低位橙阳 + 蓝紫天顶）",
+      "note": "提供全场景逆光主光与冷暖对比；不得再叠加第二个天空时段"
+    },
+    "ibl": {
+      "type": "HalfFloat PMREM 环境贴图",
+      "note": "高金属场景必须提供高动态环境反射，避免暗部死黑"
+    },
+    "lighting_hierarchy": [
+      "主光：低角度落日逆光（暖橙），自南闸门方向斜射",
+      "次光：钻塔顶部焰光与输油泵火口（暖橙白，局部衰减点光）",
+      "冷补：焊弧与工作灯（冷蓝），只打交火区与掩体边缘",
+      "规则：地标与交火区照度必须高于外围背景墙"
+    ],
+    "local_lights": {
+      "min_count": 6,
+      "types": [
+        "PointLight",
+        "SpotLight"
+      ],
+      "note": "所有战斗与特效点光永久 visible=true，只调制 intensity，避免着色器重编译"
+    },
+    "fog": {
+      "type": "高度雾 + 远景沙尘",
+      "color": "#EC9E32",
+      "note": "拉出前中远三层景深"
+    },
+    "bloom": {
+      "enabled": true,
+      "note": "高光溢出只用于焰光、焊弧与镀铬高光"
+    },
+    "bevel": {
+      "enabled": true,
+      "note": "真实渲染倒角（knowledge_plan.render 中的 detail.bevel），严禁假倒角标记"
+    },
+    "wear": {
+      "enabled": true,
+      "note": "金属边缘磨损（knowledge_plan.render 中的 detail.wear）"
+    },
+    "post_stack": "公开栈 three + postprocessing + n8ao（EffectComposer + N8AOPostPass + SanitizeHdrEffect + BloomEffect + ToneMappingEffect）",
+    "grade": {
+      "warmth": 0.58,
+      "contrast": 1.14,
+      "saturation": 0.98,
+      "note": "胶片颗粒强度上限 0.03"
+    },
+    "weather": {
+      "selection": "贴地沙带 + 飞砂 + 热浪折射",
+      "note": "每张静态帧都必须一眼读出沙暴与热浪"
+    },
+    "guardrails": [
+      "仅 1 个主环境预设 + 1 个天空时段",
+      "HDR 清洗必须紧贴辉光之前",
+      "倒角与磨损必须真实生效",
+      "金属暗部禁止死黑：IBL 与局部光必须同时在场"
+    ]
+  },
+  "ui_style_bible": {
+    "mode": "knowledge",
+    "main_menu_archetype": "MM02",
+    "main_menu_archetype_label": "实体维修台 / 武器架检视式",
+    "style_dna": [
+      "ui.style.scrapyard_rust_wasteland",
+      "ui.style.hazard_monolith"
+    ],
+    "design_thesis": "汽车转速表 × 废土喷漆：数值装在会抖动的机械表盘与液位管里，按钮是可以拧动的钢制部件，文字像用喷漆模板刷在钢板上",
+    "diegetic_craft_vocabulary": {
+      "frame_material_and_corners": {
+        "name": "铆钉焊板框体",
+        "spec": "不对称切割的暗钢板底板（深炭褐）+ 四角六角铆钉 + 焊缝亮线；危险区加黑黄警示斜纹窄带；严禁通用 1px 线框 + 蓝黑毛玻璃",
+        "tokens": [
+          "--ui-plate-rust",
+          "--ui-rivet",
+          "--ui-weld-seam",
+          "--ui-hazard-stripe"
+        ]
+      },
+      "numeric_containers": {
+        "name": "转速表与液位管",
+        "spec": "生命与护甲用 220° 转速表盘（红线区 + 换挡灯）；弹药用机械滚轮计数；喷火燃料用玻璃液位管；油库倒计时用压力表指针 + 红色警戒区",
+        "tokens": [
+          "--ui-dial",
+          "--ui-dial-redline",
+          "--ui-shift-led",
+          "--ui-tube"
+        ]
+      },
+      "controls_physical_form": {
+        "name": "钢键、拨片与拉杆",
+        "spec": "主按钮 = 带铆钉的铬黄钢板键（≥110×36px，实体底座 + 呼吸光晕 + [ENTER] 徽章）；滑块 = 带刻度的拉杆；开关 = 机械拨片；弹窗 = 挂在钢梁上的工单夹板；结算 = 盖火漆钢印",
+        "tokens": [
+          "--ui-keycap",
+          "--ui-lever",
+          "--ui-toggle",
+          "--ui-clipboard",
+          "--ui-stamp"
+        ]
+      },
+      "typography_and_micro_inscriptions": {
+        "name": "喷漆模板字 + 钢印铭文",
+        "spec": "标题用喷漆模板字（带漆雾边缘与轻微滴漆），正文用窄体工业无衬线 + 等宽数字；边框刻微缩钢印铭文（如 PUMP-02 / PSI 9,800 / NO STEP）",
+        "tokens": [
+          "--ui-font-title",
+          "--ui-font-body",
+          "--ui-font-mono",
+          "--ui-stencil-edge"
+        ]
+      },
+      "iconography": [
+        {
+          "id": "icon_flame",
+          "name": "喷火",
+          "motif": "三瓣火舌 + 铆钉弹头"
+        },
+        {
+          "id": "icon_saw",
+          "name": "锯片",
+          "motif": "缺口圆锯 + 弹跳弧线"
+        },
+        {
+          "id": "icon_canister",
+          "name": "爆裂罐",
+          "motif": "油罐 + 电弧折线"
+        },
+        {
+          "id": "icon_pump",
+          "name": "输油泵",
+          "motif": "泵体 + 压力表指针"
+        },
+        {
+          "id": "icon_shield",
+          "name": "重盾",
+          "motif": "钢门 + 铆钉"
+        },
+        {
+          "id": "icon_rotor",
+          "name": "旋翼机",
+          "motif": "双旋翼 + 抛雷"
+        },
+        {
+          "id": "icon_timer",
+          "name": "油库倒计时",
+          "motif": "压力表 + 红色警戒弧"
+        },
+        {
+          "id": "icon_wrench",
+          "name": "改装",
+          "motif": "扳手 + 齿轮"
+        }
+      ]
+    },
+    "color_tokens": {
+      "plate_rust": "#2A1E17",
+      "plate_dark": "#17120E",
+      "chrome_yellow": "#FFC400",
+      "weld_blue": "#4FD8FF",
+      "danger_red": "#FF3B2F",
+      "oil_green": "#7BD88F",
+      "text_bone": "#EDE3D2",
+      "text_dim": "#A89984"
+    },
+    "main_menu": {
+      "archetype": "MM02",
+      "composition": "前景实体维修台上平放三件武装（零悬空），2D 矢量引线从部件指向说明标签；远景门洞望向钻塔与夕阳；顶部极简横条导航（≤9% 高）；底右难度与 DEPLOY",
+      "stage3d": "menu_stage.js 挂载 prop_menu_workbench + 三件武装 GLB + 远景 S04 场景",
+      "cta": {
+        "label": "DEPLOY",
+        "min_px": [
+          110,
+          36
+        ],
+        "affordances": [
+          "高反差铬黄钢板底座",
+          "呼吸光晕",
+          "[ENTER] 徽章"
+        ],
+        "enter_starts_game": true
+      },
+      "required_controls": [
+        "difficulty",
+        "loadout",
+        "deploy",
+        "settings",
+        "briefing"
+      ]
+    },
+    "hud_layout": {
+      "quadrants": [
+        "top_left_objective",
+        "top_center_boss_and_timer",
+        "top_right_comms",
+        "bottom_left_vitals_and_mods",
+        "bottom_center_action_prompt_dock",
+        "bottom_right_ammo_and_weapons"
+      ],
+      "center_clear_pct": 30,
+      "edge_bar_max_height_pct": 12,
+      "notes": [
+        "中心 30% 瞄准区零遮挡（720p 与 1080p 均需实测）",
+        "Boss 血条与油库倒计时同轴，弱点标签走三向扇形排布"
+      ]
+    },
+    "keycap_prompt_style": {
+      "name": "铆钉钢键帽",
+      "spec": "铬黄实底 + 深色键字 + 2px 倒角高光 + 按压阴影；出现时同步脉冲对应 HUD 槽位",
+      "max_height_px": 64
+    },
+    "redlines": [
+      "盖住标题只看 UI 也必须能认出这是废土炼油堡：铆钉焊板 + 转速表 + 喷漆模板字",
+      "严禁裸露浏览器原生表单控件与廉价 Unicode 图标",
+      "主菜单 DEPLOY 必须一眼可见且按 [ENTER] 立刻进游戏",
+      "所有界面文字必须在 720p 与 1080p 下可读"
+    ]
+  },
+  "vfx_plan": {
+    "mode": "knowledge",
+    "palette": {
+      "flame_core": "#FFF3C4",
+      "flame_mid": "#FF7A1A",
+      "flame_deep": "#C2260E",
+      "arc_blue": "#4FD8FF",
+      "spark_gold": "#FFC400",
+      "smoke_dark": "#1B1714",
+      "oil_sheen": "#3B2A1E"
+    },
+    "rhythm": {
+      "fire": "短促高频（铆钉）/ 持续翻滚（喷火）",
+      "impact": "金属命中必须溅火星与多面体碎片；人形命中必须溅血雾与碎块",
+      "explosion": "先白热核心，再黑烟，最后地面焦痕冷却",
+      "screen": "仅在暴击、爆炸与受击时触发，中心 30% 始终清零"
+    },
+    "actions": [
+      {
+        "action": "primary_fire",
+        "triggers": [
+          "铆钉枪口焰",
+          "喷火持续火流",
+          "锯片弹道曳光"
+        ],
+        "recipe_uids": [
+          "vfx.gun.muzzle_flash",
+          "vfx.str.flamethrower_stream",
+          "vfx.gun.ballistic_tracer"
+        ]
+      },
+      {
+        "action": "hit_and_crit",
+        "triggers": [
+          "钢板火花",
+          "人形溅血",
+          "护盾破口"
+        ],
+        "recipe_uids": [
+          "vfx.imp.multisurface_sparks",
+          "vfx.imp.polyhedral_debris_burst"
+        ]
+      },
+      {
+        "action": "tactical_or_melee",
+        "triggers": [
+          "枪托冲撞冲击",
+          "焊弧火星喷瀑"
+        ],
+        "recipe_uids": [
+          "vfx.str.welding_spark_waterfall"
+        ]
+      },
+      {
+        "action": "explosion",
+        "triggers": [
+          "爆裂罐火球",
+          "Boss 油箱殉爆",
+          "油桶引爆"
+        ],
+        "recipe_uids": [
+          "vfx.exp.fuel_tank_fireball",
+          "vfx.bem.chain_lightning_arc"
+        ]
+      },
+      {
+        "action": "movement",
+        "triggers": [
+          "滑铲尘浪",
+          "冲刺火花"
+        ],
+        "recipe_uids": [
+          "vfx.pattern.gpu_instanced_ribbon_puff_pools"
+        ]
+      },
+      {
+        "action": "player_damaged",
+        "triggers": [
+          "受击红弧",
+          "低血心跳暗角",
+          "屏幕色散"
+        ],
+        "recipe_uids": [
+          "vfx.pattern.zero_readback_webgl2_screen_fx"
+        ]
+      }
+    ],
+    "screen_feedback": [
+      "镜头解析阻尼后坐",
+      "暴击与近战顿帧",
+      "距离衰减镜头震动",
+      "方向受击红弧",
+      "低血心跳暗角",
+      "爆炸径向模糊与色散"
+    ],
+    "redlines": [
+      "严禁方块几何 + 基础材质的塑料棒火花，必须用相机法向软光条带",
+      "所有特效网格关闭阴影与射线命中，池化预分配，零每帧分配",
+      "地面预警环水平烘焙且仅绕自转轴旋转，零穿地",
+      "武器光效色不得覆盖受击目标表面材质（金属出火花、人形出血雾）"
+    ]
+  },
+  "knowledge_plan": {
+    "render": {
+      "mandatory": [
+        "render.env.sand",
+        "render.sky.sunset",
+        "render.weather.sand",
+        "render.lens.heat",
+        "render.optics.flare",
+        "render.pattern.public_postprocessing_stack",
+        "render.pattern.hdr_ibl_local_lights",
+        "render.detail.bevel",
+        "render.detail.wear",
+        "render.grade.bloom"
+      ]
+    },
+    "ui": {
+      "mandatory": [
+        "ui.style.scrapyard_rust_wasteland",
+        "ui.style.hazard_monolith",
+        "ui.contract.key_prompt",
+        "ui.contract.objective_tracker",
+        "ui.contract.world_waypoint",
+        "ui.contract.boss_health_bar",
+        "ui.contract.primary_action",
+        "ui.contract.option_selector",
+        "ui.contract.settings_panel",
+        "ui.contract.title_header"
+      ]
+    },
+    "vfx": {
+      "mandatory": [
+        "vfx.gun.muzzle_flash",
+        "vfx.gun.ballistic_tracer",
+        "vfx.str.flamethrower_stream",
+        "vfx.str.welding_spark_waterfall",
+        "vfx.imp.multisurface_sparks",
+        "vfx.imp.polyhedral_debris_burst",
+        "vfx.exp.fuel_tank_fireball",
+        "vfx.bem.chain_lightning_arc",
+        "vfx.pattern.gpu_instanced_ribbon_puff_pools",
+        "vfx.pattern.zero_readback_webgl2_screen_fx"
+      ]
+    }
+  },
+  "audio_direction": {
+    "sourcing": "优先复用 pipeline/libraries/sfx 本地 CC0 库，其次从 14 个免版权音频站下载，生成式 API 仅作最后兜底",
+    "layers": [
+      "武器层：铆钉连射、喷火轰鸣、锯片尖啸、爆裂罐电弧与爆燃",
+      "命中层：钢板火花、人形受击、破盾金属撞击",
+      "环境层：沙暴风声、钻塔低频轰鸣、机油滴落、焊弧嘶鸣",
+      "界面层：钢键点击、表盘指针、警报蜂鸣"
+    ],
+    "dynamic_bgm": "突入 → 三泵 → Boss 三段递进，Boss 阶段加入低频鼓点与引擎节奏",
+    "spatial": "HRTF 三维空间化，敌方引擎与旋翼声必须可定位",
+    "key_cues": [
+      "油库倒计时最后 60 秒警报",
+      "Boss 冲撞前摇引擎升调",
+      "弱点殉爆的金属尖啸"
+    ]
+  }
+}

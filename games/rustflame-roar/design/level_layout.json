@@ -1,0 +1,1223 @@
+{
+  "schema": "action-fps-pipeline/level-layout/v1",
+  "units": "米",
+  "axes": {
+    "up": "+Y",
+    "east": "+X",
+    "north": "-Z",
+    "entry": "玩家自南闸门（z=+29）面向 -Z 突入"
+  },
+  "architecture_module": {
+    "grid_m": 4,
+    "storey_height_m": 3.2,
+    "wall_height_m": 12,
+    "overhead_ceiling_height_m": 12
+  },
+  "bounds": [
+    -34,
+    -34,
+    34,
+    34
+  ],
+  "floor": 0,
+  "max_open_span_m": 8.5,
+  "ring_road": {
+    "center": [
+      0,
+      0
+    ],
+    "inner_radius_m": 17,
+    "outer_radius_m": 23,
+    "width_m": 6,
+    "note": "Boss 巡游与冲撞车道：环内禁止放置掩体与遮挡体，地面为泼油钢板"
+  },
+  "zones": [
+    {
+      "id": "zone_south_gate",
+      "name": "南闸门突入区",
+      "bounds": [
+        -13,
+        23,
+        13,
+        34
+      ],
+      "note": "门楼、破口与入场通道"
+    },
+    {
+      "id": "zone_derrick_yard",
+      "name": "钻塔底院",
+      "bounds": [
+        -16,
+        -16,
+        16,
+        16
+      ],
+      "note": "机油钢板地面、强反射、掩体最密"
+    },
+    {
+      "id": "zone_west_bus_stacks",
+      "name": "西侧大巴栈桥区",
+      "bounds": [
+        -34,
+        -18,
+        -23,
+        18
+      ],
+      "note": "二层废弃大巴叠搭栈桥"
+    },
+    {
+      "id": "zone_east_container_alley",
+      "name": "东侧集装箱巷",
+      "bounds": [
+        23,
+        -18,
+        34,
+        18
+      ],
+      "note": "集装箱叠搭与战车残骸斜坡"
+    },
+    {
+      "id": "zone_north_gantry",
+      "name": "北侧高架管廊区",
+      "bounds": [
+        -26,
+        -34,
+        26,
+        -23
+      ],
+      "note": "高架输油管廊与北泵平台"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route_west_catwalk",
+      "name": "西线大巴栈桥",
+      "summary": "南闸门 → 西侧外院 → 大巴栈桥（y=3.2）→ 西泵 → 北管廊",
+      "waypoints": [
+        [
+          0,
+          0,
+          29
+        ],
+        [
+          -18,
+          0,
+          24
+        ],
+        [
+          -23,
+          0,
+          14
+        ],
+        [
+          -28.2,
+          3.2,
+          6
+        ],
+        [
+          -25,
+          0,
+          8
+        ],
+        [
+          -23,
+          0,
+          -14
+        ],
+        [
+          -23,
+          5.5,
+          -23
+        ]
+      ],
+      "cover": "中量",
+      "risk": "低（侧翼迂回，视野受栈桥遮挡）"
+    },
+    {
+      "id": "route_center_derrick",
+      "name": "中线钻塔底院",
+      "summary": "南闸门 → 钻塔底院掩体群 → 环形车道 → 北管廊",
+      "waypoints": [
+        [
+          0,
+          0,
+          29
+        ],
+        [
+          -5,
+          0,
+          20
+        ],
+        [
+          -9,
+          0,
+          11
+        ],
+        [
+          -11,
+          0,
+          8
+        ],
+        [
+          0,
+          1.2,
+          9
+        ],
+        [
+          0,
+          0,
+          -10
+        ],
+        [
+          0,
+          5.5,
+          -23
+        ]
+      ],
+      "cover": "密集",
+      "risk": "高（穿越 Boss 车道，正面对抗重装暴徒）"
+    },
+    {
+      "id": "route_east_alley",
+      "name": "东线集装箱巷",
+      "summary": "南闸门 → 战车残骸斜坡 → 集装箱顶（y=2.6 / 5.2）→ 东泵",
+      "waypoints": [
+        [
+          0,
+          0,
+          29
+        ],
+        [
+          18,
+          0,
+          24
+        ],
+        [
+          22,
+          0,
+          12
+        ],
+        [
+          27.7,
+          2.6,
+          8
+        ],
+        [
+          24,
+          0,
+          -8
+        ],
+        [
+          23,
+          0,
+          -14
+        ],
+        [
+          23,
+          5.5,
+          -23
+        ]
+      ],
+      "cover": "中量",
+      "risk": "中（巷道狭窄，旋翼机可从上方压顶）"
+    },
+    {
+      "id": "route_high_gantry",
+      "name": "高架管廊环线",
+      "summary": "西栈桥高层 → 北管廊（y=5.5）→ 东集装箱顶，形成高空绕后环线",
+      "waypoints": [
+        [
+          -28.2,
+          3.2,
+          -6
+        ],
+        [
+          -31.4,
+          6.4,
+          -15
+        ],
+        [
+          -23,
+          5.5,
+          -23
+        ],
+        [
+          0,
+          5.5,
+          -26
+        ],
+        [
+          23,
+          5.5,
+          -23
+        ],
+        [
+          31.5,
+          5.2,
+          6
+        ]
+      ],
+      "cover": "少量（暴露）",
+      "risk": "中（可俯射三泵与 Boss，但易被旋翼机与抛雷针对）"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "plat_derrick_base",
+      "name": "钻塔基座平台",
+      "y": 1.2,
+      "thickness_m": 1.2,
+      "bounds": [
+        -7,
+        -7,
+        7,
+        7
+      ],
+      "note": "地标底座，四面可上"
+    },
+    {
+      "id": "plat_west_row_b_top",
+      "name": "西侧大巴一层栈桥",
+      "y": 3.2,
+      "thickness_m": 0.4,
+      "bounds": [
+        -29.5,
+        -16,
+        -26.9,
+        16
+      ],
+      "note": "内排大巴顶面走道"
+    },
+    {
+      "id": "plat_west_row_a_top",
+      "name": "西侧大巴二层栈桥",
+      "y": 6.4,
+      "thickness_m": 0.4,
+      "bounds": [
+        -34,
+        -16,
+        -31.4,
+        16
+      ],
+      "note": "外排双层大巴顶面，可俯瞰全堡"
+    },
+    {
+      "id": "plat_east_row_b_top",
+      "name": "东侧集装箱一层顶",
+      "y": 2.6,
+      "thickness_m": 0.3,
+      "bounds": [
+        26.5,
+        -16,
+        28.94,
+        16
+      ],
+      "note": "内排集装箱顶面"
+    },
+    {
+      "id": "plat_east_row_a_top",
+      "name": "东侧集装箱二层顶",
+      "y": 5.2,
+      "thickness_m": 0.3,
+      "bounds": [
+        31.5,
+        -16,
+        34,
+        16
+      ],
+      "note": "外排双层集装箱顶面"
+    },
+    {
+      "id": "plat_north_gantry",
+      "name": "北侧高架输油管廊",
+      "y": 5.5,
+      "thickness_m": 0.6,
+      "bounds": [
+        -24,
+        -29,
+        24,
+        -23
+      ],
+      "note": "管廊检修走道，北泵在此"
+    },
+    {
+      "id": "plat_gatehouse_roof",
+      "name": "南闸门门楼顶",
+      "y": 4,
+      "thickness_m": 0.5,
+      "bounds": [
+        -12,
+        27,
+        12,
+        31
+      ],
+      "note": "入场后首个制高点"
+    }
+  ],
+  "ramps": [
+    {
+      "id": "ramp_derrick_south",
+      "start": [
+        0,
+        0,
+        10.5
+      ],
+      "end": [
+        0,
+        1.2,
+        7.5
+      ],
+      "width_m": 4
+    },
+    {
+      "id": "ramp_derrick_north",
+      "start": [
+        0,
+        0,
+        -10.5
+      ],
+      "end": [
+        0,
+        1.2,
+        -7.5
+      ],
+      "width_m": 4
+    },
+    {
+      "id": "ramp_west_south",
+      "start": [
+        -21,
+        0,
+        12
+      ],
+      "end": [
+        -26.9,
+        3.2,
+        12
+      ],
+      "width_m": 3,
+      "note": "上西侧一层栈桥"
+    },
+    {
+      "id": "ramp_west_mid",
+      "start": [
+        -29.5,
+        3.2,
+        -8
+      ],
+      "end": [
+        -31.4,
+        6.4,
+        -15
+      ],
+      "width_m": 2,
+      "note": "两排大巴之间的钢梯，通二层栈桥"
+    },
+    {
+      "id": "ramp_east_wreck",
+      "start": [
+        22,
+        0,
+        12
+      ],
+      "end": [
+        26.5,
+        2.6,
+        12
+      ],
+      "width_m": 4,
+      "note": "斜坡战车残骸（arch_wreck_ramp）充当可攀爬斜坡"
+    },
+    {
+      "id": "ramp_east_south",
+      "start": [
+        21,
+        0,
+        -12
+      ],
+      "end": [
+        26.5,
+        2.6,
+        -12
+      ],
+      "width_m": 3,
+      "note": "集装箱钢梯"
+    },
+    {
+      "id": "ramp_east_mid",
+      "start": [
+        28.94,
+        2.6,
+        8
+      ],
+      "end": [
+        31.5,
+        5.2,
+        14
+      ],
+      "width_m": 2,
+      "note": "通东侧二层顶"
+    },
+    {
+      "id": "ramp_north_west",
+      "start": [
+        -23,
+        0,
+        -14
+      ],
+      "end": [
+        -23,
+        5.5,
+        -23
+      ],
+      "width_m": 3,
+      "note": "上北侧管廊"
+    },
+    {
+      "id": "ramp_north_east",
+      "start": [
+        23,
+        0,
+        -14
+      ],
+      "end": [
+        23,
+        5.5,
+        -23
+      ],
+      "width_m": 3,
+      "note": "上北侧管廊"
+    },
+    {
+      "id": "ramp_gantry_to_west_high",
+      "start": [
+        -26,
+        5.5,
+        -23
+      ],
+      "end": [
+        -31.4,
+        6.4,
+        -17
+      ],
+      "width_m": 2.4,
+      "note": "管廊通往西侧二层栈桥的跨场钢桥"
+    },
+    {
+      "id": "ramp_gatehouse",
+      "start": [
+        -20,
+        0,
+        29
+      ],
+      "end": [
+        -12,
+        4,
+        29
+      ],
+      "width_m": 3,
+      "note": "上门楼顶"
+    }
+  ],
+  "cover_clusters": [
+    {
+      "id": "cluster_inner_sw",
+      "half_cover_1_1m": [
+        [
+          -11,
+          0,
+          8
+        ],
+        [
+          -9,
+          0,
+          11
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          -13,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "cluster_inner_se",
+      "half_cover_1_1m": [
+        [
+          11,
+          0,
+          8
+        ],
+        [
+          9,
+          0,
+          11
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          13,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "cluster_inner_nw",
+      "half_cover_1_1m": [
+        [
+          -11,
+          0,
+          -8
+        ],
+        [
+          -9,
+          0,
+          -11
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          -13,
+          0,
+          -5
+        ]
+      ]
+    },
+    {
+      "id": "cluster_inner_ne",
+      "half_cover_1_1m": [
+        [
+          11,
+          0,
+          -8
+        ],
+        [
+          9,
+          0,
+          -11
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          13,
+          0,
+          -5
+        ]
+      ]
+    },
+    {
+      "id": "cluster_south_plaza",
+      "half_cover_1_1m": [
+        [
+          -5,
+          0,
+          15
+        ],
+        [
+          5,
+          0,
+          15
+        ],
+        [
+          -4,
+          0,
+          25
+        ],
+        [
+          4,
+          0,
+          25
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          -8,
+          0,
+          24
+        ],
+        [
+          8,
+          0,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "cluster_west_yard",
+      "half_cover_1_1m": [
+        [
+          -24,
+          0,
+          -10
+        ],
+        [
+          -24,
+          0,
+          15
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          -25,
+          0,
+          -2
+        ]
+      ]
+    },
+    {
+      "id": "cluster_east_yard",
+      "half_cover_1_1m": [
+        [
+          24,
+          0,
+          10
+        ],
+        [
+          24,
+          0,
+          -16
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          25,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cluster_north_under_gantry",
+      "half_cover_1_1m": [
+        [
+          -8,
+          0,
+          -26
+        ],
+        [
+          8,
+          0,
+          -26
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          -14,
+          0,
+          -25
+        ],
+        [
+          14,
+          0,
+          -25
+        ]
+      ]
+    }
+  ],
+  "occluders": [
+    {
+      "id": "occ_west_bus_row_a",
+      "min": [
+        -34,
+        0,
+        -16
+      ],
+      "max": [
+        -31.4,
+        6.4,
+        16
+      ],
+      "asset_id": "arch_bus_shell",
+      "note": "外排双层废弃大巴"
+    },
+    {
+      "id": "occ_west_bus_row_b",
+      "min": [
+        -29.5,
+        0,
+        -16
+      ],
+      "max": [
+        -26.9,
+        3.2,
+        16
+      ],
+      "asset_id": "arch_bus_shell",
+      "note": "内排单层废弃大巴"
+    },
+    {
+      "id": "occ_east_container_row_a",
+      "min": [
+        31.5,
+        0,
+        -16
+      ],
+      "max": [
+        34,
+        5.2,
+        16
+      ],
+      "asset_id": "arch_container_module",
+      "note": "外排双层集装箱"
+    },
+    {
+      "id": "occ_east_container_row_b",
+      "min": [
+        26.5,
+        0,
+        -16
+      ],
+      "max": [
+        28.94,
+        2.6,
+        16
+      ],
+      "asset_id": "arch_container_module",
+      "note": "内排单层集装箱"
+    },
+    {
+      "id": "occ_gatehouse_west",
+      "min": [
+        -12,
+        0,
+        27
+      ],
+      "max": [
+        -4,
+        4,
+        31
+      ],
+      "asset_id": "arch_gate_breach",
+      "note": "门楼西翼"
+    },
+    {
+      "id": "occ_gatehouse_east",
+      "min": [
+        4,
+        0,
+        27
+      ],
+      "max": [
+        12,
+        4,
+        31
+      ],
+      "asset_id": "arch_gate_breach",
+      "note": "门楼东翼（中间 8m 为入场通道）"
+    }
+  ],
+  "pillars": [
+    {
+      "id": "pillar_gantry_w2",
+      "position": [
+        -20,
+        0,
+        -26
+      ],
+      "size": [
+        1.2,
+        5.5,
+        1.2
+      ],
+      "asset_id": "arch_pipe_gantry"
+    },
+    {
+      "id": "pillar_gantry_w1",
+      "position": [
+        -10,
+        0,
+        -26
+      ],
+      "size": [
+        1.2,
+        5.5,
+        1.2
+      ],
+      "asset_id": "arch_pipe_gantry"
+    },
+    {
+      "id": "pillar_gantry_c",
+      "position": [
+        0,
+        0,
+        -26
+      ],
+      "size": [
+        1.2,
+        5.5,
+        1.2
+      ],
+      "asset_id": "arch_pipe_gantry"
+    },
+    {
+      "id": "pillar_gantry_e1",
+      "position": [
+        10,
+        0,
+        -26
+      ],
+      "size": [
+        1.2,
+        5.5,
+        1.2
+      ],
+      "asset_id": "arch_pipe_gantry"
+    },
+    {
+      "id": "pillar_gantry_e2",
+      "position": [
+        20,
+        0,
+        -26
+      ],
+      "size": [
+        1.2,
+        5.5,
+        1.2
+      ],
+      "asset_id": "arch_pipe_gantry"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "landmark_oil_derrick",
+      "min": [
+        -3.5,
+        1.2,
+        -3.5
+      ],
+      "max": [
+        3.5,
+        44,
+        3.5
+      ],
+      "asset_id": "landmark_oil_derrick",
+      "note": "中央巨型改造油井钻塔（塔身实心碰撞核）"
+    },
+    {
+      "id": "landmark_oil_silo_nw",
+      "min": [
+        -33,
+        0,
+        -33
+      ],
+      "max": [
+        -26,
+        9,
+        -26
+      ],
+      "asset_id": "arch_oil_tank_silo",
+      "note": "西北储油罐"
+    },
+    {
+      "id": "landmark_oil_silo_ne",
+      "min": [
+        26,
+        0,
+        -33
+      ],
+      "max": [
+        33,
+        9,
+        -26
+      ],
+      "asset_id": "arch_oil_tank_silo",
+      "note": "东北储油罐"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "pump_west",
+      "asset_id": "arch_pump_station",
+      "position": [
+        -25,
+        0,
+        8
+      ],
+      "destructible": true,
+      "objective_target": true,
+      "hp": 900,
+      "note": "西泵：被焊死的输油泵，锯片与爆裂罐对其有加成"
+    },
+    {
+      "id": "pump_east",
+      "asset_id": "arch_pump_station",
+      "position": [
+        24,
+        0,
+        -8
+      ],
+      "destructible": true,
+      "objective_target": true,
+      "hp": 900,
+      "note": "东泵"
+    },
+    {
+      "id": "pump_north",
+      "asset_id": "arch_pump_station",
+      "position": [
+        0,
+        5.5,
+        -26
+      ],
+      "destructible": true,
+      "objective_target": true,
+      "hp": 900,
+      "note": "北泵：位于高架管廊上，可从管廊两端与两侧俯射"
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "drum_inner_sw",
+      "asset_id": "prop_fuel_drum",
+      "position": [
+        -14,
+        0,
+        14
+      ],
+      "hp": 60,
+      "explosion_radius_m": 4,
+      "explosion_damage": 90
+    },
+    {
+      "id": "drum_inner_ne",
+      "asset_id": "prop_fuel_drum",
+      "position": [
+        14,
+        0,
+        -14
+      ],
+      "hp": 60,
+      "explosion_radius_m": 4,
+      "explosion_damage": 90
+    },
+    {
+      "id": "drum_west_yard",
+      "asset_id": "prop_fuel_drum",
+      "position": [
+        -22,
+        0,
+        4
+      ],
+      "hp": 60,
+      "explosion_radius_m": 4,
+      "explosion_damage": 90
+    },
+    {
+      "id": "drum_east_yard",
+      "asset_id": "prop_fuel_drum",
+      "position": [
+        22,
+        0,
+        -2
+      ],
+      "hp": 60,
+      "explosion_radius_m": 4,
+      "explosion_damage": 90
+    }
+  ],
+  "spawn": {
+    "player": {
+      "position": [
+        0,
+        0,
+        29
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "boss_entry": {
+      "position": [
+        15,
+        0,
+        -21
+      ],
+      "heading": [
+        0,
+        0,
+        1
+      ],
+      "note": "自北侧管廊下方破墙驶入并并入环形车道"
+    },
+    "supply_crates": [
+      [
+        -6,
+        0,
+        22
+      ],
+      [
+        6,
+        0,
+        22
+      ],
+      [
+        -24,
+        0,
+        2
+      ],
+      [
+        24,
+        0,
+        6
+      ],
+      [
+        -12,
+        5.5,
+        -26
+      ],
+      [
+        12,
+        5.5,
+        -26
+      ]
+    ]
+  },
+  "wetMap": [
+    {
+      "id": "oil_derrick_yard",
+      "bounds": [
+        -15,
+        -15,
+        15,
+        15
+      ],
+      "coverage": 0.62,
+      "note": "钻塔底院泼满反光机油"
+    },
+    {
+      "id": "oil_south_channel",
+      "bounds": [
+        -4,
+        15,
+        4,
+        27
+      ],
+      "coverage": 0.5,
+      "note": "闸门通道拖痕"
+    },
+    {
+      "id": "oil_pump_west",
+      "bounds": [
+        -27,
+        5,
+        -22,
+        11
+      ],
+      "coverage": 0.7,
+      "note": "西泵泄漏油膜"
+    },
+    {
+      "id": "oil_pump_east",
+      "bounds": [
+        21,
+        -11,
+        26,
+        -5
+      ],
+      "coverage": 0.7,
+      "note": "东泵泄漏油膜"
+    },
+    {
+      "id": "oil_pump_north",
+      "bounds": [
+        -4,
+        -29,
+        4,
+        -23
+      ],
+      "coverage": 0.55,
+      "elevation_m": 5.5,
+      "note": "北泵平台油膜"
+    }
+  ],
+  "localProbe": {
+    "zones": [
+      {
+        "id": "probe_derrick_yard",
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "radius_m": 16,
+        "type": "exterior",
+        "reflection": "oil_stained_deck",
+        "note": "机油钢板强反射区"
+      },
+      {
+        "id": "probe_west_bus_interior",
+        "center": [
+          -30.5,
+          0,
+          0
+        ],
+        "radius_m": 9,
+        "type": "interior",
+        "reflection": "rusty_steel_plate",
+        "note": "大巴栈桥半遮蔽区（遮棚内保持干燥）"
+      },
+      {
+        "id": "probe_north_gantry",
+        "center": [
+          0,
+          5.5,
+          -26
+        ],
+        "radius_m": 12,
+        "type": "exterior_elevated",
+        "reflection": "rusty_steel_plate",
+        "note": "高架管廊（风沙最强）"
+      }
+    ]
+  },
+  "sightlines": [
+    {
+      "id": "sight_entry_derrick",
+      "from": [
+        0,
+        1.7,
+        29
+      ],
+      "to": [
+        0,
+        16,
+        0
+      ],
+      "note": "突入时必须能直视钻塔地标（逆光剪影可读）"
+    },
+    {
+      "id": "sight_ring_road",
+      "from": [
+        -21,
+        1.7,
+        0
+      ],
+      "to": [
+        21,
+        2,
+        0
+      ],
+      "note": "环形车道东西向通透，Boss 出场镜头轨迹净空 ≥0.5m"
+    },
+    {
+      "id": "sight_north_pump",
+      "from": [
+        0,
+        7.2,
+        -20
+      ],
+      "to": [
+        0,
+        5.5,
+        -26
+      ],
+      "note": "北泵在管廊上可被俯射"
+    }
+  ]
+}

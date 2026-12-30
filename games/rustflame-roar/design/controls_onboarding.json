@@ -1,0 +1,450 @@
+{
+  "schema": "action-fps-pipeline/controls-onboarding/v1",
+  "input_profile": {
+    "pointer_lock_hint": "点击画面锁定鼠标；按 Esc 释放指针并进入暂停",
+    "default_sensitivity": 1,
+    "default_fov": 78,
+    "settings_adjustable": true,
+    "settings_items": [
+      {
+        "id": "difficulty",
+        "label": "难度",
+        "type": "option",
+        "options": [
+          "recruit",
+          "standard",
+          "veteran"
+        ],
+        "default": "standard"
+      },
+      {
+        "id": "sensitivity",
+        "label": "鼠标灵敏度",
+        "type": "slider",
+        "range": [
+          0.2,
+          3
+        ],
+        "default": 1
+      },
+      {
+        "id": "fov",
+        "label": "视野 FOV",
+        "type": "slider",
+        "range": [
+          60,
+          100
+        ],
+        "default": 78
+      },
+      {
+        "id": "master_volume",
+        "label": "主音量",
+        "type": "slider",
+        "range": [
+          0,
+          1
+        ],
+        "default": 0.8
+      },
+      {
+        "id": "invert_y",
+        "label": "反转 Y 轴",
+        "type": "toggle",
+        "default": false
+      },
+      {
+        "id": "enable_prologue",
+        "label": "开场序章",
+        "type": "toggle",
+        "default": true
+      },
+      {
+        "id": "show_keybind_legend",
+        "label": "常驻键位图例",
+        "type": "toggle",
+        "default": true
+      }
+    ]
+  },
+  "keybindings": [
+    {
+      "action": "move",
+      "keys": [
+        "W",
+        "A",
+        "S",
+        "D"
+      ],
+      "label": "移动",
+      "description": "前后左右移动",
+      "category": "movement"
+    },
+    {
+      "action": "look",
+      "keys": [
+        "鼠标移动"
+      ],
+      "label": "视角",
+      "description": "转动视角与瞄准",
+      "category": "movement"
+    },
+    {
+      "action": "jump",
+      "keys": [
+        "空格"
+      ],
+      "label": "跳跃",
+      "description": "跳跃与攀上矮掩体",
+      "category": "movement"
+    },
+    {
+      "action": "sprint",
+      "keys": [
+        "Shift"
+      ],
+      "label": "冲刺",
+      "description": "按住冲刺",
+      "category": "movement"
+    },
+    {
+      "action": "slide",
+      "keys": [
+        "Ctrl",
+        "C"
+      ],
+      "label": "滑铲 / 蹲伏",
+      "description": "冲刺中滑铲 4.5m；静止时蹲伏",
+      "category": "movement"
+    },
+    {
+      "action": "fire",
+      "keys": [
+        "鼠标左键"
+      ],
+      "label": "开火 / 投掷",
+      "description": "当前武装开火；爆裂罐按住蓄力远投",
+      "category": "combat"
+    },
+    {
+      "action": "aim",
+      "keys": [
+        "鼠标右键"
+      ],
+      "label": "精确瞄准",
+      "description": "开镜并收束弹道",
+      "category": "combat"
+    },
+    {
+      "action": "reload",
+      "keys": [
+        "R"
+      ],
+      "label": "换弹 / 加注燃料",
+      "description": "补充弹匣或喷火燃料",
+      "category": "combat"
+    },
+    {
+      "action": "weapon_slot_1",
+      "keys": [
+        "Digit1"
+      ],
+      "label": "武器 1",
+      "description": "切换到双管喷火铆钉冲锋枪",
+      "category": "loadout"
+    },
+    {
+      "action": "weapon_slot_2",
+      "keys": [
+        "Digit2"
+      ],
+      "label": "武器 2",
+      "description": "切换到气动高温锯片弹跳霰弹炮",
+      "category": "loadout"
+    },
+    {
+      "action": "weapon_slot_3",
+      "keys": [
+        "Digit3"
+      ],
+      "label": "武器 3",
+      "description": "切换到自制燃油电弧爆裂罐（单手，左臂收起）",
+      "category": "loadout"
+    },
+    {
+      "action": "weapon_cycle",
+      "keys": [
+        "Q"
+      ],
+      "label": "循环切换武器",
+      "description": "在当前武装与上一把之间快速切换",
+      "category": "loadout"
+    },
+    {
+      "action": "toggle_fire_mode",
+      "keys": [
+        "V"
+      ],
+      "label": "双管切换",
+      "description": "在铆钉连射与喷火之间切换（仅武器 1）",
+      "category": "combat"
+    },
+    {
+      "action": "buttstock_bash",
+      "keys": [
+        "F"
+      ],
+      "label": "枪托冲撞",
+      "description": "近身推击，可破钢门重盾（无匕首）",
+      "category": "combat"
+    },
+    {
+      "action": "interact",
+      "keys": [
+        "E"
+      ],
+      "label": "拾取补给",
+      "description": "补给箱与零件回收",
+      "category": "world"
+    },
+    {
+      "action": "keybind_help",
+      "keys": [
+        "H"
+      ],
+      "label": "键位速查",
+      "description": "随时打开完整键位面板",
+      "category": "system"
+    },
+    {
+      "action": "pause",
+      "keys": [
+        "Esc",
+        "P"
+      ],
+      "label": "暂停",
+      "description": "暂停并进入设置 / 键位页",
+      "category": "system"
+    },
+    {
+      "action": "skip_cutscene",
+      "keys": [
+        "空格",
+        "Esc"
+      ],
+      "label": "跳过过场",
+      "description": "开场、Boss 出场与尾声演出中一键跳过",
+      "category": "system"
+    }
+  ],
+  "keybind_lookup": {
+    "toggle_key": "H",
+    "also_available_in": "暂停 / 设置 → 键位页",
+    "note": "键位面板内容直接读取本文件 keybindings，S05A 与 S06 不得另立一套"
+  },
+  "ui_guidance_mode": {
+    "mode": "hybrid",
+    "placement": "动作提示停靠在屏幕下缘（距底 84–108px，高度 ≤64px），严格位于中心 30% 瞄准框之下；目标追踪在左上；通讯卡在右上；键位图例贴右下边缘",
+    "center_clear_pct": 30,
+    "action_prompt_dock": {
+      "style": "铆钉钢键帽：铬黄实底 + 深色键字 + 2px 倒角高光 + 轻微按压阴影，命中时脉冲一次",
+      "max_height_px": 64,
+      "bottom_offset_px": [
+        84,
+        108
+      ],
+      "behavior": "出现时同步脉冲高亮对应 HUD 武器槽 / 改装槽，完成后 0.4s 内淡出并打勾收起",
+      "accessibility": "字号 ≥14px，键帽与底板对比度 ≥4.5:1"
+    },
+    "hud_legend_items": [
+      {
+        "key": "WASD",
+        "label": "移动"
+      },
+      {
+        "key": "LMB",
+        "label": "开火"
+      },
+      {
+        "key": "RMB",
+        "label": "瞄准"
+      },
+      {
+        "key": "R",
+        "label": "换弹"
+      },
+      {
+        "key": "1 / 2 / 3",
+        "label": "切换武器"
+      },
+      {
+        "key": "V",
+        "label": "双管切换"
+      },
+      {
+        "key": "Q",
+        "label": "循环切枪"
+      },
+      {
+        "key": "F",
+        "label": "枪托冲撞"
+      },
+      {
+        "key": "Shift",
+        "label": "冲刺"
+      },
+      {
+        "key": "Ctrl",
+        "label": "滑铲"
+      },
+      {
+        "key": "E",
+        "label": "拾取"
+      },
+      {
+        "key": "H",
+        "label": "键位速查"
+      }
+    ],
+    "legend_position": "右下边缘竖排；战斗中默认收起为两行紧凑图例，设置中可常驻"
+  },
+  "onboarding_flow": {
+    "blocking": false,
+    "mode": "story_woven_prologue",
+    "skippable": true,
+    "skip_key": "空格",
+    "settings_toggle": "enablePrologue",
+    "duration_sec": [
+      18,
+      30
+    ],
+    "note": "序章与正式战斗无缝衔接：所有提示非阻塞，玩家可随时开打；每步完成即打勾收起，未完成也绝不阻断",
+    "guided_beats": [
+      {
+        "id": "ob_01_move",
+        "title": "突入闸门",
+        "objective": "沿闸门通道进入钻塔底院",
+        "prompt": "按 WASD 移动，按住 Shift 冲刺",
+        "hud_highlight": "bottom_left_vitals",
+        "success_condition": "移动 12m 或抵达闸门内侧",
+        "timeout_sec": 12,
+        "note": "3D 地面信标环指向闸门（水平烘焙，仅绕 rotation.y 自转，零穿地）"
+      },
+      {
+        "id": "ob_02_fire",
+        "title": "压制焊枪狂徒",
+        "objective": "用铆钉连射击倒第一波掠夺狂徒",
+        "prompt": "鼠标左键开火，右键精确瞄准，R 换弹",
+        "hud_highlight": "bottom_right_ammo",
+        "success_condition": "击倒 1 名敌人",
+        "timeout_sec": 20
+      },
+      {
+        "id": "ob_03_swap",
+        "title": "切枪破盾",
+        "objective": "切换到锯片霰弹炮切开钢门重盾",
+        "prompt": "按 2 切换武器，左键发射锯片弹",
+        "hud_highlight": "weapon_slot_2",
+        "slow_motion": {
+          "enabled": true,
+          "scale": 0.35,
+          "duration_sec": 1.2
+        },
+        "success_condition": "击破 1 面钢门重盾或发射 2 次锯片弹",
+        "timeout_sec": 25
+      },
+      {
+        "id": "ob_04_gadget",
+        "title": "投出爆裂罐",
+        "objective": "用燃油电弧爆裂罐炸开泵房守卫",
+        "prompt": "按 3 取出爆裂罐，左键投掷；按 H 随时查看全部键位",
+        "hud_highlight": "weapon_slot_3",
+        "success_condition": "投出 1 枚爆裂罐并命中",
+        "timeout_sec": 25
+      }
+    ],
+    "fallback": "若 40s 内未完成任一步，提示自动收起为右下角键位图例，战斗照常进行"
+  },
+  "objective_and_spatial_guidance": {
+    "persistent_tracker": {
+      "binding": "frame.objective / frame.objectiveHint",
+      "position": "左上角目标卡（常驻，永不掉线）",
+      "content": "当前目标 + 数值进度（例如 摧毁输油泵 1/3）+ 一行提示",
+      "rules": [
+        "HUD 必须常驻渲染 frame.objective，不得只显示阶段编号",
+        "目标切换时有 0.3s 高亮脉冲与提示音"
+      ]
+    },
+    "spatial_waypoint": {
+      "type": "3D 投影菱形浮标 + 屏外边缘方向箭头 + 实时米数",
+      "avoid_center30": true,
+      "anti_overlap": "三座泵的标签按屏幕象限分流；Boss 弱点标签用三向扇形排布互不重叠",
+      "ground_beacon": "3D 地面信标环水平烘焙且仅绕 rotation.y 自转，零穿地；进入中心 30% 时自动抬升到瞄准框之上",
+      "colors": {
+        "objective": "#FFC400",
+        "danger": "#FF3B2F",
+        "ally": "#4FD8FF"
+      }
+    },
+    "contextual_prompts": [
+      {
+        "id": "low_ammo",
+        "trigger": "弹匣 ≤ 20%",
+        "text": "按 R 换弹",
+        "dock": "action_prompt_dock"
+      },
+      {
+        "id": "shielded_enemy",
+        "trigger": "首次遭遇镀铬重装暴徒",
+        "text": "按 2 切到锯片霰弹炮破盾",
+        "dock": "action_prompt_dock"
+      },
+      {
+        "id": "upgrade_pick",
+        "trigger": "摧毁输油泵后",
+        "text": "改装台：3 选 1（按 1 / 2 / 3 或点击）",
+        "dock": "action_prompt_dock"
+      },
+      {
+        "id": "canister_empty",
+        "trigger": "爆裂罐为 0",
+        "text": "击杀精英或补给箱补充爆裂罐",
+        "dock": "action_prompt_dock"
+      },
+      {
+        "id": "armor_broken",
+        "trigger": "护甲归零",
+        "text": "躲到掩体后 4 秒回复护甲",
+        "dock": "action_prompt_dock"
+      }
+    ],
+    "boss_combat_hints": [
+      {
+        "trigger": "Boss 铲刃冲撞前摇",
+        "text": "侧向滑铲离开橙红预警带"
+      },
+      {
+        "trigger": "Boss 炮塔横扫前摇",
+        "text": "贴地掩体后或绕到车后"
+      },
+      {
+        "trigger": "涡轮油箱可破坏",
+        "text": "打爆镀铬油箱：殉爆并削弱转向"
+      },
+      {
+        "trigger": "熔毁大招蓄力",
+        "text": "打爆车顶喷火炮塔可打断"
+      }
+    ],
+    "mid_late_game_guidance": {
+      "zero_mob_escalation": "杂兵清零但仍有未摧毁的输油泵时，立即脉冲 3D 标记与屏外箭头，并用一行战术提示指向最近的目标泵",
+      "objective_pulse": "目标泵被激活时轻微自发光脉冲（严禁用低模荧光球冒充）",
+      "comms_reminder": "每 45s 无目标进展时播报一次老驼的短句提醒"
+    },
+    "idle_objective_nudge": {
+      "threshold_sec": 12,
+      "text": "目标未推进：前往黄色标记处，用锯片或爆裂罐摧毁输油泵",
+      "behavior": "非阻塞，显示在目标卡下方 objectiveHint，5s 后自动淡出"
+    }
+  }
+}

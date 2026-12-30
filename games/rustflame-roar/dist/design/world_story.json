@@ -1,0 +1,346 @@
+{
+  "schema": "action-fps-pipeline/world-story/v1",
+  "title": "锈焰轰鸣",
+  "logline": "沙暴夕阳下，前工头「铆钉」杀回铬牙帮霸占的炼油堡：赶在油库引爆前摧毁三座劫持输油泵，再引爆领主战车的镀铬油箱。",
+  "world_setting": {
+    "era_and_location": "旧历末 47 年 · 干涸盐湖「乌焦盆地」· 铬牙炼油堡（荒漠废车拼装炼油堡垒）",
+    "premise": "末世后唯一还在运转的炼油堡被掠夺帮派「铬牙帮」霸占。他们焊死三座输油泵、把压力憋到红区，准备在日落时引爆整座油库，连同下游最后一口活水窖一起埋掉。",
+    "environmental_storytelling_cues": [
+      "钻塔基座仍焊着旧炼油厂工牌，厂徽被铬牙帮的喷漆骷髅齿轮覆盖",
+      "悬吊车架上挂着被拆空的废车骨架，车门被割下来改成重盾",
+      "三座输油泵被铁链与焊锁固定，压力表指针全部进入红区并随倒计时抖动",
+      "钢板地面泼满反光机油，拖痕从泵房一路指向油库",
+      "集装箱栈桥内壁刻着水窖守望者的求援刻痕与水位刻度",
+      "钻塔顶部喷火口随泵压变化：压力越高火焰越红越暴烈"
+    ]
+  },
+  "protagonist": {
+    "codename": "铆钉",
+    "role": "前炼油堡工头 / 爆破技师",
+    "motivation": "这座油塔是他亲手焊起来的；下游水窖里还有几百口人。他要在油库引爆前把它夺回来。",
+    "visual_identity": "油渍工装、焊工护目镜、左手缠着旧厂徽布条；第一人称手臂为厚帆布袖口与焊工手套",
+    "audio_identity": "呼吸面罩气流声、短促的战术低语、随身收音机的沙沙电流"
+  },
+  "factions_and_threat": [
+    {
+      "id": "chrome_fang",
+      "name": "铬牙帮",
+      "alignment": "敌对",
+      "visual_and_audio_identity": "镀铬护甲与焊工面罩、喷漆骷髅齿轮徽记、焊枪与钢门重盾；声音为焊接嘶鸣、敲击铁管与嘶哑吼叫",
+      "threat": "占据三座输油泵并准备引爆油库"
+    },
+    {
+      "id": "cistern_keepers",
+      "name": "水窖守望者",
+      "alignment": "盟友",
+      "visual_and_audio_identity": "褪色蓝布、水窖滴漏铜环徽记；声音为老旧无线电的沙哑人声与滴水回响",
+      "threat": "无武装，靠无线电为铆钉提供目标与弱点情报"
+    },
+    {
+      "id": "iron_jaw",
+      "name": "帮派领主「铁颚」",
+      "alignment": "敌对首领",
+      "visual_and_audio_identity": "镀铬下颚护甲、战车驾驶舱内的红色仪表光；声音为失真金属广播与引擎轰鸣",
+      "threat": "驾驶「轰鸣改造战车巨械」镇守环形车道"
+    }
+  ],
+  "story_arc": {
+    "stakes": "油库一旦引爆，整片盆地的水源与最后一座炼油堡同归于尽",
+    "acts": [
+      {
+        "id": "act1",
+        "name": "突入",
+        "summary": "铆钉从南闸门杀入堡垒，铬牙帮用焊枪与重盾封住钻塔底院"
+      },
+      {
+        "id": "act2",
+        "name": "夺泵",
+        "summary": "三座输油泵被逐一摧毁，帮派把战车调出来，频段里传来铁颚的嘲讽"
+      },
+      {
+        "id": "act3",
+        "name": "殉爆",
+        "summary": "轰鸣改造战车绕塔登场，铆钉打爆它的镀铬油箱与炮塔，在油库引爆前夺回堡垒"
+      }
+    ],
+    "boss_narrative": "铁颚曾是铆钉的学徒。他把当年厂里那台报废的运油车改造成战车，把镀铬排气管和油箱当成勋章。今晚他要用铆钉亲手焊的油塔给师傅送葬。",
+    "endings": {
+      "victory": "战车残骸在环形车道上燃烧，钻塔喷火由橙转蓝白安全焰，沙尘散去露出一线落日余晖。水窖又能撑过一个旱季。",
+      "defeat": "油库压力冲破红线，白光吞没钻塔与整片盆地；收音机里最后一句呼叫被电流声切断。"
+    }
+  },
+  "in_game_delivery": {
+    "loading_dossier": {
+      "title": "行动档案 · 乌焦盆地",
+      "body": "目标：铬牙炼油堡三座输油泵（西 / 东 / 北）。时限：油库引爆倒计时。装备：双管喷火铆钉冲锋枪、气动高温锯片弹跳霰弹炮、自制燃油电弧爆裂罐。",
+      "footer": "水窖守望者频段已接通 · 行动代号「铆钉」"
+    },
+    "menu_briefing": {
+      "title": "任务简报",
+      "body": "铬牙帮焊死了三座输油泵，把油库压力憋进红区。日落之前摧毁它们，再把领主的轰鸣战车连同镀铬油箱一起送上天。",
+      "footer": "选择难度后按 [ENTER] 或点击 DEPLOY 立即出击"
+    },
+    "narrative_beats": [
+      {
+        "id": "beat_01_breach",
+        "trigger": "开场运镜结束、进入第一人称",
+        "speaker": "老驼",
+        "channel": "水窖守望者频段",
+        "line": "铆钉，你真进去了？三座泵全被焊死，油库压力表已经进红区——你有十四分钟。",
+        "display": "边缘通讯卡（非阻塞）",
+        "duration_sec": 5
+      },
+      {
+        "id": "beat_02_first_pump",
+        "trigger": "摧毁第一座输油泵",
+        "speaker": "老驼",
+        "channel": "水窖守望者频段",
+        "line": "一座泵停了！压力掉了一格——他们把战车调出来了，先挑一件改装件！",
+        "display": "边缘通讯卡 + 改装台弹出",
+        "duration_sec": 5
+      },
+      {
+        "id": "beat_03_hijack",
+        "trigger": "摧毁第二座输油泵",
+        "speaker": "铁颚",
+        "channel": "频段劫持（故障边框）",
+        "line": "老东西，你还活着？当年你亲手焊的油塔，今晚会给你送葬。",
+        "display": "边缘通讯卡（红色故障边框）",
+        "duration_sec": 5
+      },
+      {
+        "id": "beat_04_second_pump",
+        "trigger": "劫持播报结束后 2s",
+        "speaker": "老驼",
+        "channel": "水窖守望者频段",
+        "line": "别理他！管廊压力还在涨，剩下的泵必须拆干净。",
+        "display": "边缘通讯卡（非阻塞）",
+        "duration_sec": 4
+      },
+      {
+        "id": "beat_05_last_pump",
+        "trigger": "摧毁第三座输油泵",
+        "speaker": "老驼",
+        "channel": "水窖守望者频段",
+        "line": "最后一座！油塔在泄压——等等，北边有引擎声……",
+        "display": "边缘通讯卡（非阻塞）",
+        "duration_sec": 5
+      },
+      {
+        "id": "beat_06_boss_intro",
+        "trigger": "Boss 出场演出结束",
+        "speaker": "铁颚",
+        "channel": "频段劫持",
+        "line": "轰鸣！碾碎他！",
+        "display": "Boss 名牌下方副标题",
+        "duration_sec": 3
+      },
+      {
+        "id": "beat_07_weakpoint",
+        "trigger": "Boss 第一次进入 p2",
+        "speaker": "老驼",
+        "channel": "水窖守望者频段",
+        "line": "打它两侧的镀铬油箱！打爆一个它就转不动了！",
+        "display": "边缘通讯卡 + 弱点标签高亮",
+        "duration_sec": 5
+      },
+      {
+        "id": "beat_08_victory",
+        "trigger": "Boss 死亡演出结束",
+        "speaker": "老驼",
+        "channel": "水窖守望者频段",
+        "line": "油库稳住了……水窖能再撑一个旱季。回来吧，铆钉。",
+        "display": "胜利尾声字幕",
+        "duration_sec": 5
+      }
+    ],
+    "opening_sequence": {
+      "style": "cinematic_cold_open",
+      "duration_sec": 13.5,
+      "skippable": true,
+      "skip_keys": [
+        "Space",
+        "Escape"
+      ],
+      "letterbox": "2.35:1",
+      "subtitles": "底部黑边内电影字幕，不进入中心 30% 瞄准区",
+      "boss_foreshadowing": "第 3 镜：帮派领主的轰鸣战车在钻塔顶部栈桥上轰鸣亮相并喷出火舌，随后沿管廊撤离，把威胁提前摆到玩家眼前",
+      "shots": [
+        {
+          "id": "open_01",
+          "duration_sec": 3.5,
+          "camera": "高空远景推近",
+          "position": [
+            -34,
+            26,
+            44
+          ],
+          "target": [
+            0,
+            20,
+            0
+          ],
+          "fov": 38,
+          "content": "焦橙沙暴下的炼油堡全景，钻塔喷火与镀铬排气管反光",
+          "subtitle": "乌焦盆地 · 铬牙炼油堡 · 日落前十四分钟"
+        },
+        {
+          "id": "open_02",
+          "duration_sec": 3.2,
+          "camera": "低机位横移",
+          "position": [
+            -12,
+            1.6,
+            22
+          ],
+          "target": [
+            -20,
+            2.4,
+            8
+          ],
+          "fov": 50,
+          "content": "南闸门内侧：被焊死的输油泵压力表进红区，焊枪狂徒在栈桥上巡逻",
+          "subtitle": "三座输油泵已被焊死"
+        },
+        {
+          "id": "open_03",
+          "duration_sec": 3.8,
+          "camera": "仰拍跟随",
+          "position": [
+            8,
+            3,
+            16
+          ],
+          "target": [
+            0,
+            16,
+            -2
+          ],
+          "fov": 42,
+          "content": "Boss 战车在钻塔顶部栈桥轰鸣亮相，喷火炮塔喷出火舌后撤离（威胁提前亮相）",
+          "subtitle": "领主「铁颚」· 轰鸣改造战车巨械"
+        },
+        {
+          "id": "open_04",
+          "duration_sec": 3,
+          "camera": "落回第一人称",
+          "position": [
+            0,
+            1.7,
+            26
+          ],
+          "target": [
+            0,
+            1.6,
+            12
+          ],
+          "fov": 78,
+          "content": "镜头落回南闸门外的主角视角，双臂抬起铆钉冲锋枪，无缝切入操作",
+          "subtitle": "按 [SPACE] 跳过"
+        }
+      ],
+      "handoff": "第 4 镜结束直接进入 playing：timeScale 归 1、清除黑边、恢复完整第一人称控制；进入 playing 后左键点击画布必须补触发 requestPointerLock"
+    },
+    "comms_portraits": [
+      {
+        "id": "portrait_old_camel",
+        "name": "老驼",
+        "role": "水窖守望者 · 无线电联络人",
+        "emblem_style": "内联 SVG：水窖滴漏 + 铜环徽记，冷蓝描边",
+        "color": "#4FD8FF",
+        "voice_bank": "voice_bank.old_camel"
+      },
+      {
+        "id": "portrait_iron_jaw",
+        "name": "铁颚",
+        "role": "铬牙帮领主 · 频段劫持者",
+        "emblem_style": "内联 SVG：骷髅齿轮 + 镀铬獠牙徽记，带故障边框",
+        "color": "#FF3B2F",
+        "voice_bank": "voice_bank.iron_jaw"
+      }
+    ],
+    "voice_bank": {
+      "type": "radio_synth",
+      "note": "无真人配音：S02B 用滤波无线电噪声与变调短句合成两套声纹，避免外部版权音源",
+      "entries": [
+        {
+          "id": "voice_bank.old_camel",
+          "timbre": "低沉沙哑、带宽受限的无线电人声",
+          "cues": [
+            "呼叫",
+            "提醒",
+            "松口气"
+          ]
+        },
+        {
+          "id": "voice_bank.iron_jaw",
+          "timbre": "失真金属广播、带低频轰鸣",
+          "cues": [
+            "嘲讽",
+            "咆哮",
+            "指令"
+          ]
+        }
+      ]
+    },
+    "setpieces": {
+      "boss_intro": {
+        "trigger": "第三座输油泵被摧毁后",
+        "duration_sec": 6.5,
+        "skippable": true,
+        "skip_keys": [
+          "Space",
+          "Escape"
+        ],
+        "shots": [
+          {
+            "id": "boss_01",
+            "duration_sec": 2.2,
+            "camera": "北侧管廊下方仰拍",
+            "content": "管廊墙体被撞穿，战车碾过碎石驶出"
+          },
+          {
+            "id": "boss_02",
+            "duration_sec": 2.3,
+            "camera": "环形车道跟拍",
+            "content": "战车沿车道逆时针绕塔半圈，镀铬油箱在夕阳下反光"
+          },
+          {
+            "id": "boss_03",
+            "duration_sec": 2,
+            "camera": "正对车头定格",
+            "content": "车头正对玩家，喷火炮塔抬起，名牌与弱点标签弹出"
+          }
+        ],
+        "boss_title_card": {
+          "title": "轰鸣改造战车巨械",
+          "subtitle": "铬牙帮领主 · 铁颚",
+          "style": "喷漆模板字 + 转速表指针扫过红线"
+        },
+        "weakpoint_scan": "名牌后 1.2s 内标定双侧涡轮油箱与车顶炮塔弱点标签（非重叠三向扇形排布）",
+        "sightline_note": "机位轨迹与环形车道保持 ≥0.5m 净空，严禁穿过钻塔、管廊立柱与掩体"
+      }
+    },
+    "victory_epilogue_scene": {
+      "duration_sec": 2.6,
+      "skippable": true,
+      "skip_keys": [
+        "Space",
+        "Escape"
+      ],
+      "shots": [
+        {
+          "id": "epi_01",
+          "duration_sec": 1.4,
+          "content": "战车残骸燃烧，钻塔喷火由橙转蓝白安全焰，沙尘散去露出一线落日余晖"
+        },
+        {
+          "id": "epi_02",
+          "duration_sec": 1.2,
+          "content": "镜头拉回第一人称，输油泵压力表指针回落到绿区"
+        }
+      ],
+      "then": "切胜利结算页"
+    }
+  }
+}
