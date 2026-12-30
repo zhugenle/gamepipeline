@@ -1,0 +1,294 @@
+{
+  "schema": "prism-lookdev/parameters/v2",
+  "effects": {
+    "grade": {
+      "exposure": {
+        "enabled": true,
+        "ev": -0.41,
+        "mapping": "filmic"
+      },
+      "grade": {
+        "enabled": true,
+        "warmth": 0,
+        "contrast": 1.1,
+        "saturation": 1
+      },
+      "bloom": {
+        "enabled": true,
+        "strength": 0.34,
+        "threshold": 1.23,
+        "radius": 0.76
+      },
+      "lighting": {
+        "enabled": true,
+        "key": 1.9,
+        "fill": 0.4,
+        "sky": 0.4,
+        "azimuth": -26,
+        "elevation": 54,
+        "keyColor": "#b8d4e6",
+        "fillColor": "#ff6a5c",
+        "skyColor": "#8fb3c7"
+      },
+      "contact": {
+        "enabled": true,
+        "strength": 0.89,
+        "blur": 2.2,
+        "reach": 0.78
+      },
+      "rim": {
+        "enabled": true,
+        "color": "#ff3b30",
+        "intensity": 0.32,
+        "power": 3.8,
+        "angle": -133
+      },
+      "fog": {
+        "enabled": true,
+        "density": 0.024,
+        "near": 7,
+        "height": 5,
+        "falloff": 0.1,
+        "color": "#64828e",
+        "scatter": 0.22
+      },
+      "vignette": {
+        "enabled": true,
+        "amount": 0.3,
+        "onset": 0.22,
+        "softness": 0.79
+      },
+      "grain": {
+        "enabled": true,
+        "amount": 0.024,
+        "size": 1,
+        "speed": 12,
+        "seed": 151
+      }
+    },
+    "weather": {
+      "wet": {
+        "enabled": true,
+        "moisture": 0.96,
+        "coverage": 0.94,
+        "roughness": 0.07
+      },
+      "rain": {
+        "enabled": true,
+        "density": 0.86,
+        "speed": 11.5,
+        "angle": 9,
+        "width": 0.9,
+        "trail": 1.15,
+        "brightness": 1,
+        "splash": 0.9
+      },
+      "ripple": {
+        "enabled": true,
+        "frequency": 0.75,
+        "radius": 0.34,
+        "decay": 0.85
+      },
+      "snow": {
+        "enabled": false,
+        "density": 0.62,
+        "size": 1.25,
+        "speed": 0.85,
+        "drift": 0.85
+      },
+      "snowpack": {
+        "enabled": false,
+        "coverage": 0.7,
+        "depth": 0.3,
+        "slope": 0.59,
+        "sparkle": 1.4
+      },
+      "sand": {
+        "enabled": false,
+        "density": 0.55,
+        "speed": 7,
+        "direction": 15,
+        "gust": 0.65,
+        "lift": 3.5,
+        "grains": 0.6
+      }
+    },
+    "climate": {
+      "dome": {
+        "enabled": true,
+        "period": "night",
+        "zenith": "#34494f",
+        "horizon": "#5f7c88",
+        "tint": 0.5
+      },
+      "sun": {
+        "enabled": false,
+        "azimuth": -62,
+        "elevation": 31,
+        "radius": 1.5,
+        "glow": 1,
+        "warmth": 0.68,
+        "intensity": 1
+      },
+      "moon": {
+        "enabled": true,
+        "azimuth": -18,
+        "elevation": 30,
+        "radius": 2.05,
+        "phase": 0.5,
+        "halo": 0.7
+      },
+      "stars": {
+        "enabled": false,
+        "density": 0.5,
+        "brightness": 1.2,
+        "twinkle": 0.35,
+        "size": 0.5,
+        "glow": 0.5
+      },
+      "sky": {
+        "enabled": false,
+        "amount": 0.59,
+        "rate": 0.65
+      },
+      "shade": {
+        "enabled": true,
+        "coverage": 0.58,
+        "scale": 34,
+        "softness": 0.09
+      },
+      "overcast": {
+        "enabled": true,
+        "density": 0.92,
+        "brightness": 1.6
+      },
+      "wind": {
+        "enabled": true,
+        "angle": 14,
+        "speed": 5.2,
+        "gust": 0.55
+      }
+    },
+    "medium": {
+      "shaft": {
+        "enabled": false,
+        "strength": 0.36,
+        "width": 0.48,
+        "decay": 1.2
+      },
+      "motes": {
+        "enabled": true,
+        "count": 1600,
+        "size": 1.3,
+        "drift": 0.7
+      },
+      "mist": {
+        "enabled": true,
+        "height": 0.7,
+        "density": 0.5,
+        "flow": 0.8
+      }
+    },
+    "detail": {
+      "grain": {
+        "enabled": true,
+        "scale": 1.45,
+        "amplitude": 0.92
+      },
+      "wear": {
+        "enabled": true,
+        "width": 0.015,
+        "coverage": 0.56
+      },
+      "caustic": {
+        "enabled": false,
+        "scale": 1.15,
+        "speed": 1,
+        "strength": 3.6,
+        "glint": 1,
+        "scattering": 1
+      },
+      "deposit": {
+        "enabled": false,
+        "kind": "moss",
+        "angle": 28,
+        "coverage": 0.58,
+        "humidity": 0.82
+      },
+      "bevel": {
+        "enabled": true,
+        "width": 0.003,
+        "strength": 1,
+        "angle": 38
+      }
+    },
+    "optics": {
+      "spill": {
+        "enabled": true,
+        "color": "#39e6ff",
+        "radius": 7.5,
+        "intensity": 0.95
+      },
+      "flare": {
+        "enabled": true,
+        "brightness": 0.42,
+        "size": 1.16,
+        "fade": 0.42
+      },
+      "streak": {
+        "enabled": true,
+        "length": 0.8,
+        "width": 0.007,
+        "threshold": 1.5
+      },
+      "dirt": {
+        "enabled": true,
+        "scale": 1.15,
+        "intensity": 1.5
+      }
+    },
+    "screen": {
+      "ao": {
+        "enabled": true,
+        "radius": 0.65,
+        "intensity": 1.32,
+        "samples": 4,
+        "denoise": 0.94
+      },
+      "ssr": {
+        "enabled": true,
+        "steps": 32,
+        "distance": 18,
+        "thickness": 0.24,
+        "edge": 0.09,
+        "cutoff": 0.52
+      }
+    },
+    "lens": {
+      "dof": {
+        "enabled": false,
+        "mode": "manual",
+        "target": "near",
+        "distance": 16.45,
+        "width": 10,
+        "radius": 11.5
+      },
+      "adapt": {
+        "enabled": true,
+        "minEV": -1,
+        "maxEV": 1.5,
+        "compensation": 0,
+        "bright": 0.4,
+        "dark": 0.8
+      },
+      "heat": {
+        "enabled": true,
+        "offset": 3.5,
+        "speed": 1.1,
+        "scale": 0.7,
+        "falloff": 1.4,
+        "source": "core"
+      }
+    }
+  }
+}

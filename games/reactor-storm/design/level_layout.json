@@ -1,0 +1,553 @@
+{
+  "schema": "action-fps-pipeline/design/level-layout/v1",
+  "step": "S01",
+  "name": "核堆暴雨 · 四号反应堆露天厂房",
+  "units": "meter",
+  "up_axis": "Y",
+  "axes": {
+    "x": "东(+)/西(-)",
+    "z": "南(+)/北(-)",
+    "y": "上(+)"
+  },
+  "bounds": [-26, -26, 26, 26],
+  "floor": 0,
+  "grid_module_m": 4,
+  "tier_height_m": 3.6,
+  "wall_height_m": 10,
+  "playable_interior_half_extent_m": 26,
+  "max_open_span_m": 8.5,
+  "max_open_span_rule": "任意方向上无掩体/立柱/坡道/平台投影打断的最大空地跨度必须 <= 10m（硬红线），本布局规划值 8.5m；S04 以 createCoverageProbe 实测裸地占比 < 18% 为准",
+  "macro_layer": {
+    "perimeter_walls": {
+      "asset_ids": ["arch_wall_blast_concrete", "arch_wall_truss_curtain", "arch_wall_pipe_gallery"],
+      "module_width_m": 6,
+      "module_height_m": 10,
+      "module_depth_m": 1.6,
+      "modules_per_side": 9,
+      "placement": "四面沿 bounds 外沿排布，墙体内表面位于 ±26m；混凝土防爆墙、钢桁架幕墙与管线廊墙三种模块交错排布，严禁单一模块平铺",
+      "gates": [
+        { "id": "south_gate", "position": [0, 0, 26], "width_m": 12, "height_m": 8, "asset_id": "arch_gate_south", "role": "敌方主登场口与 Boss 入口" },
+        { "id": "east_door", "position": [26, 0, -20], "width_m": 4, "height_m": 4.5, "asset_id": "arch_gate_side_door", "role": "东侧突入通道" },
+        { "id": "west_door", "position": [-26, 0, 14], "width_m": 4, "height_m": 4.5, "asset_id": "arch_gate_side_door", "role": "西侧突入通道" },
+        { "id": "north_breach", "position": [-21, 0, -26], "width_m": 5, "height_m": 3.6, "asset_id": "arch_wall_breach", "role": "北墙破口，仅爬行者与突击兵可通行" }
+      ]
+    },
+    "overhead": [
+      { "id": "macro_roof_open", "asset_id": "arch_roof_truss", "position": [0, 11, 0], "size": [40, 2.4, 40], "note": "反应堆正上方屋顶破损，暴雨直灌，构成露天核心区" },
+      { "id": "macro_gantry_crane", "asset_id": "arch_gantry_crane", "position": [0, 7.2, -8], "size": [30, 3.2, 3.2], "note": "龙门起重机走道，兼具高路与顶棚横梁" },
+      { "id": "macro_pipe_rack_n", "asset_id": "arch_pipe_rack", "position": [0, 6.4, -20], "size": [22, 1.2, 6], "note": "北侧管廊上方管线架" },
+      { "id": "macro_pipe_rack_e", "asset_id": "arch_pipe_rack", "position": [20, 6.4, 0], "size": [6, 1.2, 16], "note": "东侧平台上方管线架" },
+      { "id": "macro_pipe_rack_w", "asset_id": "arch_pipe_rack", "position": [-20, 6.4, 2], "size": [6, 1.2, 14], "note": "西侧泵甲板上方管线架" }
+    ],
+    "floor": {
+      "asset_id": "arch_floor_plate_grate",
+      "tile_m": [4, 4],
+      "tiles_per_side": 13,
+      "note": "4m 模数铸铁格栅与湿混凝土交错，格缝、排水沟与水洼构成微观地表细节"
+    }
+  },
+  "landmarks": [
+    { "id": "landmark_reactor", "asset_id": "hero_reactor_vessel", "position": [0, 0, 0], "footprint_radius_m": 6.5, "height_m": 9.6, "rotation_y": 0, "role": "中央核反应堆：全场最亮地标与唯一失败条件，辉光为青白" },
+    { "id": "landmark_south_gate", "asset_id": "arch_gate_south", "position": [0, 0, 26], "footprint_radius_m": 6, "height_m": 10, "rotation_y": 0, "role": "南门巨构闸门：Boss 登场口，顶部双旋转警示灯" },
+    { "id": "landmark_gantry_crane", "asset_id": "arch_gantry_crane", "position": [0, 7.2, -8], "footprint_radius_m": 15, "height_m": 10.4, "rotation_y": 0, "role": "龙门起重机：制高点和顶棚横梁" }
+  ],
+  "platforms": [
+    {
+      "id": "P1",
+      "name": "北侧管廊",
+      "tier": 1,
+      "asset_id": "arch_platform_deck",
+      "center": [0, 3.6, -20],
+      "size": [22, 0.4, 6],
+      "deck_y": 3.6,
+      "underside_y": 3.2,
+      "note": "出生平台，下方为遮蔽室内区（zone_north_gallery_under），四角与中部由立柱支撑"
+    },
+    {
+      "id": "P2",
+      "name": "东侧检修平台",
+      "tier": 1,
+      "asset_id": "arch_platform_deck",
+      "center": [20, 3.6, 0],
+      "size": [6, 0.4, 16],
+      "deck_y": 3.6,
+      "underside_y": 3.2,
+      "note": "俯瞰东侧环廊，下方为遮蔽室内区（zone_east_platform_under）"
+    },
+    {
+      "id": "P3",
+      "name": "西侧泵甲板",
+      "tier": 1,
+      "asset_id": "arch_platform_deck",
+      "center": [-20, 3.6, 2],
+      "size": [6, 0.4, 14],
+      "deck_y": 3.6,
+      "underside_y": 3.2,
+      "note": "俯瞰西侧环廊，下方为遮蔽室内区（zone_west_deck_under）"
+    },
+    {
+      "id": "P4",
+      "name": "龙门走道",
+      "tier": 2,
+      "asset_id": "arch_gantry_crane",
+      "center": [0, 7.2, -8],
+      "size": [30, 0.35, 3.2],
+      "deck_y": 7.2,
+      "underside_y": 6.85,
+      "note": "全场制高点，横跨反应堆北侧，可俯瞰南门与环廊；两端可无伤跳下"
+    }
+  ],
+  "ramps": [
+    { "id": "RP1", "name": "管廊西钢梯", "asset_id": "arch_ramp_stairs", "start": [-19, 0, -20], "end": [-11, 3.6, -20], "width_m": 3.0, "length_m": 9.7, "slope_deg": 24.2, "connects": ["ground", "P1"] },
+    { "id": "RP6", "name": "管廊东钢梯", "asset_id": "arch_ramp_stairs", "start": [19, 0, -20], "end": [11, 3.6, -20], "width_m": 3.0, "length_m": 9.7, "slope_deg": 24.2, "connects": ["ground", "P1"] },
+    { "id": "RP2", "name": "东平台南钢梯", "asset_id": "arch_ramp_stairs", "start": [20, 0, 16], "end": [20, 3.6, 8], "width_m": 3.0, "length_m": 8.8, "slope_deg": 24.2, "connects": ["ground", "P2"] },
+    { "id": "RP3", "name": "西甲板北钢梯", "asset_id": "arch_ramp_stairs", "start": [-20, 0, -13], "end": [-20, 3.6, -5], "width_m": 3.0, "length_m": 8.8, "slope_deg": 24.2, "connects": ["ground", "P3"] },
+    { "id": "RP4", "name": "走道东斜梯", "asset_id": "arch_ramp_stairs", "start": [7, 3.6, -17], "end": [7, 7.2, -9.6], "width_m": 2.6, "length_m": 8.1, "slope_deg": 25.9, "connects": ["P1", "P4"] },
+    { "id": "RP5", "name": "走道西斜梯", "asset_id": "arch_ramp_stairs", "start": [-7, 3.6, -17], "end": [-7, 7.2, -9.6], "width_m": 2.6, "length_m": 8.1, "slope_deg": 25.9, "connects": ["P1", "P4"] }
+  ],
+  "vertical_mobility": [
+    "地面 → P1：RP1（西）或 RP6（东）",
+    "地面 → P2：RP2（南）",
+    "地面 → P3：RP3（北）",
+    "P1 → P4：RP4（东）或 RP5（西）",
+    "P4 → 地面：从走道南缘跳下（7.2m 落差无伤害）",
+    "平台边缘 1.1m 台阶可攀爬（mantle 1.25m）"
+  ],
+  "routes": [
+    {
+      "id": "R1",
+      "name": "中路 · 堆芯大道",
+      "type": "ground_main",
+      "length_m": 58,
+      "waypoints": [[-2.2, 0, -24.5], [-2.2, 0, -16.5], [6.5, 0, -10.5], [8.2, 0, -3], [8.2, 0, 4], [6, 0, 10.5], [0, 0, 16.5], [2.6, 0, 20.6], [2.6, 0, 23.5], [0, 0, 25]],
+      "risk": "正面火力与 Boss 登场轴线",
+      "cover_density": "高"
+    },
+    {
+      "id": "R2",
+      "name": "西路 · 泵甲板迂回",
+      "type": "ground_flank_west",
+      "length_m": 64,
+      "waypoints": [[-2.2, 0, -24.5], [-2.2, 0, -16.5], [-10, 0, -16], [-16.5, 0, -9], [-16.5, 0, 4], [-16, 0, 12], [-10, 0, 17], [-2.6, 0, 20.6], [-2.6, 0, 23.5], [0, 0, 25]],
+      "risk": "西侧泵甲板下方遮蔽区易被包围",
+      "cover_density": "中"
+    },
+    {
+      "id": "R3",
+      "name": "东路 · 管廊侧翼",
+      "type": "ground_flank_east",
+      "length_m": 64,
+      "waypoints": [[2.2, 0, -24.5], [2.2, 0, -16.5], [10, 0, -16], [16.5, 0, -9], [16.5, 0, 4], [16, 0, 12], [10, 0, 17], [2.6, 0, 20.6], [2.6, 0, 23.5], [0, 0, 25]],
+      "risk": "东门突入单位与空中单位夹击",
+      "cover_density": "中"
+    },
+    {
+      "id": "R4",
+      "name": "高路 · 管廊与龙门走道",
+      "type": "elevated",
+      "length_m": 42,
+      "waypoints": [[-19, 0, -20], [-11, 3.6, -20], [0, 3.6, -20], [7, 3.6, -17], [7, 7.2, -9.6], [5.5, 7.2, -8], [0, 7.2, -8]],
+      "risk": "制高点暴露于电弧蜂与 Boss 范围攻击",
+      "cover_density": "低（栏杆与立柱）"
+    },
+    {
+      "id": "R5",
+      "name": "西门突击线",
+      "type": "enemy_assault",
+      "length_m": 30,
+      "waypoints": [[-25, 0, 14], [-21.5, 0, 15.5], [-16.5, 0, 9], [-12, 0, 5.5], [-8, 0, 4]],
+      "risk": "敌方从西门直达反应堆西侧",
+      "cover_density": "中"
+    }
+  ],
+  "cover_clusters": [
+    {
+      "id": "K01",
+      "name": "北侧屏蔽墙簇",
+      "center": [0, 0, -13],
+      "items": [
+        { "id": "K01_a", "asset_id": "arch_cover_shield_wall", "cover_type": "full_2.2m", "position": [0, 0, -13.0], "size": [3.2, 2.2, 0.6], "rotation_y_deg": 0 },
+        { "id": "K01_b", "asset_id": "arch_cover_low_barrier", "cover_type": "half_1.1m", "position": [-3.2, 0, -11.6], "size": [2.4, 1.1, 0.6], "rotation_y_deg": 20 },
+        { "id": "K01_c", "asset_id": "arch_cover_low_barrier", "cover_type": "half_1.1m", "position": [3.2, 0, -11.6], "size": [2.4, 1.1, 0.6], "rotation_y_deg": -20 }
+      ],
+      "light": "反应堆辉光从南侧打亮掩体顶面",
+      "decal": "地面警示条纹与排水沟"
+    },
+    {
+      "id": "K02",
+      "name": "东北配电柜组",
+      "center": [9.2, 0, -9.2],
+      "items": [
+        { "id": "K02_a", "asset_id": "arch_cover_coolant_tank", "cover_type": "full_2.2m", "position": [9.2, 0, -9.2], "size": [2.4, 2.2, 2.4], "rotation_y_deg": 0 },
+        { "id": "K02_b", "asset_id": "arch_cover_low_barrier", "cover_type": "half_1.1m", "position": [7.0, 0, -7.6], "size": [2.4, 1.1, 0.6], "rotation_y_deg": 45 },
+        { "id": "K02_c", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [11.4, 0, -7.8], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 }
+      ],
+      "light": "电弧故障点（emitter_arc_fault）在此簇北侧",
+      "decal": "焦痕与电弧烧蚀贴花"
+    },
+    {
+      "id": "K03",
+      "name": "东侧管束掩体",
+      "center": [13, 0, 0],
+      "items": [
+        { "id": "K03_a", "asset_id": "arch_cover_pipe_bundle", "cover_type": "full_2.2m", "position": [13.0, 0, 0.0], "size": [3.6, 2.2, 1.2], "rotation_y_deg": 0 },
+        { "id": "K03_b", "asset_id": "arch_cover_low_barrier", "cover_type": "half_1.1m", "position": [12.2, 0, 3.2], "size": [2.4, 1.1, 0.6], "rotation_y_deg": 90 },
+        { "id": "K03_c", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [12.4, 0, -3.2], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 }
+      ],
+      "light": "东侧泛光从平台上方斜射",
+      "decal": "管道保温层破损与油渍"
+    },
+    {
+      "id": "K04",
+      "name": "东南废料区",
+      "center": [9.2, 0, 9.2],
+      "items": [
+        { "id": "K04_a", "asset_id": "arch_cover_coolant_tank", "cover_type": "full_2.2m", "position": [9.2, 0, 9.2], "size": [2.4, 2.2, 2.4], "rotation_y_deg": 0 },
+        { "id": "K04_b", "asset_id": "prop_pallet_crate_stack", "cover_type": "half_1.1m", "position": [7.0, 0, 11.2], "size": [1.6, 1.3, 1.2], "rotation_y_deg": 0 },
+        { "id": "K04_c", "asset_id": "arch_cover_low_barrier", "cover_type": "half_1.1m", "position": [11.4, 0, 7.4], "size": [2.4, 1.1, 0.6], "rotation_y_deg": 45 }
+      ],
+      "light": "南门警示灯红光扫过",
+      "decal": "废料堆与散落钢板"
+    },
+    {
+      "id": "K05",
+      "name": "南侧护栏簇",
+      "center": [0, 0, 13],
+      "items": [
+        { "id": "K05_a", "asset_id": "arch_cover_shield_wall", "cover_type": "full_2.2m", "position": [0, 0, 13.4], "size": [3.2, 2.2, 0.6], "rotation_y_deg": 0 },
+        { "id": "K05_b", "asset_id": "arch_cover_low_barrier", "cover_type": "half_1.1m", "position": [-3.4, 0, 12.0], "size": [2.4, 1.1, 0.6], "rotation_y_deg": -25 },
+        { "id": "K05_c", "asset_id": "arch_cover_low_barrier", "cover_type": "half_1.1m", "position": [3.4, 0, 12.0], "size": [2.4, 1.1, 0.6], "rotation_y_deg": 25 }
+      ],
+      "light": "正对南门，是玩家防守反应堆的第一道掩体",
+      "decal": "地面警示条纹与弹孔"
+    },
+    {
+      "id": "K06",
+      "name": "西南转运区",
+      "center": [-9.2, 0, 9.2],
+      "items": [
+        { "id": "K06_a", "asset_id": "prop_shipping_container", "cover_type": "full_2.2m", "position": [-9.2, 0, 9.2], "size": [6.06, 2.59, 2.44], "rotation_y_deg": 30 },
+        { "id": "K06_b", "asset_id": "prop_pallet_crate_stack", "cover_type": "half_1.1m", "position": [-11.6, 0, 6.4], "size": [1.6, 1.3, 1.2], "rotation_y_deg": 0 },
+        { "id": "K06_c", "asset_id": "arch_cover_low_barrier", "cover_type": "half_1.1m", "position": [-6.6, 0, 11.6], "size": [2.4, 1.1, 0.6], "rotation_y_deg": -30 }
+      ],
+      "light": "西南泛光灯塔主光",
+      "decal": "集装箱锈迹与编号喷涂"
+    },
+    {
+      "id": "K07",
+      "name": "西侧泵组掩体",
+      "center": [-13, 0, 0],
+      "items": [
+        { "id": "K07_a", "asset_id": "arch_cover_pipe_bundle", "cover_type": "full_2.2m", "position": [-13.0, 0, 0.0], "size": [3.6, 2.2, 1.2], "rotation_y_deg": 0 },
+        { "id": "K07_b", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [-12.2, 0, 3.2], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 },
+        { "id": "K07_c", "asset_id": "arch_cover_low_barrier", "cover_type": "half_1.1m", "position": [-12.4, 0, -3.2], "size": [2.4, 1.1, 0.6], "rotation_y_deg": 90 }
+      ],
+      "light": "西侧泵甲板下方有暖色工作灯",
+      "decal": "泵组漏油与湿滑地面"
+    },
+    {
+      "id": "K08",
+      "name": "西北冷却塔基座",
+      "center": [-9.2, 0, -9.2],
+      "items": [
+        { "id": "K08_a", "asset_id": "arch_cover_coolant_tank", "cover_type": "full_2.2m", "position": [-9.2, 0, -9.2], "size": [2.4, 2.2, 2.4], "rotation_y_deg": 0 },
+        { "id": "K08_b", "asset_id": "arch_cover_low_barrier", "cover_type": "half_1.1m", "position": [-11.4, 0, -7.4], "size": [2.4, 1.1, 0.6], "rotation_y_deg": 45 },
+        { "id": "K08_c", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [-7.0, 0, -7.8], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 }
+      ],
+      "light": "冷却塔基座有蒸汽泄压（STR06）",
+      "decal": "冷凝水渍与法兰"
+    },
+    {
+      "id": "K09",
+      "name": "南门入口簇",
+      "center": [0, 0, 21],
+      "items": [
+        { "id": "K09_a", "asset_id": "arch_cover_shield_wall", "cover_type": "full_2.2m", "position": [0, 0, 20.6], "size": [3.2, 2.2, 0.6], "rotation_y_deg": 0 },
+        { "id": "K09_b", "asset_id": "prop_barrier_jersey", "cover_type": "half_1.1m", "position": [-5.2, 0, 22.4], "size": [2.0, 1.1, 0.6], "rotation_y_deg": 15 },
+        { "id": "K09_c", "asset_id": "prop_barrier_jersey", "cover_type": "half_1.1m", "position": [5.2, 0, 22.4], "size": [2.0, 1.1, 0.6], "rotation_y_deg": -15 }
+      ],
+      "light": "南门双旋转警示灯",
+      "decal": "闸门地面警示条纹"
+    },
+    {
+      "id": "K10",
+      "name": "西南控制舱前",
+      "center": [-12, 0, 19],
+      "items": [
+        { "id": "K10_a", "asset_id": "arch_cover_shield_wall", "cover_type": "full_2.2m", "position": [-12.0, 0, 18.6], "size": [3.2, 2.2, 0.6], "rotation_y_deg": 20 },
+        { "id": "K10_b", "asset_id": "prop_pallet_crate_stack", "cover_type": "half_1.1m", "position": [-14.4, 0, 20.4], "size": [1.6, 1.3, 1.2], "rotation_y_deg": 0 },
+        { "id": "K10_c", "asset_id": "prop_cable_reel", "cover_type": "half_1.1m", "position": [-9.8, 0, 20.6], "size": [1.4, 1.4, 0.9], "rotation_y_deg": 0 }
+      ],
+      "light": "控制舱外壁有红色应急灯",
+      "decal": "线缆槽与配电线"
+    },
+    {
+      "id": "K11",
+      "name": "东南装卸区",
+      "center": [12, 0, 19],
+      "items": [
+        { "id": "K11_a", "asset_id": "prop_shipping_container", "cover_type": "full_2.2m", "position": [13.5, 0, 20.5], "size": [6.06, 2.59, 2.44], "rotation_y_deg": -20 },
+        { "id": "K11_b", "asset_id": "prop_pallet_crate_stack", "cover_type": "half_1.1m", "position": [9.4, 0, 21.2], "size": [1.6, 1.3, 1.2], "rotation_y_deg": 0 },
+        { "id": "K11_c", "asset_id": "prop_barrier_jersey", "cover_type": "half_1.1m", "position": [15.2, 0, 17.4], "size": [2.0, 1.1, 0.6], "rotation_y_deg": 60 }
+      ],
+      "light": "东南角有装卸区泛光",
+      "decal": "集装箱编号与吊装标记"
+    },
+    {
+      "id": "K12",
+      "name": "西门内掩体",
+      "center": [-21, 0, 13],
+      "items": [
+        { "id": "K12_a", "asset_id": "arch_cover_shield_wall", "cover_type": "full_2.2m", "position": [-20.6, 0, 13.0], "size": [3.2, 2.2, 0.6], "rotation_y_deg": 90 },
+        { "id": "K12_b", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [-22.6, 0, 10.8], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 },
+        { "id": "K12_c", "asset_id": "prop_barrier_jersey", "cover_type": "half_1.1m", "position": [-19.0, 0, 15.2], "size": [2.0, 1.1, 0.6], "rotation_y_deg": 30 }
+      ],
+      "light": "西门顶部警示灯",
+      "decal": "门内地面刹车痕与油污"
+    },
+    {
+      "id": "K13",
+      "name": "东门内掩体",
+      "center": [22, 0, -15],
+      "items": [
+        { "id": "K13_a", "asset_id": "arch_cover_coolant_tank", "cover_type": "full_2.2m", "position": [22.0, 0, -15.0], "size": [2.4, 2.2, 2.4], "rotation_y_deg": 0 },
+        { "id": "K13_b", "asset_id": "prop_barrier_jersey", "cover_type": "half_1.1m", "position": [20.0, 0, -17.4], "size": [2.0, 1.1, 0.6], "rotation_y_deg": -20 },
+        { "id": "K13_c", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [23.8, 0, -12.8], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 }
+      ],
+      "light": "东门顶部警示灯",
+      "decal": "门内地面警示条纹"
+    },
+    {
+      "id": "K14",
+      "name": "西墙管廊掩体",
+      "center": [-24.5, 0, -10],
+      "items": [
+        { "id": "K14_a", "asset_id": "arch_cover_pipe_bundle", "cover_type": "full_2.2m", "position": [-24.6, 0, -10.0], "size": [3.6, 2.2, 1.2], "rotation_y_deg": 90 },
+        { "id": "K14_b", "asset_id": "prop_barrier_jersey", "cover_type": "half_1.1m", "position": [-24.4, 0, -6.6], "size": [2.0, 1.1, 0.6], "rotation_y_deg": 90 },
+        { "id": "K14_c", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [-24.4, 0, -13.2], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 }
+      ],
+      "light": "西墙管线廊有冷白工作灯",
+      "decal": "墙面管线与阀门"
+    },
+    {
+      "id": "K15",
+      "name": "东墙管廊掩体",
+      "center": [24.3, 0, 12],
+      "items": [
+        { "id": "K15_a", "asset_id": "arch_cover_pipe_bundle", "cover_type": "full_2.2m", "position": [24.4, 0, 12.0], "size": [3.6, 2.2, 1.2], "rotation_y_deg": 90 },
+        { "id": "K15_b", "asset_id": "prop_barrier_jersey", "cover_type": "half_1.1m", "position": [24.2, 0, 15.2], "size": [2.0, 1.1, 0.6], "rotation_y_deg": 90 },
+        { "id": "K15_c", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [24.2, 0, 9.0], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 }
+      ],
+      "light": "东墙管线廊有冷白工作灯",
+      "decal": "墙面管线与阀门"
+    },
+    {
+      "id": "K16",
+      "name": "西侧泵甲板下方泵组",
+      "center": [-20, 0, 2],
+      "items": [
+        { "id": "K16_a", "asset_id": "arch_cover_coolant_tank", "cover_type": "full_2.2m", "position": [-20.8, 0, 0.5], "size": [2.4, 2.2, 2.4], "rotation_y_deg": 0 },
+        { "id": "K16_b", "asset_id": "prop_pipe_valve_assembly", "cover_type": "half_1.1m", "position": [-19.4, 0, 4.6], "size": [1.8, 1.4, 0.9], "rotation_y_deg": 0 },
+        { "id": "K16_c", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [-21.6, 0, 6.2], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 }
+      ],
+      "light": "泵甲板下方暖色工作灯，是遮蔽区的视觉锚点",
+      "decal": "泵组漏油、排水沟与线缆槽"
+    },
+    {
+      "id": "K17",
+      "name": "东侧检修平台下方配电组",
+      "center": [20, 0, 0],
+      "items": [
+        { "id": "K17_a", "asset_id": "prop_switchgear_cabinet", "cover_type": "full_2.2m", "position": [20.6, 0, -1.2], "size": [1.2, 2.2, 0.8], "rotation_y_deg": 90 },
+        { "id": "K17_b", "asset_id": "prop_pipe_valve_assembly", "cover_type": "half_1.1m", "position": [19.2, 0, 3.6], "size": [1.8, 1.4, 0.9], "rotation_y_deg": 0 },
+        { "id": "K17_c", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [21.4, 0, -5.4], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 }
+      ],
+      "light": "检修平台下方冷白工作灯与配电柜指示灯",
+      "decal": "配电柜警示标识与地面线缆"
+    },
+    {
+      "id": "K18",
+      "name": "北侧管廊下方泵组",
+      "center": [0, 0, -20],
+      "items": [
+        { "id": "K18_a", "asset_id": "arch_cover_coolant_tank", "cover_type": "full_2.2m", "position": [-7.0, 0, -20.0], "size": [2.4, 2.2, 2.4], "rotation_y_deg": 0 },
+        { "id": "K18_b", "asset_id": "prop_switchgear_cabinet", "cover_type": "full_2.2m", "position": [7.0, 0, -20.0], "size": [1.2, 2.2, 0.8], "rotation_y_deg": 0 },
+        { "id": "K18_c", "asset_id": "prop_pipe_valve_assembly", "cover_type": "half_1.1m", "position": [0, 0, -19.8], "size": [1.8, 1.4, 0.9], "rotation_y_deg": 0 }
+      ],
+      "light": "管廊下方暖色工作灯，与露天冷调形成对比",
+      "decal": "泵组基座、线缆槽与排水沟"
+    },
+    {
+      "id": "K19",
+      "name": "东北管廊侧翼",
+      "center": [15.6, 0, -13.6],
+      "items": [
+        { "id": "K19_a", "asset_id": "arch_cover_pipe_bundle", "cover_type": "full_2.2m", "position": [15.6, 0, -13.6], "size": [3.6, 2.2, 1.2], "rotation_y_deg": 0 },
+        { "id": "K19_b", "asset_id": "prop_barrier_jersey", "cover_type": "half_1.1m", "position": [18.2, 0, -11.4], "size": [2.0, 1.1, 0.6], "rotation_y_deg": 30 },
+        { "id": "K19_c", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [13.4, 0, -15.4], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 }
+      ],
+      "light": "东北泛光灯塔侧光",
+      "decal": "管束保温层与地面警示条纹"
+    },
+    {
+      "id": "K20",
+      "name": "西北管廊侧翼",
+      "center": [-15.6, 0, -13.6],
+      "items": [
+        { "id": "K20_a", "asset_id": "arch_cover_pipe_bundle", "cover_type": "full_2.2m", "position": [-15.6, 0, -13.6], "size": [3.6, 2.2, 1.2], "rotation_y_deg": 0 },
+        { "id": "K20_b", "asset_id": "prop_barrier_jersey", "cover_type": "half_1.1m", "position": [-16.6, 0, -10.6], "size": [2.0, 1.1, 0.6], "rotation_y_deg": -30 },
+        { "id": "K20_c", "asset_id": "prop_steel_drum_cluster", "cover_type": "half_1.1m", "position": [-13.4, 0, -15.4], "size": [1.6, 1.1, 1.2], "rotation_y_deg": 0 }
+      ],
+      "light": "西北冷白工作灯与北墙破口渗入的雨雾",
+      "decal": "破口碎混凝土与钢筋"
+    },
+    {
+      "id": "K21",
+      "name": "南门通道隔离墩",
+      "center": [0, 0, 16.8],
+      "items": [
+        { "id": "K21_a", "asset_id": "prop_barrier_jersey", "cover_type": "half_1.1m", "position": [-7.2, 0, 16.8], "size": [2.0, 1.1, 0.6], "rotation_y_deg": 25 },
+        { "id": "K21_b", "asset_id": "prop_barrier_jersey", "cover_type": "half_1.1m", "position": [7.2, 0, 16.8], "size": [2.0, 1.1, 0.6], "rotation_y_deg": -25 }
+      ],
+      "light": "南门警示灯红光扫过通道两侧",
+      "decal": "通道地面警示条纹与刹车痕",
+      "note": "对称夹道布局，用于收窄南门通道并打断南北向空地跨度"
+    }
+  ],
+  "micro_layer": {
+    "asset_id": "micro_fasteners_pack",
+    "method": "createStaticCells 空间分格实例化",
+    "targets": ["地表螺栓与铆钉", "法兰与垫片", "线缆槽与软管", "碎钢板与弹片", "排水沟盖", "警示条纹贴花"],
+    "density": "每 4m 网格至少 6 个散件，机位前景处加密",
+    "note": "微观层保证任何机位近景都有可读细节；严禁将微细节等比放大 >= 2x 凑覆盖率"
+  },
+  "span_verification": {
+    "method": "规划期以掩体/立柱/坡道外包络与围墙之间的最大空圆直径估算（地面层 0.25m 网格采样），S04 以 createCoverageProbe 实测裸地占比为准",
+    "samples": [
+      { "at": [14.38, 12.13], "span_m": 8.25, "note": "东南象限 K03 与 K11 之间（全场最大）" },
+      { "at": [14.13, 12.13], "span_m": 8.05, "note": "同上邻域" },
+      { "at": [14.13, 12.38], "span_m": 8.04, "note": "同上邻域" },
+      { "at": [14.38, 12.38], "span_m": 8.02, "note": "同上邻域" },
+      { "at": [13.88, 12.38], "span_m": 7.99, "note": "同上邻域" },
+      { "at": [14.38, 11.88], "span_m": 7.83, "note": "同上邻域" },
+      { "at": [13.88, 12.13], "span_m": 7.76, "note": "同上邻域" },
+      { "at": [14.63, 11.88], "span_m": 7.75, "note": "同上邻域" }
+    ],
+    "planned_max_m": 8.5,
+    "hard_limit_m": 10.0,
+    "computed_max_m": 8.25,
+    "obstacle_count": 90,
+    "cover_cluster_count": 21,
+    "verifier": "._tmp/S01/rev0/verify_layout.mjs",
+    "report": "._tmp/S01/rev0/span_report.json"
+  },
+  "wetMap": {
+    "coverage_default": 0.94,
+    "rain_entry": "反应堆正上方屋顶破损，暴雨直灌露天核心区；平台甲板下方、管廊下方与控制舱檐下为遮蔽区",
+    "zones": [
+      { "id": "wet_open", "region": "反应堆环廊、四象限场地与南门通道", "moisture": 0.98 },
+      { "id": "wet_sheltered", "region": "北侧管廊下方、东侧检修平台下方、西侧泵甲板下方", "moisture": 0.55 }
+    ],
+    "puddles": [
+      { "id": "puddle_01", "center": [0, 17.5], "radius_m": 3.4, "depth_m": 0.04 },
+      { "id": "puddle_02", "center": [-7.5, 4.5], "radius_m": 2.6, "depth_m": 0.03 },
+      { "id": "puddle_03", "center": [7.8, -4.6], "radius_m": 2.8, "depth_m": 0.03 },
+      { "id": "puddle_04", "center": [-15.5, -14.5], "radius_m": 3.0, "depth_m": 0.04 },
+      { "id": "puddle_05", "center": [15.5, 15.0], "radius_m": 2.6, "depth_m": 0.03 },
+      { "id": "puddle_06", "center": [0, -16.5], "radius_m": 2.2, "depth_m": 0.02 },
+      { "id": "puddle_07", "center": [-18.5, 11.5], "radius_m": 2.2, "depth_m": 0.03 },
+      { "id": "puddle_08", "center": [18.5, -11.5], "radius_m": 2.4, "depth_m": 0.03 },
+      { "id": "puddle_09", "center": [5.5, 8.5], "radius_m": 2.0, "depth_m": 0.02 },
+      { "id": "puddle_10", "center": [-5.5, -8.5], "radius_m": 2.0, "depth_m": 0.02 }
+    ]
+  },
+  "localProbe": {
+    "zones": [
+      { "id": "zone_north_gallery_under", "label": "北侧管廊下方遮蔽区", "interior": true, "min": [-11, 0, -23], "max": [11, 3.2, -17] },
+      { "id": "zone_east_platform_under", "label": "东侧检修平台下方遮蔽区", "interior": true, "min": [17, 0, -8], "max": [23, 3.2, 8] },
+      { "id": "zone_west_deck_under", "label": "西侧泵甲板下方遮蔽区", "interior": true, "min": [-23, 0, -5], "max": [-17, 3.2, 9] }
+    ],
+    "note": "最多 3 个视差盒；其余区域按室外（exterior）处理"
+  },
+  "occluders": [
+    { "id": "occ_reactor_plinth", "min": [-6.5, 0, -6.5], "max": [6.5, 1.2, 6.5], "role": "反应堆基座（不可攀爬）" },
+    { "id": "occ_reactor_vessel", "min": [-4.2, 1.2, -4.2], "max": [4.2, 9.6, 4.2], "role": "反应堆容器" },
+    { "id": "occ_control_bunker", "min": [-26, 0, 18.5], "max": [-19.5, 3.6, 26], "role": "西南控制舱（实心建筑）" },
+    { "id": "occ_container_stack", "min": [19, 0, 18.5], "max": [26, 5.2, 26], "role": "东南集装箱堆（两层）" },
+    { "id": "occ_p1_pillar_a", "min": [-10.65, 0, -22.65], "max": [-10.15, 3.2, -22.15] },
+    { "id": "occ_p1_pillar_b", "min": [-3.85, 0, -22.65], "max": [-3.35, 3.2, -22.15] },
+    { "id": "occ_p1_pillar_c", "min": [3.35, 0, -22.65], "max": [3.85, 3.2, -22.15] },
+    { "id": "occ_p1_pillar_d", "min": [10.15, 0, -22.65], "max": [10.65, 3.2, -22.15] },
+    { "id": "occ_p1_pillar_e", "min": [-10.65, 0, -17.85], "max": [-10.15, 3.2, -17.35] },
+    { "id": "occ_p1_pillar_f", "min": [-3.85, 0, -17.85], "max": [-3.35, 3.2, -17.35] },
+    { "id": "occ_p1_pillar_g", "min": [3.35, 0, -17.85], "max": [3.85, 3.2, -17.35] },
+    { "id": "occ_p1_pillar_h", "min": [10.15, 0, -17.85], "max": [10.65, 3.2, -17.35] },
+    { "id": "occ_p2_pillar_a", "min": [17.35, 0, -7.65], "max": [17.85, 3.2, -7.15] },
+    { "id": "occ_p2_pillar_b", "min": [22.15, 0, -7.65], "max": [22.65, 3.2, -7.15] },
+    { "id": "occ_p2_pillar_c", "min": [17.35, 0, 7.15], "max": [17.85, 3.2, 7.65] },
+    { "id": "occ_p2_pillar_d", "min": [22.15, 0, 7.15], "max": [22.65, 3.2, 7.65] },
+    { "id": "occ_p3_pillar_a", "min": [-22.65, 0, -4.65], "max": [-22.15, 3.2, -4.15] },
+    { "id": "occ_p3_pillar_b", "min": [-17.85, 0, -4.65], "max": [-17.35, 3.2, -4.15] },
+    { "id": "occ_p3_pillar_c", "min": [-22.65, 0, 8.15], "max": [-22.15, 3.2, 8.65] },
+    { "id": "occ_p3_pillar_d", "min": [-17.85, 0, 8.15], "max": [-17.35, 3.2, 8.65] },
+    { "id": "occ_p4_pillar_a", "min": [-14.5, 0, -8.3], "max": [-13.9, 6.85, -7.7] },
+    { "id": "occ_p4_pillar_b", "min": [-3.7, 0, -8.3], "max": [-3.1, 6.85, -7.7] },
+    { "id": "occ_p4_pillar_c", "min": [3.1, 0, -8.3], "max": [3.7, 6.85, -7.7] },
+    { "id": "occ_p4_pillar_d", "min": [13.9, 0, -8.3], "max": [14.5, 6.85, -7.7] }
+  ],
+  "light_anchors": [
+    { "id": "emitter_reactor_core", "position": [0, 6.4, 0], "color": "#39e6ff", "radius_m": 12, "intensity": 2.4 },
+    { "id": "emitter_warning_beacon_n", "position": [0, 9.2, -21], "color": "#ff2a2a", "radius_m": 9, "intensity": 1.6 },
+    { "id": "emitter_floodlight_sw", "position": [-17, 10.5, 15], "color": "#cfe6f5", "radius_m": 16, "intensity": 1.8 },
+    { "id": "emitter_arc_fault", "position": [14, 3.2, -9], "color": "#bfe9ff", "radius_m": 5, "intensity": 1.2 },
+    { "id": "beacon_s", "position": [0, 9.6, 24], "color": "#ff2a2a", "radius_m": 18, "intensity": 2.6 },
+    { "id": "beacon_e", "position": [24, 8.4, -20], "color": "#ff2a2a", "radius_m": 14, "intensity": 2.0 },
+    { "id": "beacon_w", "position": [-24, 8.4, 14], "color": "#ff2a2a", "radius_m": 14, "intensity": 2.0 },
+    { "id": "flood_ne", "position": [17, 10.5, -15], "color": "#cfe6f5", "radius_m": 28, "intensity": 3.0 }
+  ],
+  "spawns": {
+    "player": {
+      "position": [0, 3.6, -20],
+      "facing": "+Z",
+      "note": "出生在北侧管廊甲板，开场即可俯瞰反应堆与南门；地面备用出生点 [-2.2, 0, -24.5]"
+    },
+    "enemy_ground": [
+      { "id": "south_gate", "position": [0, 0, 25], "note": "主登场口，Boss 入口" },
+      { "id": "east_door", "position": [25, 0, -20], "note": "东侧突入" },
+      { "id": "west_door", "position": [-25, 0, 14], "note": "西侧突入" },
+      { "id": "north_breach", "position": [-21, 0, -25], "note": "北墙破口" }
+    ],
+    "enemy_air": [
+      { "id": "air_reactor_roof", "position": [0, 16, 0], "note": "屋顶破口正上方" },
+      { "id": "air_sw", "position": [-20, 14, 20] },
+      { "id": "air_ne", "position": [20, 14, -20] }
+    ],
+    "boss": {
+      "position": [0, 0, 25],
+      "facing": "-Z"
+    },
+    "pickups": [
+      { "id": "pickup_se", "position": [12, 0, 14], "type": "ammo_and_armor" },
+      { "id": "pickup_nw", "position": [-12, 0, -14], "type": "ammo_and_armor" },
+      { "id": "pickup_east_deck", "position": [20, 3.6, 0], "type": "ammo" },
+      { "id": "pickup_west_deck", "position": [-20, 3.6, 2], "type": "armor" }
+    ]
+  },
+  "collision_contract": {
+    "walkable_deck_heights_m": [0, 3.6, 7.2],
+    "cover_heights_m": { "half": 1.1, "full": 2.2 },
+    "player_capsule_m": { "radius": 0.35, "height": 1.8, "slide_height": 0.9, "step_height": 0.35, "mantle_height": 1.25 },
+    "ramp_max_slope_deg": 26,
+    "must_support": [
+      "三路地面绕行 + 一条高路",
+      "滑铲穿过 1.1m 半掩体之间的 0.9m 缝隙",
+      "从龙门走道南缘跳下（7.2m 落差无伤害）",
+      "反应堆基座不可攀爬"
+    ],
+    "note": "S03 据此生成 collision.glb；物理碰撞体与高精渲染模型完全解耦"
+  },
+  "compatibility": {
+    "contract": "bounds = [-26, -26, 26, 26]、floor = 0、平台甲板高度 3.6 / 7.2m、坡道端点与掩体坐标以本文件为准",
+    "s03_reconciliation": "S03 生成 collision.glb 后需逐项核对平台、坡道与掩体外包络；如与本表差异 > 5% 需回退修正"
+  }
+}

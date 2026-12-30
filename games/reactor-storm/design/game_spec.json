@@ -1,0 +1,516 @@
+{
+  "schema": "action-fps-pipeline/design/game-spec/v1",
+  "step": "S01",
+  "project": {
+    "slug": "reactor-storm-m4-max",
+    "title": "核堆暴雨 · REACTOR STORM",
+    "prompt": "做一款 3A 写实画质的 FPS，置身于暴雨、警示红灯闪烁的露天工业厂房，玩家须守住中央核能反应堆，抵御多种围攻的机械集群，极致呈现金属装甲崩裂、电弧火花硝烟四溅的硬核战斗。",
+    "target": {
+      "resolution": "1920x1080",
+      "render_mode": "C",
+      "budget_tier": "base",
+      "frame_budget_p95_ms": 33.33
+    }
+  },
+  "high_concept": "暴雨夜的露天核电厂房，警示红灯在雨幕中旋转。玩家是最后一名留守的检修工程师，必须守住中央核反应堆，在六波机械集群的围攻中撑到安全停堆。每一发子弹都要在湿亮的钢板上炸出火花，每一块装甲崩裂都要看得见断口与电弧。",
+  "genre": {
+    "primary": "first-person-action-shooter",
+    "subgenre": "波次防守 / 阵地守卫竞技场射击",
+    "tone": "硬核、压抑、高强度、钢铁感",
+    "session_length_min": 12,
+    "camera": "第一人称，固定 1.65m 眼高，FOV 62-70"
+  },
+  "core_pillars": [
+    "反应堆是唯一的失败条件：玩家的每一次走位都在保护一个可见的、有温度的核心",
+    "金属装甲崩裂可读：命中反馈必须区分钢板、装甲、弱点与核心",
+    "暴雨是战场的一部分：湿地面反射、雨幕遮挡、电弧在雨中高亮",
+    "三路地面 + 一条高路的立体防守：站位与撤离路线始终有选择"
+  ],
+  "player": {
+    "hp": 100,
+    "armor": 100,
+    "armor_regen_delay_s": 4,
+    "armor_regen_per_s": 25,
+    "revives": 1,
+    "revive_hp_pct": 0.5,
+    "revive_delay_s": 3,
+    "note": "护甲在脱战 4 秒后自动回充，生命值不自动恢复，仅能靠波次间补给与应急复苏"
+  },
+  "movement": {
+    "walk_speed_mps": 5.2,
+    "sprint_speed_mps": 7.8,
+    "crouch_speed_mps": 2.6,
+    "ads_speed_multiplier": 0.6,
+    "slide": {
+      "enabled": true,
+      "duration_s": 0.75,
+      "initial_speed_mps": 9.5,
+      "height_m": 0.9,
+      "cooldown_s": 1.2,
+      "note": "滑铲可在湿地面拖出水幕，并穿过 1.1m 半掩体之间 0.9m 的缝隙"
+    },
+    "dash": {
+      "enabled": true,
+      "distance_m": 6,
+      "duration_s": 0.25,
+      "charges": 2,
+      "recharge_s": 2.5,
+      "i_frames_s": 0.18
+    },
+    "jump": {
+      "enabled": true,
+      "apex_m": 1.1,
+      "air_control": 0.35
+    },
+    "mantle_height_m": 1.25,
+    "step_height_m": 0.35,
+    "fall_damage": false
+  },
+  "actions": [
+    "primary_fire",
+    "ads",
+    "reload",
+    "weapon_swap",
+    "melee",
+    "skill_overcharge",
+    "sprint",
+    "slide",
+    "dash",
+    "jump",
+    "mantle",
+    "interact_pickup"
+  ],
+  "weapons": [
+    {
+      "id": "weapon_primary",
+      "slot": "primary",
+      "name_zh": "电弧线圈步枪「熔断」",
+      "name_en": "ARC-9 COIL RIFLE",
+      "category": "weapon_fps",
+      "fire_mode": "full_auto",
+      "rpm": 660,
+      "mag_size": 40,
+      "reserve_ammo": 240,
+      "damage": {
+        "body": 26,
+        "weak_point_multiplier": 2.2,
+        "armor_damage": 14,
+        "falloff_start_m": 32,
+        "falloff_end_m": 60,
+        "falloff_min_multiplier": 0.6
+      },
+      "ballistics": {
+        "type": "hitscan_with_tracer",
+        "muzzle_velocity_mps": 620,
+        "spread_hip_deg": 1.4,
+        "spread_ads_deg": 0.25,
+        "spread_bloom_per_shot_deg": 0.18,
+        "spread_recover_s": 0.35
+      },
+      "recoil": {
+        "vertical_deg": 0.85,
+        "horizontal_deg": 0.3,
+        "kickback_m": 0.035,
+        "recover_s": 0.16
+      },
+      "reload_s": 1.9,
+      "ads": {
+        "fov": 48,
+        "time_s": 0.18
+      },
+      "special_mechanic": {
+        "name": "过载蓄能",
+        "input": "技能键 Q，或长按开火 0.6 秒",
+        "charge_s": 0.6,
+        "cooldown_s": 9,
+        "effect": "接下来 6 发变为穿甲电弧弹：命中后沿 6m 内最多 2 个敌人连锁电弧（每次 60% 伤害），并对装甲造成 3 倍破甲",
+        "visual": "线圈青白辉光逐步增强，枪身铜母线发红，蓄满瞬间枪口迸发分叉电弧"
+      },
+      "visual_signature": "双导轨电磁线圈枪管 + 裸露铜母线 + 碳黑枪身与安全黄警示条纹 + 青白电弧辉光",
+      "tracer": "电弧曳光：青白飞行光头 + 随 travel 推进的尾迹",
+      "sockets": ["socket_muzzle", "socket_eject", "socket_optic", "socket_grip_l", "socket_grip_r", "socket_coil"],
+      "vfx_hooks": ["primary_fire", "hit_and_crit", "skill_overcharge"],
+      "audio_layers": ["瞬态机械", "低频冲击", "中频主体", "空间尾音"]
+    },
+    {
+      "id": "weapon_secondary",
+      "slot": "secondary",
+      "name_zh": "熔断霰弹炮「破城」",
+      "name_en": "BREACH-12 SHOTGUN",
+      "category": "weapon_fps",
+      "fire_mode": "semi_auto",
+      "rpm": 78,
+      "mag_size": 6,
+      "reserve_ammo": 42,
+      "pellets": 9,
+      "damage": {
+        "body_per_pellet": 14,
+        "weak_point_multiplier": 1.8,
+        "armor_damage_per_pellet": 22,
+        "falloff_start_m": 6,
+        "falloff_end_m": 18,
+        "falloff_min_multiplier": 0.25
+      },
+      "ballistics": {
+        "type": "hitscan_pellet_fan",
+        "muzzle_velocity_mps": 380,
+        "spread_hip_deg": 5.5,
+        "spread_ads_deg": 4.2
+      },
+      "recoil": {
+        "vertical_deg": 4.2,
+        "horizontal_deg": 0.8,
+        "kickback_m": 0.09,
+        "recover_s": 0.32
+      },
+      "reload_s": 2.6,
+      "ads": {
+        "fov": 54,
+        "time_s": 0.22
+      },
+      "special_mechanic": {
+        "name": "破甲冲击",
+        "input": "被动，6m 内命中触发",
+        "effect": "近距离命中对装甲造成 3 倍破甲并击退目标（硬直 0.6 秒）；击杀机械单位时引爆其残余电容，对 3m 内敌人造成 40 点电弧伤害",
+        "visual": "橘红膛口焰扇面 + 被击装甲板块整片崩飞 + 目标身上迸发蓝色电弧"
+      },
+      "visual_signature": "粗短双管 + 外露弹仓 + 红热枪管 + 橘红枪口焰与黄铜弹壳",
+      "tracer": "短促弹丸光扇，无长曳光",
+      "sockets": ["socket_muzzle", "socket_eject", "socket_grip_l", "socket_grip_r", "socket_pump"],
+      "vfx_hooks": ["primary_fire", "hit_and_crit", "explosion_or_heavy_impact"],
+      "audio_layers": ["瞬态机械", "低频冲击", "中频主体", "空间尾音"]
+    },
+    {
+      "id": "weapon_melee",
+      "slot": "melee",
+      "name_zh": "高频等离子割刀「断路」",
+      "name_en": "ARC-BLADE CUTTER",
+      "category": "weapon_fps_melee",
+      "fire_mode": "melee",
+      "damage": {
+        "light": 120,
+        "heavy": 240,
+        "armor_damage_multiplier": 2.5,
+        "weak_point_multiplier": 2.0
+      },
+      "melee": {
+        "light_range_m": 2.6,
+        "light_arc_deg": 100,
+        "light_cooldown_s": 0.55,
+        "heavy_charge_s": 0.6,
+        "heavy_range_m": 3.2,
+        "heavy_arc_deg": 140,
+        "heavy_cooldown_s": 1.2,
+        "stagger_s": 0.5
+      },
+      "special_mechanic": {
+        "name": "断路斩",
+        "input": "近战键，轻击 / 长按重击",
+        "effect": "重击可斩断无人机旋翼（对电弧蜂一击必杀）并对暴露弱点造成硬直；连续命中 3 次触发一次电弧过载，回复 25 点护甲",
+        "visual": "3D 弯曲刀光 + 刀身等离子青白辉光 + 被切装甲断口发红"
+      },
+      "visual_signature": "工业切割刀造型 + 等离子青白刀身 + 橙色警示握柄 + 刀根散热鳍片",
+      "sockets": ["socket_blade_base", "socket_blade_tip", "socket_grip_l", "socket_grip_r"],
+      "vfx_hooks": ["melee_or_skill", "hit_and_crit"],
+      "audio_layers": ["刀身高频嗡鸣", "切入金属", "电弧爆裂", "空间尾音"]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_crawler",
+      "name_zh": "拾荒爬行者",
+      "name_en": "SCRAP CRAWLER",
+      "tier": "grunt",
+      "role": "成群贴地突进的近战单位，负责撕开防线并啃咬反应堆基座",
+      "hp": 90,
+      "armor": 0,
+      "speed_mps": 6.2,
+      "attack": {
+        "type": "melee_bite",
+        "damage": 18,
+        "range_m": 1.8,
+        "telegraph_s": 0.5,
+        "reactor_dps": 8
+      },
+      "weak_point": {
+        "part": "背部散热核心",
+        "multiplier": 2.5,
+        "visual": "背部裸露的橙色散热格栅，命中时喷出蒸汽"
+      },
+      "behavior": ["成群包抄", "贴地突进", "被击退后硬直 0.4 秒", "优先攻击反应堆基座"],
+      "asset_id": "enemy_crawler",
+      "vfx_hooks": ["hit_and_crit", "explosion_or_heavy_impact"]
+    },
+    {
+      "id": "enemy_trooper",
+      "name_zh": "铆钉突击兵",
+      "name_en": "RIVET TROOPER",
+      "tier": "grunt",
+      "role": "中距离火力单位，寻找掩体并以三连点射压制玩家",
+      "hp": 160,
+      "armor": 40,
+      "speed_mps": 3.6,
+      "attack": {
+        "type": "burst_rifle",
+        "damage_per_shot": 9,
+        "shots_per_burst": 3,
+        "burst_interval_s": 1.6,
+        "range_m": 30,
+        "telegraph_s": 0.6,
+        "reactor_dps": 14
+      },
+      "weak_point": {
+        "part": "头部光学传感器",
+        "multiplier": 2.2,
+        "visual": "单眼红色光学镜组，开火前会亮起红色预瞄激光"
+      },
+      "behavior": ["寻找掩体", "侧翼包抄", "开火前 0.6 秒红色预瞄", "换弹窗口 1.2 秒"],
+      "asset_id": "enemy_trooper",
+      "vfx_hooks": ["primary_fire", "hit_and_crit"]
+    },
+    {
+      "id": "enemy_wasp",
+      "name_zh": "电弧蜂",
+      "name_en": "ARC WASP",
+      "tier": "grunt",
+      "role": "空中骚扰单位，盘旋后俯冲放电，优先攻击玩家",
+      "hp": 70,
+      "armor": 0,
+      "speed_mps": 8.5,
+      "attack": {
+        "type": "arc_discharge",
+        "damage": 22,
+        "range_m": 4,
+        "telegraph_s": 0.7,
+        "reactor_dps": 6
+      },
+      "weak_point": {
+        "part": "底部电池仓",
+        "multiplier": 3.0,
+        "visual": "机腹悬挂的青色电池仓，蓄能时电弧在其表面爬升"
+      },
+      "behavior": ["空中盘旋", "俯冲放电", "优先攻击玩家", "被击落时坠地爆炸"],
+      "asset_id": "enemy_wasp",
+      "vfx_hooks": ["melee_or_skill", "hit_and_crit", "explosion_or_heavy_impact"]
+    },
+    {
+      "id": "enemy_bulwark",
+      "name_zh": "壁垒重装",
+      "name_en": "BULWARK",
+      "tier": "elite",
+      "role": "正面防盾重装精英，直线推进并掩护友军，威胁反应堆结构",
+      "hp": 620,
+      "armor": 320,
+      "front_shield_damage_reduction": 0.8,
+      "speed_mps": 2.4,
+      "attack": {
+        "type": "steam_cannon",
+        "damage": 60,
+        "radius_m": 3,
+        "range_m": 16,
+        "telegraph_s": 1.1,
+        "melee_damage": 35,
+        "reactor_damage_per_hit": 60
+      },
+      "weak_point": {
+        "part": "背部冷却管",
+        "multiplier": 2.0,
+        "visual": "背部外露的铜色冷却管束，破盾后完全暴露"
+      },
+      "behavior": ["直线推进", "正面防盾减伤 80%", "破盾后踉跄 1.5 秒", "为友军提供掩护"],
+      "asset_id": "enemy_bulwark",
+      "vfx_hooks": ["hit_and_crit", "explosion_or_heavy_impact"]
+    },
+    {
+      "id": "enemy_boss",
+      "name_zh": "熔毁统领",
+      "name_en": "MELTDOWN OVERSEER",
+      "tier": "boss",
+      "role": "终局 Boss，三阶段重装掘进机，目标是摧毁反应堆",
+      "hp": 5200,
+      "armor": 1800,
+      "speed_mps": 2.8,
+      "phases": [
+        {
+          "id": "P1",
+          "hp_range": "100%-66%",
+          "attacks": ["旋转机炮扫射", "召唤拾荒爬行者"],
+          "weak_point": "肩部散热阀（1.6 倍）"
+        },
+        {
+          "id": "P2",
+          "hp_range": "66%-33%",
+          "attacks": ["电弧线圈阵列（地面预警圈）", "冲撞"],
+          "weak_point": "肩部散热阀（1.6 倍）"
+        },
+        {
+          "id": "P3",
+          "hp_range": "33%-0%",
+          "attacks": ["堆芯过载连续范围攻击", "自爆倒计时 25 秒"],
+          "weak_point": "胸口熔毁核心完全暴露（2.5 倍）"
+        }
+      ],
+      "weak_point": {
+        "part": "胸口熔毁核心",
+        "multiplier": 2.5,
+        "visual": "第三阶段胸甲崩开后露出的橙白熔毁核心，持续喷涌电弧"
+      },
+      "behavior": ["阶段切换时 2 秒无敌并震退玩家", "会优先攻击反应堆", "受击硬直仅在弱点暴露时触发"],
+      "asset_id": "enemy_boss",
+      "vfx_hooks": ["primary_fire", "hit_and_crit", "melee_or_skill", "explosion_or_heavy_impact"]
+    }
+  ],
+  "match_loop": {
+    "mode": "wave_defense",
+    "total_waves": 6,
+    "intermission_s": 12,
+    "reactor": {
+      "asset_id": "hero_reactor_vessel",
+      "integrity_max": 1000,
+      "alert_radius_m": 9,
+      "note": "敌人进入 9m 警戒圈后停止推进并攻击反应堆；反应堆完整度是唯一不可恢复资源"
+    },
+    "waves": [
+      {
+        "id": "W1",
+        "name": "试探",
+        "duration_s": 45,
+        "composition": [
+          { "enemy": "enemy_crawler", "count": 14 },
+          { "enemy": "enemy_trooper", "count": 2 }
+        ],
+        "spawn_gates": ["south_gate", "east_door"],
+        "tension": "低"
+      },
+      {
+        "id": "W2",
+        "name": "火力压制",
+        "duration_s": 60,
+        "composition": [
+          { "enemy": "enemy_crawler", "count": 10 },
+          { "enemy": "enemy_trooper", "count": 6 },
+          { "enemy": "enemy_wasp", "count": 4 }
+        ],
+        "spawn_gates": ["south_gate", "west_door", "air"],
+        "tension": "中"
+      },
+      {
+        "id": "W3",
+        "name": "空中骚扰",
+        "duration_s": 70,
+        "composition": [
+          { "enemy": "enemy_crawler", "count": 8 },
+          { "enemy": "enemy_trooper", "count": 6 },
+          { "enemy": "enemy_wasp", "count": 10 },
+          { "enemy": "enemy_bulwark", "count": 1 }
+        ],
+        "spawn_gates": ["east_door", "north_breach", "air"],
+        "tension": "中高"
+      },
+      {
+        "id": "W4",
+        "name": "钢铁洪流",
+        "duration_s": 80,
+        "composition": [
+          { "enemy": "enemy_crawler", "count": 16 },
+          { "enemy": "enemy_trooper", "count": 8 },
+          { "enemy": "enemy_wasp", "count": 8 },
+          { "enemy": "enemy_bulwark", "count": 2 }
+        ],
+        "spawn_gates": ["south_gate", "east_door", "west_door", "air"],
+        "tension": "高"
+      },
+      {
+        "id": "W5",
+        "name": "总攻前夜",
+        "duration_s": 90,
+        "composition": [
+          { "enemy": "enemy_crawler", "count": 20 },
+          { "enemy": "enemy_trooper", "count": 10 },
+          { "enemy": "enemy_wasp", "count": 12 },
+          { "enemy": "enemy_bulwark", "count": 3 }
+        ],
+        "spawn_gates": ["south_gate", "east_door", "west_door", "north_breach", "air"],
+        "tension": "极高"
+      },
+      {
+        "id": "W6",
+        "name": "熔毁统领",
+        "duration_s": 240,
+        "composition": [
+          { "enemy": "enemy_boss", "count": 1 },
+          { "enemy": "enemy_crawler", "count": 12 },
+          { "enemy": "enemy_wasp", "count": 6 }
+        ],
+        "spawn_gates": ["south_gate", "air"],
+        "tension": "Boss"
+      }
+    ],
+    "intermission": {
+      "resupply": "弹药箱刷新 4 处，护甲回满",
+      "reactor_check": "反应堆自检动画，完整度不回复",
+      "duration_s": 12
+    }
+  },
+  "objective": {
+    "primary": "守住中央核反应堆直至六波机械集群被击退",
+    "secondary": [
+      "保持反应堆完整度高于 50% 可获得结算加成",
+      "在 Boss 第三阶段自爆倒计时结束前击毁熔毁核心"
+    ]
+  },
+  "win_conditions": [
+    "第六波 Boss 被击毁且反应堆完整度大于 0"
+  ],
+  "lose_conditions": [
+    "反应堆完整度归零",
+    "玩家生命归零且应急复苏次数已用尽"
+  ],
+  "scoring": {
+    "kill_base": { "enemy_crawler": 20, "enemy_trooper": 35, "enemy_wasp": 30, "enemy_bulwark": 150, "enemy_boss": 2000 },
+    "weak_point_bonus_multiplier": 1.5,
+    "combo": {
+      "window_s": 4,
+      "max_multiplier": 3.0,
+      "step": 0.1
+    },
+    "wave_clear_bonus": 500,
+    "no_damage_wave_bonus": 300,
+    "reactor_integrity_bonus_per_pct": 20,
+    "grade": [
+      { "grade": "S", "min_score": 22000 },
+      { "grade": "A", "min_score": 16000 },
+      { "grade": "B", "min_score": 10000 },
+      { "grade": "C", "min_score": 0 }
+    ]
+  },
+  "difficulty_modes": [
+    { "id": "standard", "name_zh": "标准作业", "enemy_hp_multiplier": 1.0, "enemy_damage_multiplier": 1.0, "reactor_integrity": 1000 },
+    { "id": "hazard", "name_zh": "高危作业", "enemy_hp_multiplier": 1.25, "enemy_damage_multiplier": 1.3, "reactor_integrity": 800 },
+    { "id": "meltdown", "name_zh": "熔毁作业", "enemy_hp_multiplier": 1.5, "enemy_damage_multiplier": 1.6, "reactor_integrity": 600 }
+  ],
+  "hud_contract": {
+    "top_center": ["波次与阶段计时", "反应堆完整度条", "Boss 多阶段血甲条"],
+    "top_left": ["当前目标工单"],
+    "bottom_left": ["生命与护甲", "冲刺充能"],
+    "bottom_right": ["武器轮廓与弹药", "过载蓄能槽"],
+    "bottom_center": ["技能快捷槽"],
+    "center": ["动态准星", "命中反馈", "受击方向弧"],
+    "right": ["击杀播报流", "战斗飘字"],
+    "corner": ["设施蓝图小地图"],
+    "rule": "中心 30% 瞄准视野零遮挡（1280x720 与 1920x1080 双分辨率验证）"
+  },
+  "audio_contract": {
+    "weapon_layers": 4,
+    "spatial": "HRTF 3D 空间化用于敌方火力、爆炸与脚步",
+    "bgm_states": ["探索", "警戒", "交火", "Boss", "胜负尾声"],
+    "ambient": ["暴雨", "反应堆低频嗡鸣", "警示灯继电器", "远处雷声"],
+    "note": "S07 优先复用 pipeline/libraries/sfx 的 CC0 音轨，不足时从 14 个免版权音频站下载"
+  },
+  "downstream_notes": {
+    "s02": "概念图需覆盖主视觉关键帧、Main Menu 与 Gameplay Screen 两张 UI 概念图、环境多地点板、打光气象板与去光照正交设定图",
+    "s03": "武器与敌人尺寸以 design/asset_manifest.json 为准",
+    "s04": "场景绑定以 design/level_layout.json 为准，8 机位以 design/golden_shots.json 为准",
+    "s08": "波次、数值与胜负条件全部取自本文件"
+  }
+}

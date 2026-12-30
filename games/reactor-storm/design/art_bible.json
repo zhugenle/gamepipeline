@@ -1,0 +1,471 @@
+{
+  "schema": "action-fps-pipeline/design/art-bible/v1",
+  "step": "S01",
+  "title": "《核堆暴雨》3A 美术圣经",
+  "style_keywords": [
+    "写实工业",
+    "暴雨湿反射",
+    "警示红光",
+    "冷青钢灰",
+    "高金属硬表面",
+    "核电重工"
+  ],
+  "reference_mood": "暴雨夜的露天核电厂房：湿亮的冷轧钢与铸铁格栅反射着旋转的警示红光与反应堆的青白辉光，宏观是破损屋架、龙门起重机与高耸的反应堆容器，微观是铆钉、法兰、线缆与水洼涟漪。",
+  "color_script": {
+    "ratio": "60-30-10",
+    "base_60": {
+      "role": "环境基调（雨幕、雾气、湿地面、夜空与远景厂区）",
+      "colors": [
+        { "name": "墨青夜雨", "hex": "#0d1418", "usage": "夜空、远景厂墙暗部与遮蔽区" },
+        { "name": "雨雾青灰", "hex": "#1b2a31", "usage": "雨幕、雾气与中景钢构" },
+        { "name": "冷灰蓝", "hex": "#3c5560", "usage": "远景厂区、屋架与湿地面反射底色" },
+        { "name": "雨幕高光", "hex": "#6d8791", "usage": "雨丝受光、雾气边缘与水洼高光" }
+      ]
+    },
+    "contrast_30": {
+      "role": "金属与架构对比色（钢材、涂装、锈蚀与混凝土）",
+      "colors": [
+        { "name": "湿冷轧钢", "hex": "#6e7b85", "usage": "平台、栏杆、管廊与反应堆外壳" },
+        { "name": "安全警示黄", "hex": "#f5c518", "usage": "警示条纹、吊装设备、掩体标识" },
+        { "name": "锈蚀橙褐", "hex": "#7a4a2b", "usage": "锈蚀钢梁、废旧储罐与破损屋架" },
+        { "name": "铅灰混凝土", "hex": "#3a4046", "usage": "防爆墙、基座与地坪" }
+      ]
+    },
+    "accent_10": {
+      "role": "HDR 战斗引导发光色（仅用于光源、敌人弱点、武器与技能）",
+      "colors": [
+        { "name": "警示红", "hex": "#ff2a2a", "usage": "旋转警示灯、敌方光学与危险告警" },
+        { "name": "反应堆青", "hex": "#39e6ff", "usage": "反应堆辉光、玩家能量与电弧" },
+        { "name": "电弧白蓝", "hex": "#bfe9ff", "usage": "电弧核心、枪口焰与暴击反馈" },
+        { "name": "过载琥珀", "hex": "#ffb020", "usage": "过载蓄能、弱点暴露与拾取物" }
+      ]
+    },
+    "rules": [
+      "任何时刻画面中 HDR 发光面积不超过 10%，发光只服务于战斗可读性",
+      "敌我光色严格分离：敌方与危险用警示红，玩家与反应堆用青白",
+      "暗部不得死黑：最暗区域仍需保留可读的湿反射与环境光"
+    ]
+  },
+  "material_quota_plan": {
+    "weighting": "按可见表面积加权（weight_by_visible_surface_area = true）",
+    "specular_threshold": "粗糙度 <= 0.55 计为带反射材质",
+    "metallic_threshold": "金属度 >= 0.5 计为金属材质",
+    "specularRatio": 0.86,
+    "metallicRatio": 0.66,
+    "slots": [
+      {
+        "id": "mat_wet_cold_rolled_steel",
+        "name": "湿冷轧钢板",
+        "visible_area_pct": 22,
+        "metallic": 1.0,
+        "roughness": 0.28,
+        "specular": true,
+        "used_by": ["平台甲板", "栏杆", "管廊", "屋架"],
+        "notes": "雨水覆盖后粗糙度进一步降低，是全场景主要反射来源"
+      },
+      {
+        "id": "mat_brushed_stainless",
+        "name": "拉丝不锈钢（反应堆外壳）",
+        "visible_area_pct": 16,
+        "metallic": 1.0,
+        "roughness": 0.18,
+        "specular": true,
+        "used_by": ["反应堆容器", "冷却管", "阀门"],
+        "notes": "拉丝方向提供各向异性高光，配合 F06 倒角"
+      },
+      {
+        "id": "mat_cast_iron_grate",
+        "name": "铸铁格栅与花纹钢地坪",
+        "visible_area_pct": 14,
+        "metallic": 0.9,
+        "roughness": 0.42,
+        "specular": true,
+        "used_by": ["地面", "走道", "排水沟盖"],
+        "notes": "格缝与水洼构成微观地表细节"
+      },
+      {
+        "id": "mat_hazard_painted_steel",
+        "name": "警示黄涂装钢梁",
+        "visible_area_pct": 10,
+        "metallic": 0.35,
+        "roughness": 0.45,
+        "specular": true,
+        "used_by": ["龙门起重机", "吊装梁", "掩体标识"],
+        "notes": "涂装为电介质层，边缘磨损处露出金属底材（F02）"
+      },
+      {
+        "id": "mat_wet_concrete",
+        "name": "湿混凝土与环氧地坪",
+        "visible_area_pct": 18,
+        "metallic": 0.0,
+        "roughness": 0.5,
+        "specular": true,
+        "used_by": ["防爆墙", "基座", "地坪"],
+        "notes": "湿润状态下仍计入反射材质"
+      },
+      {
+        "id": "mat_rusted_steel",
+        "name": "锈蚀钢铁",
+        "visible_area_pct": 8,
+        "metallic": 0.7,
+        "roughness": 0.62,
+        "specular": false,
+        "used_by": ["破损屋架", "废旧储罐", "废弃构件"],
+        "notes": "计入金属配额但不计入反射配额，用于打破材质节奏"
+      },
+      {
+        "id": "mat_copper_busbar",
+        "name": "铜母线与线圈",
+        "visible_area_pct": 6,
+        "metallic": 1.0,
+        "roughness": 0.25,
+        "specular": true,
+        "used_by": ["电弧线圈", "母线排", "冷却管束"],
+        "notes": "暖色金属，与冷钢形成色彩对比"
+      },
+      {
+        "id": "mat_rubber_cable",
+        "name": "橡胶线缆与塑料",
+        "visible_area_pct": 6,
+        "metallic": 0.0,
+        "roughness": 0.7,
+        "specular": false,
+        "used_by": ["线缆", "软管", "绝缘护套"],
+        "notes": "唯一的哑光非金属，用于吸收高光"
+      }
+    ],
+    "verification": "S03 asset_audit.json 与 S04 s04_render_audit.json 必须实测 specularRatio >= 0.70 与 metallicRatio >= 0.40",
+    "risk_note": "若混凝土与橡胶占比上升会拉低反射率，S04 需优先保证湿钢、不锈钢与格栅的可见面积"
+  },
+  "lookdev_plan": {
+    "library": "pipeline/libraries/lookdev",
+    "sdk_version": "5.3.0",
+    "three_version": "0.187.0",
+    "mode": "C",
+    "quality": "high",
+    "scale": 1,
+    "depth": true,
+    "forbidden_flags": {
+      "comparisonOnly": true,
+      "foundation": false,
+      "depth": false
+    },
+    "render_call_rule": "每帧唯一一次 view.render(timestampMs / 1000)；禁止 renderer.render 旁路；禁止逐帧 view.update(preset)",
+    "mandatory_effects": [
+      "A01", "B02", "C01", "C03", "C04", "D02", "D04", "E01", "E02", "E03", "E04", "E05",
+      "F01", "F02", "F05", "F06", "G02", "G03", "H01", "H02", "H03", "H04", "H05"
+    ],
+    "mandatory_effects_source": "pipeline/config/aaa_rules.json#rendering.mandatory_effects（23 项常开）",
+    "theme_optional_effects": [
+      {
+        "id": "B01",
+        "name": "立体降雨",
+        "reason": "暴雨是题材核心，必须有真实体积雨丝与落地水花",
+        "params": { "density": 0.86, "speed": 11.5, "angle": 9, "width": 0.9, "trail": 1.15, "brightness": 1.0, "splash": 0.9 }
+      },
+      {
+        "id": "B03",
+        "name": "雨滴涟漪",
+        "reason": "与 B01 + B02 联动，让湿地面在静态帧中也能读出雨",
+        "params": { "frequency": 0.75, "radius": 0.34, "decay": 0.86 }
+      },
+      {
+        "id": "D03",
+        "name": "阴天漫射",
+        "reason": "暴雨夜的漫射天光，避免金属死黑并统一冷调",
+        "params": { "density": 0.92, "brightness": 0.42 }
+      },
+      {
+        "id": "C02",
+        "name": "丁达尔光束",
+        "reason": "泛光灯与警示灯穿过雨幕形成体积光束",
+        "params": { "strength": 0.36, "width": 0.48, "decay": 1.2 }
+      },
+      {
+        "id": "G04",
+        "name": "横向电影炫光",
+        "reason": "警示红灯与反应堆辉光在镜头上的拉丝，强化光学质感",
+        "params": { "length": 0.8, "width": 0.007, "threshold": 1.5 }
+      },
+      {
+        "id": "G05",
+        "name": "镜头污渍",
+        "reason": "雨水与油污附着镜头，题材气象必显",
+        "params": { "scale": 1.15, "intensity": 1.5 }
+      },
+      {
+        "id": "C05",
+        "name": "热浪折射",
+        "reason": "反应堆排气口与熔毁核心的热浪扭曲",
+        "params": { "offset": 3.5, "speed": 1.1, "scale": 0.7, "falloff": 1.4 }
+      }
+    ],
+    "enabled_effects_final": [
+      "A01", "B01", "B02", "B03", "C01", "C02", "C03", "C04", "C05", "D02", "D03", "D04",
+      "E01", "E02", "E03", "E04", "E05", "F01", "F02", "F05", "F06", "G02", "G03", "G04", "G05",
+      "H01", "H02", "H03", "H04", "H05"
+    ],
+    "disabled_effects": [
+      { "id": "A02", "name": "太阳与日照直射", "reason": "夜雨暴气象严禁晴日直射（S04 光照逻辑铁律）" },
+      { "id": "A03", "name": "月亮与月晕", "reason": "阴云遮蔽，无可见月相" },
+      { "id": "A04", "name": "星空", "reason": "阴云遮蔽" },
+      { "id": "D01", "name": "动态云层", "reason": "由 D03 阴天漫射替代" },
+      { "id": "B04", "name": "降雪", "reason": "非本作气象" },
+      { "id": "B05", "name": "地面积雪", "reason": "非本作气象" },
+      { "id": "B06", "name": "沙尘天气", "reason": "非本作气象" },
+      { "id": "F03", "name": "水面焦散", "reason": "无大面积静水体" },
+      { "id": "F04", "name": "表面覆盖", "reason": "无苔藓或积雪覆盖需求" },
+      { "id": "G01", "name": "景深", "reason": "FPS 主视需保持全局清晰" }
+    ],
+    "sky_and_weather": {
+      "period": "storm_night",
+      "zenith": "#0b1216",
+      "horizon": "#24343c",
+      "tint": 0.18,
+      "overcast": { "density": 0.92, "brightness": 0.42 },
+      "wet": { "moisture": 0.96, "coverage": 0.94, "roughness": 0.04 },
+      "rain": { "density": 0.86, "speed": 11.5, "angle": 9, "splash": 0.9 },
+      "ripple": { "frequency": 0.75, "radius": 0.34, "decay": 0.86 },
+      "wind": { "angle": 14, "speed": 5.2, "gust": 0.55 },
+      "fog": { "density": 0.024, "near": 7, "height": 5, "falloff": 0.46, "color": "#4d6a75", "scatter": 0.22 },
+      "mist": { "height": 0.7, "density": 0.5, "flow": 0.8 },
+      "shaft": { "strength": 0.36, "width": 0.48, "decay": 1.2 },
+      "motes": { "count": 1600, "size": 1.3, "drift": 0.7 },
+      "grain_amount": 0.024
+    },
+    "lighting": {
+      "key": 2.2,
+      "fill": 0.85,
+      "sky": 0.9,
+      "azimuth": -26,
+      "elevation": 54,
+      "keyColor": "#b8d4e6",
+      "fillColor": "#ff6a5c",
+      "skyColor": "#8fb3c7",
+      "rim": { "color": "#ff3b30", "intensity": 0.32, "power": 3.8, "angle": -133 },
+      "spill": { "color": "#39e6ff", "radius": 7.5, "intensity": 0.95, "note": "反应堆青白溢色，作用于潮湿地面与金属" },
+      "shadows": "双级联级联阴影（场地 52m > 32m），接触阴影强度 0.89",
+      "ibl": "scene.environment 必须使用高动态 HalfFloatType PMREM 环境贴图，禁止缺失 IBL 导致金属死黑",
+      "local_lights": [
+        { "id": "beacon_n", "type": "PointLight", "position": [0, 9.2, -21], "color": "#ff2a2a", "intensity": 2.4, "range_m": 16, "blink_hz": 1.2 },
+        { "id": "beacon_s", "type": "PointLight", "position": [0, 9.6, 24], "color": "#ff2a2a", "intensity": 2.6, "range_m": 18, "blink_hz": 1.2 },
+        { "id": "beacon_e", "type": "PointLight", "position": [24, 8.4, -20], "color": "#ff2a2a", "intensity": 2.0, "range_m": 14, "blink_hz": 0.9 },
+        { "id": "beacon_w", "type": "PointLight", "position": [-24, 8.4, 14], "color": "#ff2a2a", "intensity": 2.0, "range_m": 14, "blink_hz": 0.9 },
+        { "id": "flood_sw", "type": "SpotLight", "position": [-17, 10.5, 15], "color": "#cfe6f5", "intensity": 3.2, "range_m": 28, "target": [0, 0, 4] },
+        { "id": "flood_ne", "type": "SpotLight", "position": [17, 10.5, -15], "color": "#cfe6f5", "intensity": 3.0, "range_m": 28, "target": [0, 0, -4] }
+      ],
+      "local_lights_rule": "所有战斗与 VFX 点光必须常驻 visible = true，仅调制 intensity，防止 NUM_POINT_LIGHTS 变化触发着色器重编译",
+      "emitters": [
+        { "id": "emitter_reactor_core", "position": [0, 6.4, 0], "color": "#39e6ff", "radius": 12, "intensity": 2.4, "note": "反应堆堆芯辉光，全场最亮的地标" },
+        { "id": "emitter_warning_beacon_n", "position": [0, 9.2, -21], "color": "#ff2a2a", "radius": 9, "intensity": 1.6, "note": "北侧旋转警示灯" },
+        { "id": "emitter_floodlight_sw", "position": [-17, 10.5, 15], "color": "#cfe6f5", "radius": 16, "intensity": 1.8, "note": "西南泛光灯塔" },
+        { "id": "emitter_arc_fault", "position": [14, 3.2, -9], "color": "#bfe9ff", "radius": 5, "intensity": 1.2, "note": "东北配电区电弧故障点" }
+      ]
+    },
+    "scene_binding_requirements": {
+      "diagnostics_must_be_empty": true,
+      "required_bindings": ["bounds", "floor", "ground(walk=true)", "wetMap", "emitters", "spill", "lights", "localProbe.zones", "occluders"],
+      "weather_visibility": "气象必须显式可见：fog.density >= 0.02、weather.rain.density >= 0.72、weather.ripple 开启、optics.dirt 与 optics.streak 开启",
+      "texture_overflow_policy": "仅允许 ORM 单图合并 / Texture2DArray 分桶 / Multi-pass 无损拆分；禁止删图、降分辨率、降精度或关闭 F06"
+    },
+    "performance_notes": [
+      "目标 1920x1080 base 档 P95 < 33.33ms；30 项效果全开属于高负载配置，S04 需以静态网格合批与 createStaticCells 换取预算",
+      "所有 VFX 网格标记 prismShadow=false、prismContact=false、noLOD=true"
+    ]
+  },
+  "ui_kit_plan": {
+    "kit": "A06",
+    "package": "ui-kits/A06@0.4.0",
+    "kit_name": "A06 · 工业危区巨石（警示条纹与重工设施安全 HUD）",
+    "selection_method": "从当前 pipeline/libraries/ui-kits 已导出的全部套件中，按美术风格、题材基调、玩法类型与信息密度动态查表选型（不写死套件总数与编号范围）",
+    "selection_reason": "本作题材是暴雨中的露天核电厂房，核心视觉母题是警示条纹、旋转警示灯与重工设施安全告警。A06 的碳黑哑光工业铭牌盒、顶部 45 度黑黄斜纹警示带、凹陷机械按键与条形 LED 状态缝，与场景的警示黄涂装和红光告警完全同源；其 50 项通用组件已覆盖 FPS 所需的准星、战术态势、Boss 血甲条、受击方向弧、击杀流、技能槽与小地图。",
+    "rejected_candidates": [
+      { "kit": "A01", "reason": "现代战术撤离 HUD，军事题材偏重，缺少重工警示条纹母题" },
+      { "kit": "B03", "reason": "机甲机库整备界面，适合装配菜单而非战斗主视" },
+      { "kit": "H08", "reason": "锈铁废土拾荒风格，废土感过重，与核电设施的洁净金属不匹配" }
+    ],
+    "color_system_mode": "palette-presets",
+    "color_system_note": "A06 导出 COLOR_SYSTEM / COLOR_SCHEMES / applyColorScheme，并提供 8 项公开 CSS 语义变量；换色后 Canvas 2D 组件通过 _prismRepaint 自动重绘",
+    "theme_variables": {
+      "--a06-surface": "#101418f0",
+      "--a06-text": "#f3f4f0",
+      "--a06-accent": "#f5c518",
+      "--a06-danger": "#ff3b30",
+      "--a06-focus": "#fde047",
+      "--a06-gap": "11px",
+      "--a06-scale": "13px",
+      "--a06-motion": "95ms"
+    },
+    "theme_mapping_to_art_bible": {
+      "surface": "对应湿冷轧钢与碳黑钢板的暗部底色",
+      "text": "对应混凝土灰白主文与高对比读数",
+      "accent": "对应安全警示黄（玩家操作、弹药与主 CTA）",
+      "danger": "对应警示红（敌方威胁、反应堆告警与低血）",
+      "reactor_cyan_usage": "反应堆青 #39e6ff 仅用于 Canvas 重绘元素（准星、命中反馈、反应堆完整度环），不覆盖 A06 主题变量"
+    },
+    "main_menu": {
+      "role": "ui_main_menu",
+      "concept_file": "concept/ui_main_menu_concept.png",
+      "layout": "左上斜纹巨石标头（REACTOR 04 // LOCKDOWN）+ 左侧竖排主导航（部署 / 作业协议 / 整备 / 设置 / 退出）+ 右侧 3D 舞台留窗（反应堆与暴雨实景）+ 右下安全黄主控 CTA（部署）",
+      "motifs": ["顶部 6px 45 度黑黄斜纹警示带", "重工窄体大写模版式标题", "右下角条形 LED 状态缝", "铆钉钢质铭牌"],
+      "controls": ["createTitleMark", "createActionButton", "createModeSelector", "createOptionCards", "createSettingsPanel", "createStatusCard"],
+      "copy_tone": "工业代号式短句，例如 TURBINE 04 // LOCKED、OVERRIDE、LOCKDOWN"
+    },
+    "gameplay_screen": {
+      "role": "ui_gameplay_hud",
+      "concept_file": "concept/ui_gameplay_hud_concept.png",
+      "layout": "顶中游标标尺罗盘 + 波次与反应堆完整度条；左上黄缘紧凑工单；右上暂停提示；左下生命护甲体征舱；右下武器轮廓与等宽弹药读数；底部技能快捷槽；中心动态准星",
+      "motifs": ["斜切分段进度条", "等宽大号读数", "条形 LED 指示缝", "游标刻度"],
+      "controls": ["createTacticalHud", "createReticleOverlay", "createBossHealthBar", "createDamageIndicator", "createKillFeed", "createActionHotbar", "createTrackMap", "createCooldownBadge", "createBannerAlert", "createNoticeStack", "createCombatText"],
+      "center_rule": "中心 30% 瞄准视野完全净空，仅保留准星与命中反馈"
+    },
+    "reused_factories": [
+      "createTitleMark", "createActionButton", "createModeSelector", "createOptionCards", "createSettingsPanel",
+      "createStatusCard", "createPauseModal", "createArchiveSlip", "createScoreboard", "createNoticeStack",
+      "createTacticalHud", "createCompassStrip", "createVitalsPod", "createAmmoPod", "createActionHotbar",
+      "createTrackMap", "createReticleOverlay", "createBossHealthBar", "createDamageIndicator", "createKillFeed",
+      "createCombatText", "createBannerAlert", "createCooldownBadge", "createHudLayout", "createDirtyGate"
+    ],
+    "custom_extensions": [
+      {
+        "id": "widget_reactor_integrity_ring",
+        "name": "反应堆完整度环",
+        "purpose": "顶中替代通用进度条：环形反应堆完整度 + 堆芯温度刻度，低于 30% 时整环转为红黑斜纹并伴随 LED 频闪",
+        "motif": "斜切分段弧 + 铆钉钢质外环 + 等宽百分比读数 + 条形 LED 状态缝",
+        "icon_style": "Canvas 2D 原创绘制（堆芯剖面、冷却管、警示三角），禁止 Unicode 占位图标",
+        "redlines": ["禁止简陋线框盒", "禁止裸原生表单控件", "必须挂载 _prismRepaint 重绘回调"]
+      },
+      {
+        "id": "widget_overcharge_coil_gauge",
+        "name": "过载蓄能槽与线圈温度仪",
+        "purpose": "右下与弹药读数并列：显示过载蓄能进度与线圈温度，过热时进入红黑斜纹告警",
+        "motif": "铜母线刻度 + 斜切充能格 + 游标指针 + 警示黄选中高亮",
+        "icon_style": "Canvas 2D 原创绘制（线圈、散热鳍、闪电徽标），禁止 Unicode 占位图标",
+        "redlines": ["禁止简陋线框盒", "禁止硬编码旧色", "必须挂载 _prismRepaint 重绘回调"]
+      }
+    ],
+    "layout_rules": [
+      "1280x720 与 1920x1080 双分辨率验证中心 30% 零遮挡",
+      "所有数值组件使用 createDirtyGate 脏值检查后再写入 DOM 或 Canvas",
+      "UI 与 3D 解耦：仅参照 S02 两张 UI 概念图的布局与样式，不复刻其背景 3D 场景"
+    ]
+  },
+  "vfx_plan": {
+    "library": "pipeline/libraries/vfx (@prism/vfx)",
+    "selection_method": "通过 node pipeline/libraries/vfx/vfx-cli.mjs stats|search 动态检索（特效种类 + 风格/游戏/场景/元素四维标签），不写死特效总数与编号范围；S06 按需精确导入 @prism/vfx/core 与 @prism/vfx/effects/<CODE>",
+    "tag_filters": {
+      "style": ["写实工业", "写实军工"],
+      "genres": ["FPS射击", "动作ACT"],
+      "scenes": ["工业厂区", "现代战场"],
+      "elements": ["雷电", "实弹金属", "火焰", "烟雾尘土", "等离子", "空气冲击", "水流液体", "屏效反馈"]
+    },
+    "core_actions": [
+      {
+        "action": "primary_fire",
+        "effects": [
+          { "code": "GUN29", "variant": "tesla_cyan", "use": "电弧线圈步枪枪口焰与线圈辉光" },
+          { "code": "GUN02", "variant": "pulse_rounds", "use": "随 travel 推进的飞行弹道曳光" },
+          { "code": "GUN04", "variant": "brass_556", "use": "抛壳与落地弹跳" },
+          { "code": "GUN05", "variant": "arc_capacitor", "use": "过载蓄能与释放" },
+          { "code": "GUN03", "variant": "heavy_slug", "use": "霰弹炮枪口焰扇面" },
+          { "code": "GUN21", "variant": "steel_plate_deflect", "use": "弹丸在钢板上的跳弹" }
+        ],
+        "feedback_channels": ["枪口焰", "曳光弹道", "抛壳", "武器后坐", "镜头震动"]
+      },
+      {
+        "action": "hit_and_crit",
+        "effects": [
+          { "code": "IMP01", "variant": "metal", "use": "多材质命中火花与飞溅" },
+          { "code": "IMP02", "variant": "metal_shrapnel", "use": "装甲崩裂碎片（题材核心）" },
+          { "code": "IMP06", "variant": "bullet_metal", "use": "弹孔与焦坑贴花" },
+          { "code": "BEM19", "variant": "chain_jump", "use": "过载弹的连锁电弧" },
+          { "code": "FBK02", "variant": "weakpoint_crimson", "use": "弱点命中闪白与微抖" }
+        ],
+        "feedback_channels": ["火花", "碎片", "贴花", "电弧", "命中反馈", "顿帧"]
+      },
+      {
+        "action": "melee_or_skill",
+        "effects": [
+          { "code": "MEL01", "variant": "heavy_cleave", "use": "等离子割刀 3D 弯曲刀光" },
+          { "code": "BEM12", "variant": "industrial_arc_torch", "use": "刀身等离子切割辉光" },
+          { "code": "SCN04", "variant": "dual_axis_domain", "use": "过载技能领域与预警圈（双轴立体）" },
+          { "code": "AUR10", "variant": "overcharge_cyan", "use": "过载蓄能周身电弧光环" }
+        ],
+        "feedback_channels": ["刀光", "技能领域", "充能光环", "镜头 FOV 冲击"]
+      },
+      {
+        "action": "explosion_or_heavy_impact",
+        "effects": [
+          { "code": "EXP02", "variant": "refinery_night_blast", "use": "工业油罐爆燃黑烟火球" },
+          { "code": "EXP07", "variant": "thermite_breach_melt", "use": "装甲熔穿与钢水飞溅" },
+          { "code": "EXP08", "variant": "emp_pulse", "use": "电磁脉冲爆与电弧扩散" },
+          { "code": "EXP10", "variant": "crimson_breach_core", "use": "Boss 堆芯坍缩爆轰" },
+          { "code": "SHK01", "variant": "heavy_slam", "use": "冲击波与空气环形折射" }
+        ],
+        "feedback_channels": ["火球", "黑烟", "冲击波折射", "镜头创伤震动", "径向模糊"]
+      },
+      {
+        "action": "movement_dash_or_slide",
+        "effects": [
+          { "code": "TRL01", "variant": "dash_ribbon", "use": "冲刺与闪避的运动丝带拖尾" },
+          { "code": "TRL06", "variant": "tesla_cyan_arc", "use": "闪避时的电弧残影" },
+          { "code": "ENV01", "variant": "water_spray_wake", "use": "滑铲在湿地面拖出的水幕" },
+          { "code": "ENV03", "variant": "footstep_ripple", "use": "积水涟漪与脚步水花" }
+        ],
+        "feedback_channels": ["拖尾", "水幕", "涟漪", "FOV 冲击"]
+      },
+      {
+        "action": "player_damaged",
+        "effects": [
+          { "code": "FBK05", "variant": "damage_wedge", "use": "受击方向楔形弧" },
+          { "code": "FBK06", "variant": "emp_tear", "use": "电磁干扰全屏异常状态" },
+          { "code": "AUR01", "variant": "directional_barrier", "use": "护甲受击波纹" },
+          { "code": "AUR02", "variant": "critical_crimson_shatter", "use": "护甲击碎崩解" }
+        ],
+        "feedback_channels": ["方向指示", "护甲破碎", "低血心跳暗角", "镜头震动"]
+      }
+    ],
+    "ambient_effects": [
+      { "code": "STR04", "variant": "reactor_plasma_vent", "use": "反应堆排气口等离子喷涌" },
+      { "code": "STR06", "variant": "pressure_steam", "use": "管道泄压蒸汽" },
+      { "code": "STR18", "variant": "short_circuit_shower", "use": "配电区电弧火花喷瀑" },
+      { "code": "BEM19", "variant": "arc_bolt", "use": "故障点分叉闪电" },
+      { "code": "GUN07", "variant": "rotary_autocannon", "use": "Boss 旋转机炮火链" },
+      { "code": "PRJ02", "variant": "emp_pulse_bolt", "use": "电弧蜂放电弹体" },
+      { "code": "EXH12", "variant": "rolling_coal_black", "use": "Boss 柴油排气黑烟与火星" },
+      { "code": "ENV02", "variant": "rain_helipad_spray", "use": "Boss 推进器下洗雨雾" }
+    ],
+    "screen_fx": {
+      "engine": "createScreenFxEngine（@prism/vfx/core）",
+      "layer": "#combat-screen-fx 独立 WebGL2 层，preserveDrawingBuffer=false、sampleScale=1.0，零回读",
+      "effects": [
+        { "code": "FBK01", "variant": "crit_32ms", "use": "暴击与近战顿帧" },
+        { "code": "FBK03", "variant": "explosion_trauma", "use": "镜头震动、武器后坐与 FOV" },
+        { "code": "FBK04", "variant": "blast_radial_blur", "use": "真实帧采样径向模糊与色散" },
+        { "code": "FBK05", "variant": "low_hp_heartbeat", "use": "低血心跳暗角" }
+      ],
+      "forbidden": "严禁逐帧调用 view.update(preset) 重置 TAA；严禁 Canvas 2D 彩虹条充当色散"
+    },
+    "rules": [
+      "每个核心动作至少 3 维联动反馈",
+      "所有 VFX 网格标记 prismShadow=false、prismContact=false、noLOD=true",
+      "禁止 BoxGeometry + MeshBasicMaterial 充当火花",
+      "特效池化，帧内零分配"
+    ]
+  },
+  "vfx_palette": {
+    "player_light": "#39e6ff",
+    "player_energy": "#bfe9ff",
+    "enemy_danger": "#ff2a2a",
+    "overcharge": "#ffb020",
+    "rain_splash": "#cfe8ef",
+    "rule": "所有 HDR 发光亮度 > 1.5 以自然触发 H03 Bloom；敌我光色严格分离"
+  },
+  "audio_tone": "低沉反应堆嗡鸣 + 暴雨与雷声 + 高频金属碰撞；战斗配乐以工业打击乐与警报合成器为母题，Boss 阶段加入熔毁警报音型",
+  "review_checklist": [
+    "单帧截图能否同时读出『暴雨』『警示红灯』『核反应堆』三个题材关键词",
+    "金属与湿地面是否具备可读反射，有无死黑",
+    "UI 是否与 A06 的黑黄斜纹警示母题一致",
+    "8 机位是否都具备前中远三层密度"
+  ]
+}
