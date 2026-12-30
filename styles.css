@@ -1004,99 +1004,24 @@ main {
   position: relative;
   z-index: 1;
   border-top: 1px solid var(--border);
-  background: rgba(7, 9, 14, 0.84);
+  background: rgba(7, 9, 14, 0.8);
 }
 
 .footer-inner {
   max-width: 1480px;
   margin: 0 auto;
-  padding: 22px 28px 26px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.footer-top {
+  padding: 20px 28px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .footer-left strong {
   color: var(--text-dim);
-}
-
-.footer-contact {
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 16px;
-}
-
-.footer-contact-label {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--text-dim);
-}
-
-.footer-contact-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 24px;
-}
-
-.contact-card {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.contact-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.contact-key {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.contact-val {
-  padding: 1px 6px;
-  border: 0;
-  border-radius: 5px;
-  background: transparent;
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  transition: background 0.16s ease, color 0.16s ease;
-}
-
-.contact-val:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--accent-soft);
-}
-
-.contact-val.is-copied {
-  background: color-mix(in srgb, var(--accent) 24%, transparent);
-  color: var(--accent-soft);
-}
-
-.contact-sep {
-  color: var(--text-muted);
-  opacity: 0.55;
 }
 
 .footer-left code {

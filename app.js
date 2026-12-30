@@ -787,34 +787,6 @@ function bindEvents() {
   })
 
   window.addEventListener('hashchange', applyRouteFromHash)
-
-  document.querySelectorAll('[data-copy]').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const value = btn.dataset.copy || ''
-      if (!value) return
-      const orig = btn.dataset.origLabel || btn.textContent
-      btn.dataset.origLabel = orig
-      try {
-        await navigator.clipboard.writeText(value)
-      } catch {
-        const ta = document.createElement('textarea')
-        ta.value = value
-        ta.style.position = 'fixed'
-        ta.style.opacity = '0'
-        document.body.appendChild(ta)
-        ta.select()
-        try { document.execCommand('copy') } catch {}
-        ta.remove()
-      }
-      btn.textContent = '已复制'
-      btn.classList.add('is-copied')
-      clearTimeout(btn._copyTimer)
-      btn._copyTimer = setTimeout(() => {
-        btn.textContent = orig
-        btn.classList.remove('is-copied')
-      }, 1400)
-    })
-  })
 }
 
 function applyRouteFromHash() {
