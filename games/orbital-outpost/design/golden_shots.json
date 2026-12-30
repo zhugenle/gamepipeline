@@ -1,0 +1,306 @@
+{
+  "schema": "action-fps-pipeline/design/golden-shots/v1",
+  "step": "S01",
+  "conventions": {
+    "units": "meter",
+    "up_axis": "Y",
+    "fov": "垂直视场角（度）",
+    "eye_height_m": 1.68,
+    "coordinate_note": "position / target 均为世界坐标 [x, y, z]；玩家出生点 [0,1.2,-8.8] 面向 +Z（南）"
+  },
+  "render_requirements": {
+    "mode": "C",
+    "scale": 1,
+    "quality": "high",
+    "bare_floor_ratio_max": 0.18,
+    "sheet_layout": "2x4 清晰大图拼板（禁止 4x2 超扁长条）",
+    "note": "每个机位均须通过 createCoverageProbe 纯裸地占比 < 18%，并同时具备宏观天际线 / 顶棚 + 中观复合掩体簇 + 微观地表细节三层密度；标称机位必须真实呈现对应主体（发动机 / 环星 / 武器 / 敌人 / Boss）"
+  },
+  "shots": [
+    {
+      "id": "G01",
+      "name": "主视觉母版 · 东南望北",
+      "purpose": "开场第一眼与母版构图：发动机、环星、孢子、登陆艇同框，验证巨构尺度与三层密度",
+      "position": [
+        7.4,
+        1.68,
+        17.2
+      ],
+      "target": [
+        0.5,
+        6.5,
+        -13
+      ],
+      "fov": 62,
+      "focal_subject": "hero_orbital_engine_core",
+      "foreground": "右侧近景弹药箱堆（K11）+ 左下警示隔离墩 + 停机坪橙黄标线与贴地孢子",
+      "midground": "冷却罐组与泵撬、牵引车、左侧登陆艇机腹",
+      "background": "22m 轨道发动机 + 13m 约束环 + 正北环星 + 北墙天线阵列与岩柱",
+      "no_bare_floor_zone": "冷却罐组与南门防线之间的通道（x∈[2,8.4], z∈[10.5,14.8]）不得出现 > 3m 的无细节裸地",
+      "no_bare_floor_box_m": {
+        "min": [
+          2,
+          0,
+          10.5
+        ],
+        "max": [
+          8.4,
+          0,
+          14.8
+        ]
+      },
+      "lighting_note": "发动机青白等离子为唯一最亮点，环星暖红主光从正北打来，泛光灯暖白托起前景",
+      "atmosphere_note": "孢子在青白光柱中形成体积感，尘霾拉开中远景层次"
+    },
+    {
+      "id": "G02",
+      "name": "第一人称持枪 · 磁轨步枪",
+      "purpose": "验证第一人称视模与手臂的 3A 质感、材质反射与敌我光色分离",
+      "position": [
+        2.5,
+        1.68,
+        6.5
+      ],
+      "target": [
+        -1.2,
+        2.2,
+        -8
+      ],
+      "fov": 55,
+      "focal_subject": "weapon_primary_rail_rifle",
+      "viewmodel": true,
+      "viewmodel_assets": [
+        "weapon_primary_rail_rifle",
+        "fp_arms_rig"
+      ],
+      "foreground": "右下第一人称视模：冷灰钛合金机匣、军绿护木、外露双导轨与青白电容辉光管；战术手套与护臂",
+      "midground": "牵引车、弹药托盘与台基南坡道",
+      "background": "发动机塔身、约束环与环星",
+      "no_bare_floor_zone": "视模与坡道之间不得出现纯色空地；近景地表必须有标线、接缝与薄尘",
+      "no_bare_floor_box_m": {
+        "min": [
+          -2,
+          0,
+          -4.5
+        ],
+        "max": [
+          1.8,
+          0,
+          1.5
+        ]
+      },
+      "lighting_note": "枪身主光来自环星暖红反照，导轨与电容管提供青白次级高光",
+      "atmosphere_note": "孢子掠过枪口，尘霾在坡道处形成浅层"
+    },
+    {
+      "id": "G03",
+      "name": "南门突破 · 钻探蛛集群",
+      "purpose": "验证主交火通道的掩体密度、视线纵深与敌方光色可读性",
+      "position": [
+        0,
+        1.68,
+        -3.2
+      ],
+      "target": [
+        0,
+        1.6,
+        18
+      ],
+      "fov": 68,
+      "focal_subject": "enemy_drill_crawler",
+      "foreground": "台基坡脚弹药托盘与坡道边缘",
+      "midground": "牵引车、电缆盘、隔离墩防线与涌入的钻探蛛群（背部橙红冷却罐）",
+      "background": "被撕开的南侧防爆闸门、赤红警示信标、5m 防爆墙与墙外岩柱",
+      "no_bare_floor_zone": "主轴通道（x∈[-2,1.8], z∈[3.8,8.8]）不得出现 > 3m 的无细节裸地",
+      "no_bare_floor_box_m": {
+        "min": [
+          -2,
+          0,
+          3.8
+        ],
+        "max": [
+          1.8,
+          0,
+          8.8
+        ]
+      },
+      "lighting_note": "门洞赤红信标为远景点缀，敌人弱点橙红与玩家青白光效严格分离",
+      "atmosphere_note": "尘霾在闸门方向形成纵深，孢子被涌入的机械搅动"
+    },
+    {
+      "id": "G04",
+      "name": "西码头俯瞰 · 侧翼高差",
+      "purpose": "验证 1.8m 高台俯瞰构图、侧翼路线与掩体分布",
+      "position": [
+        -18.5,
+        3.48,
+        9.5
+      ],
+      "target": [
+        2,
+        1,
+        -3
+      ],
+      "fov": 66,
+      "focal_subject": "vehicle_supply_lander",
+      "foreground": "码头边缘隔离墩与码头顶面集装箱 / 弹药箱",
+      "midground": "登陆艇、集装箱堆、牵引车与中路掩体群",
+      "background": "发动机台基、约束环、环星与东侧栈桥",
+      "no_bare_floor_zone": "登陆艇与牵引车之间的甲板（x∈[-4,1.8], z∈[3.8,5.6]）不得出现无细节裸地",
+      "no_bare_floor_box_m": {
+        "min": [
+          -4,
+          0,
+          3.8
+        ],
+        "max": [
+          1.8,
+          0,
+          5.6
+        ]
+      },
+      "lighting_note": "俯瞰视角下发动机仍为全场最亮点，外墙不得比交火区更亮",
+      "atmosphere_note": "尘霾在俯瞰视角形成明显纵深层次"
+    },
+    {
+      "id": "G05",
+      "name": "东栈桥制高点 · 三层高差",
+      "purpose": "验证 3.6m 制高点、垂直交通与俯瞰构图密度",
+      "position": [
+        19,
+        5.28,
+        8
+      ],
+      "target": [
+        -4,
+        2.2,
+        -11
+      ],
+      "fov": 64,
+      "focal_subject": "arch_east_gantry_gallery",
+      "foreground": "栈桥桥面护栏、设备架与顶棚边缘",
+      "midground": "桥下遮蔽区立柱、燃油拖车、发电机组与台基东坡道",
+      "background": "发动机、约束环、西码头与环星",
+      "no_bare_floor_zone": "发电机与燃油拖车之间的甲板（x∈[8.2,10.4], z∈[-3.6,1.5]）不得出现无细节裸地",
+      "no_bare_floor_box_m": {
+        "min": [
+          8.2,
+          0,
+          -3.6
+        ],
+        "max": [
+          10.4,
+          0,
+          1.5
+        ]
+      },
+      "lighting_note": "顶棚在桥面投下阴影，桥下由 IBL 与泛光灯补光避免死黑",
+      "atmosphere_note": "顶棚边缘截断孢子流，形成室内外对比"
+    },
+    {
+      "id": "G06",
+      "name": "栈桥下方 · 室内外过渡",
+      "purpose": "验证遮蔽区（室内）与露天甲板（室外）的过渡、反射分区与暗部托底",
+      "position": [
+        17.2,
+        1.68,
+        6.5
+      ],
+      "target": [
+        -2,
+        3,
+        -9
+      ],
+      "fov": 60,
+      "focal_subject": "prop_fuel_bowser",
+      "foreground": "栈桥立柱、泵撬与冷却管路",
+      "midground": "燃油拖车、发电机组与台基东坡道",
+      "background": "发动机、约束环与环星",
+      "no_bare_floor_zone": "遮蔽区通道（x∈[19.4,21.2], z∈[1.3,6.7]）不得出现无细节裸地",
+      "no_bare_floor_box_m": {
+        "min": [
+          19.4,
+          0,
+          1.3
+        ],
+        "max": [
+          21.2,
+          0,
+          6.7
+        ]
+      },
+      "lighting_note": "遮蔽区为暗区，必须由 IBL 与泛光灯补光；金属暗部须能读出环境反射",
+      "atmosphere_note": "遮蔽区内孢子稀疏、尘雾贴地，洞口外孢子密集"
+    },
+    {
+      "id": "G07",
+      "name": "深岩母机登场 · 南门压迫",
+      "purpose": "验证 Boss 登场构图、门洞赤红辉光与压迫感（须真实呈现 Boss 主体）",
+      "position": [
+        -2.4,
+        1.68,
+        3.4
+      ],
+      "target": [
+        0.4,
+        3.8,
+        16.5
+      ],
+      "fov": 70,
+      "focal_subject": "enemy_boss_deepcore_rig",
+      "foreground": "电缆盘、弹药托盘与登陆艇机腹",
+      "midground": "深岩母机「碎星者」破门而入（7.5m 高、背部三座冷却塔、胸口熔核橙红）",
+      "background": "被击毁的门扇碎片、南侧闸门与赤红警示信标",
+      "no_bare_floor_zone": "Boss 前场（x∈[-1.8,2], z∈[10.2,14.8]）不得出现 > 4m 的无细节裸地",
+      "no_bare_floor_box_m": {
+        "min": [
+          -1.8,
+          0,
+          10.2
+        ],
+        "max": [
+          2,
+          0,
+          14.8
+        ]
+      },
+      "lighting_note": "赤红信标与熔核为唯一暖色主光，发动机青白光退为背后轮廓光",
+      "atmosphere_note": "钻地尘浪与孢子被同时卷起"
+    },
+    {
+      "id": "G08",
+      "name": "发动机仰视 · 充能环与环星",
+      "purpose": "验证主地标造型锁定、约束环与等离子柱、硬边金属质感",
+      "position": [
+        5.6,
+        1.68,
+        -2.6
+      ],
+      "target": [
+        0,
+        7.5,
+        -14
+      ],
+      "fov": 72,
+      "focal_subject": "arch_engine_ring_gantry",
+      "foreground": "台基坡脚弹药托盘、警示信标与冷却液水洼",
+      "midground": "台基南坡道、控制台、冷却塔与四根约束环支柱",
+      "background": "发动机塔身、约束环、青白等离子柱与正北环星",
+      "no_bare_floor_zone": "坡脚东侧（x∈[2,5], z∈[-5.6,-3]）不得出现无细节裸地",
+      "no_bare_floor_box_m": {
+        "min": [
+          2,
+          0,
+          -5.6
+        ],
+        "max": [
+          5,
+          0,
+          -3
+        ]
+      },
+      "lighting_note": "等离子柱为全场最亮，约束环内壁与支柱须有清晰反射高光",
+      "atmosphere_note": "孢子被等离子柱吸向塔身，喷口热浪折射可见"
+    }
+  ]
+}

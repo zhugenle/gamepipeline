@@ -1,0 +1,629 @@
+{
+  "schema": "action-fps-pipeline/design/game-spec/v1",
+  "step": "S01",
+  "project_slug": "orbital-pad-seedream",
+  "title": "环星前哨 · ORBITAL OUTPOST",
+  "genre": "first-person-action-shooter",
+  "one_line_pitch": "暗红天幕下，环状气态行星悬在地平线上；你独自守在正在充能的行星轨道发动机旁，用磁轨步枪和等离子霰弹炮击退一波波失控的勘探机械集群。",
+  "high_concept": "外星球军事基地「环星前哨」的七号停机坪上，行星轨道发动机「擎天」正在为最后一次点火充能。被孢子侵蚀的勘探机械集群「掘潮」从南侧撕开的闸门涌入，目标是啃穿发动机。玩家在三层高差（台基 1.2m / 货运码头 1.8m / 检修栈桥 3.6m）与四条机动路线之间周旋，一边清除机械集群保护引擎完整度，一边把充能推进到 100%，最终击毁钻地而来的深岩母机「碎星者」，让光束射向环星。",
+  "target": {
+    "resolution": "1920x1080",
+    "render_mode": "Lookdev Mode C",
+    "budget_tier": "base",
+    "frame_budget_p95_ms": 33.33,
+    "note": "1080p 无损 P95 < 33.33ms；只允许通过静态合批 / HUD 脏值门控 / InstancedBufferAttribute 局部更新 / 帧循环零分配达标，禁止降分辨率或关闭已启用特效"
+  },
+  "pillars": [
+    "死守：引擎充能与完整度是同一条倒计时，进攻与防守必须同时成立",
+    "尺度：22m 高的发动机、悬在地平线上的环星与 1.7m 长的钻探蛛同框，巨构与微观细节并置",
+    "光色可读：玩家与引擎永远是青白等离子，敌人弱点永远是橙红，孢子是低亮度琥珀微光",
+    "高差：三路绕行 + 三层平台让每一波都有不同的射界与撤离选择"
+  ],
+  "core_loop": [
+    "读顶中充能环与受击方向弧，判断机械集群从哪一路涌入",
+    "借助集装箱 / 登陆艇 / 罐组建立射界，必要时上码头或栈桥取得制高点",
+    "磁轨步枪点杀弱点并蓄积轨道电容，等离子霰弹炮清理贴脸集群，热能切割刃弹反近身单位",
+    "在波次间隙拾取弹药、引导引擎谐振，把充能推向 100%",
+    "波次推进 → 充能 100% → 深岩母机钻出地面 → 击毁核心 → 引擎点火"
+  ],
+  "setting": {
+    "place": "外星球军事基地「环星前哨」· 七号停机坪（48m × 40m 竞技场）",
+    "scale_fiction": "玩家为 1.8m 胶囊体；发动机高 22m、约束环直径 13m、登陆艇长 8.5m、钻探蛛长 1.9m、深岩母机高 7.5m",
+    "time_weather": "异星薄大气的暗红天幕：无直射恒星主光，环星反照与发动机等离子辉光构成全部照明；空气中飘散微光孢子，地表干燥多尘",
+    "hazard": "引擎完整度随机械集群啃噬下降；低于 50% 充能减半，归零即失败"
+  },
+  "player": {
+    "vitals": {
+      "hp_max": 100,
+      "armor_max": 60,
+      "regen": "脱战 5s 后护甲以 6/s 缓慢回充，生命不自动回复，靠波次间隙补给箱"
+    },
+    "movement": {
+      "walk_mps": 5.4,
+      "sprint_mps": 8,
+      "crouch_mps": 2.8,
+      "slide_mps": 9.6,
+      "slide_duration_s": 0.75,
+      "dash_mps": 13,
+      "dash_distance_m": 6,
+      "dash_duration_s": 0.24,
+      "dash_cooldown_s": 2.2,
+      "jump_height_m": 1.15,
+      "mantle_max_m": 1.25,
+      "fall_damage": "无坠落伤害（最大落差 3.6m，可自由跃下）"
+    },
+    "abilities": [
+      {
+        "id": "spore_burst",
+        "name": "孢子燃爆弹",
+        "key": "Q",
+        "cooldown_s": 12,
+        "desc": "投出催化弹，落地生成 4m 半径燃烧孢子云 5s：对机械造成 14/s 伤害并减速 35%",
+        "vfx_codes": [
+          "SCN05",
+          "EXP01",
+          "ENV04"
+        ]
+      },
+      {
+        "id": "engine_resonance",
+        "name": "引擎谐振",
+        "key": "E",
+        "cooldown_s": 0,
+        "charges": "引擎充能每达到 25% / 50% / 75% 各获得 1 次",
+        "desc": "引导 1.2s 后以玩家为中心释放 14m 环形 EMP 脉冲：瘫痪机械 2.5s 并造成 120 伤害",
+        "vfx_codes": [
+          "SHK12",
+          "EXP08",
+          "BEM19"
+        ]
+      },
+      {
+        "id": "dash",
+        "name": "闪避冲刺",
+        "key": "Shift 双击 / 侧键",
+        "cooldown_s": 2.2,
+        "desc": "0.24s 内位移 6m，期间无敌帧 0.15s",
+        "vfx_codes": [
+          "TRL01",
+          "AUR06",
+          "ENV01"
+        ]
+      },
+      {
+        "id": "slide",
+        "name": "滑铲",
+        "key": "冲刺中按 C / Ctrl",
+        "cooldown_s": 1.2,
+        "desc": "0.75s 高速贴地滑行，可穿过 1.1m 半掩体下方空隙与钻探蛛群",
+        "vfx_codes": [
+          "ENV01",
+          "ENV05",
+          "ENV03"
+        ]
+      },
+      {
+        "id": "last_stand",
+        "name": "最后防线",
+        "key": "被动",
+        "desc": "引擎完整度低于 30% 时全部武器伤害 +20%，电容充能速度 +50%"
+      }
+    ]
+  },
+  "weapons": [
+    {
+      "asset_id": "weapon_primary_rail_rifle",
+      "name": "磁轨步枪「破晓」",
+      "name_en": "Rail Rifle 'Daybreak'",
+      "type": "rail_rifle",
+      "category": "primary_firearm",
+      "slot": 1,
+      "role": "中远距精准 · 弱点贯穿",
+      "fire_mode": "auto",
+      "rpm": 540,
+      "damage": 24,
+      "crit_multiplier": 2.2,
+      "magazine": 30,
+      "reserve_ammo": 150,
+      "reload_s": 1.9,
+      "hip_spread_deg": 2.4,
+      "ads_spread_deg": 0.25,
+      "ads_fov_deg": 48,
+      "effective_range_m": [
+        8,
+        45
+      ],
+      "signature_mechanic": "轨道电容：每命中 6 发充能 1 格（上限 3 格）；右键蓄力 0.45s 释放一发贯穿磁轨弹，沿弹道穿透全部敌人并造成 3 倍伤害（命中弱点再 +50%）",
+      "alt_fire": "蓄力贯穿弹（消耗 1 格轨道电容）",
+      "weakness": "近距被包围时射速与机动性不足",
+      "visual_signature": "冷灰钛合金机匣 + 军绿陶瓷护木 + 外露双导轨与青白电容辉光管；开火时导轨间有线性等离子弧",
+      "viewmodel": {
+        "asset_id": "weapon_primary_rail_rifle",
+        "arms_asset_id": "fp_arms_rig",
+        "sockets": [
+          "socket_muzzle",
+          "socket_eject",
+          "socket_optic",
+          "socket_grip_l",
+          "socket_grip_r",
+          "socket_capacitor"
+        ]
+      },
+      "vfx_codes": [
+        "GUN01",
+        "GUN02",
+        "GUN04",
+        "GUN05",
+        "BEM02",
+        "IMP01",
+        "IMP06",
+        "FBK03"
+      ],
+      "audio_role": "主武器四层枪声：导轨电磁瞬态 + 低频冲击 + 金属机括 + 空旷停机坪尾音"
+    },
+    {
+      "asset_id": "weapon_secondary_plasma_scatter",
+      "name": "等离子霰弹炮「熔炉」",
+      "name_en": "Plasma Scatter 'Furnace'",
+      "type": "plasma_shotgun",
+      "category": "secondary_firearm",
+      "slot": 2,
+      "role": "近中距爆发 · 群体压制",
+      "fire_mode": "semi_auto",
+      "pellets_per_shot": 9,
+      "spread_deg": 8.5,
+      "damage_per_pellet": 10,
+      "fire_interval_s": 0.78,
+      "magazine": 6,
+      "reserve_ammo": 36,
+      "reload_s": 2.1,
+      "effective_range_m": [
+        0,
+        12
+      ],
+      "signature_mechanic": "过热溅射：弹丸命中机械装甲留下 2s 等离子熔痕（6/s，可叠 3 层）；击杀时熔痕爆燃并溅射到 3m 内敌人",
+      "alt_fire": "过载喷流：消耗 2 发弹药喷出 4m 锥形等离子流，瘫痪机械 1.2s 并融化护甲",
+      "weakness": "弹仓仅 6 发、换弹 2.1s，远距几乎无效",
+      "visual_signature": "粗短双筒 + 橙黄警示环 + 侧置散热鳍片；开火时喷出青白转橙的等离子扇面，与主武器线性弹道一眼可分",
+      "viewmodel": {
+        "asset_id": "weapon_secondary_plasma_scatter",
+        "arms_asset_id": "fp_arms_rig",
+        "sockets": [
+          "socket_muzzle",
+          "socket_eject",
+          "socket_grip_l",
+          "socket_grip_r",
+          "socket_vent"
+        ]
+      },
+      "vfx_codes": [
+        "GUN03",
+        "GUN05",
+        "STR04",
+        "EXP08",
+        "IMP01",
+        "IMP02",
+        "FBK03"
+      ],
+      "audio_role": "副武器：高压等离子喷放 + 散热阀嘶鸣 + 低频爆震，听感与磁轨步枪完全区分"
+    },
+    {
+      "asset_id": "weapon_melee_thermal_cutter",
+      "name": "热能切割刃「断岩」",
+      "name_en": "Thermal Cutter 'Rockbreaker'",
+      "type": "melee",
+      "category": "melee_blade",
+      "slot": 3,
+      "role": "近身斩杀 · 弹反与瘫痪",
+      "damage": 55,
+      "heavy_damage": 95,
+      "attack_interval_s": 0.5,
+      "range_m": 2.4,
+      "signature_mechanic": "断电弹反：在敌人攻击命中前 0.2s 内挥砍可弹反，瘫痪该敌人 1.5s 并强制暴露弱点；近战击杀为磁轨步枪回填 1 格轨道电容",
+      "kill_reward": "近战击杀回复 15 点护甲",
+      "weakness": "必须贴脸，面对抛射弹幕风险高",
+      "visual_signature": "由采掘用等离子切割刀改造：工业黄黑握把 + 钨钢刃身 + 刃缘青白热能线",
+      "viewmodel": {
+        "asset_id": "weapon_melee_thermal_cutter",
+        "arms_asset_id": "fp_arms_rig",
+        "sockets": [
+          "socket_blade_base",
+          "socket_blade_tip",
+          "socket_grip_r"
+        ]
+      },
+      "vfx_codes": [
+        "MEL01",
+        "TRL17",
+        "AUR11",
+        "IMP01",
+        "FBK01"
+      ],
+      "audio_role": "近战：热能嗡鸣 + 金属切入 + 弹反脆响"
+    }
+  ],
+  "enemies": [
+    {
+      "asset_id": "enemy_drill_crawler",
+      "name": "钻探蛛「掘爪」",
+      "name_en": "Drill Crawler",
+      "role": "swarm_melee",
+      "hp": 60,
+      "speed_mps": 6.6,
+      "attack": {
+        "type": "drill_bite",
+        "damage": 12,
+        "interval_s": 0.9,
+        "engine_damage": 8
+      },
+      "weak_point": "背部冷却罐（×2.5）",
+      "behavior": [
+        "成群包抄，优先攻击最近的玩家或引擎",
+        "2.5m 内起跳扑击（0.35s 前摇）",
+        "会钻过 1.1m 半掩体下方的空隙"
+      ],
+      "threat": "数量压制，被包围时换弹与撤离窗口被压缩",
+      "visual_signature": "六足低矮机身 + 前端旋转钻头 + 背部橙红发光冷却罐",
+      "vfx_codes": [
+        "TRL01",
+        "IMP01",
+        "AUR09",
+        "STR06"
+      ]
+    },
+    {
+      "asset_id": "enemy_survey_drone",
+      "name": "测绘无人机「蜂标」",
+      "name_en": "Survey Drone",
+      "role": "flying_ranged",
+      "hp": 45,
+      "speed_mps": 7.5,
+      "hover_altitude_m": [
+        2.6,
+        4.6
+      ],
+      "attack": {
+        "type": "plasma_pulse_burst",
+        "damage": 8,
+        "burst": 3,
+        "interval_s": 2.4,
+        "range_m": 26
+      },
+      "weak_point": "底部测绘镜头（×2.5）",
+      "behavior": [
+        "越墙进入，围绕玩家做环绕侧移",
+        "优先攻击玩家，被标记后玩家受到伤害 +15%（持续 4s）",
+        "被近战弹反会直接坠毁"
+      ],
+      "threat": "逼迫玩家离开掩体，暴露在重甲火力下",
+      "visual_signature": "四旋翼环架 + 激光测绘头 + 尾部橙红信号灯",
+      "vfx_codes": [
+        "PRJ02",
+        "SCN01",
+        "AUR09",
+        "JET03"
+      ]
+    },
+    {
+      "asset_id": "enemy_mining_hauler",
+      "name": "采掘重甲「岩甲」",
+      "name_en": "Mining Hauler",
+      "role": "heavy_elite",
+      "hp": 520,
+      "speed_mps": 3.2,
+      "armor": "正面陶瓷装甲板减伤 60%，需攻击背部矿样罐或头部传感器",
+      "attack": {
+        "ranged": {
+          "type": "rock_lobber",
+          "damage": 32,
+          "interval_s": 3.2,
+          "arc": true,
+          "range_m": 30
+        },
+        "melee": {
+          "type": "hydraulic_hammer",
+          "damage": 45,
+          "range_m": 3
+        },
+        "engine_damage": 40
+      },
+      "weak_point": "背部矿样罐（×3）与头部传感器（×2）",
+      "behavior": [
+        "直线推进，为钻探蛛提供掩护",
+        "被击破背部矿样罐后进入 3s 过热硬直",
+        "逼近引擎后改用液压锤砸击引擎"
+      ],
+      "threat": "正面火力难以击穿，迫使玩家绕到侧翼或使用蓄力贯穿弹",
+      "visual_signature": "双足重载底盘 + 肩部抛射炮 + 背部三联矿样罐（橙红辉光）",
+      "vfx_codes": [
+        "PRJ01",
+        "PRJ06",
+        "SHK10",
+        "AUR09"
+      ]
+    },
+    {
+      "asset_id": "enemy_boss_deepcore_rig",
+      "name": "深岩母机「碎星者」",
+      "name_en": "Deepcore Mother Rig 'Starbreaker'",
+      "role": "boss",
+      "hp_total": 5200,
+      "phases": [
+        {
+          "id": "P1",
+          "name": "装甲态",
+          "hp": 1800,
+          "desc": "三座冷却塔各 600 HP，全部击毁后核心暴露；期间使用钻地冲击波与抛射弹幕"
+        },
+        {
+          "id": "P2",
+          "name": "核心暴露",
+          "hp": 2200,
+          "desc": "胸口熔核暴露（×1.5 伤害），追加切割激光束并每 20s 召唤 4 只钻探蛛 + 2 架无人机"
+        },
+        {
+          "id": "P3",
+          "name": "熔毁狂暴",
+          "hp": 1200,
+          "desc": "装甲崩落、移动提速 40%，熔核喷发与连续钻地冲击波交替"
+        }
+      ],
+      "speed_mps": 2.4,
+      "attack": {
+        "seismic_slam": {
+          "damage": 38,
+          "radius_m": 9,
+          "telegraph_s": 1.1
+        },
+        "barrage": {
+          "damage": 26,
+          "projectiles": 8,
+          "interval_s": 6.5
+        },
+        "cutting_beam": {
+          "damage": 22,
+          "dps": true,
+          "sweep_s": 2.2
+        },
+        "summon": {
+          "interval_s": 20,
+          "cap": 10
+        },
+        "engine_damage": 90
+      },
+      "weak_point": "三座冷却塔（P1）→ 胸口熔核（P2 / P3）",
+      "behavior": [
+        "从南侧突破门洞登场：击毁两片残破门扇，净宽扩至 13m",
+        "钻地冲击波前有 1.1s 地面预警圈（SCN04）",
+        "始终以引擎为第一目标，玩家靠近时才转向"
+      ],
+      "threat": "终局高压：同时要求保护引擎完整度与输出核心",
+      "visual_signature": "四足钻探平台 + 背部三座冷却塔 + 胸口熔核（橙红→白热）+ 巨型旋转钻头",
+      "vfx_codes": [
+        "SHK10",
+        "PRJ03",
+        "BEM01",
+        "EXP07",
+        "SCN04",
+        "STR02",
+        "AUR10"
+      ]
+    }
+  ],
+  "objective": {
+    "primary": "守住行星轨道发动机「擎天」，把充能从 0% 推进到 100%",
+    "engine": {
+      "asset_id": "hero_orbital_engine_core",
+      "charge_rate_pct_per_s": 0.32,
+      "wave_clear_surge_pct": 8,
+      "integrity_hp": 1000,
+      "milestones_pct": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "milestone_reward": "每 25% 获得 1 次引擎谐振；100% 时引擎进入点火待命"
+    },
+    "boss_trigger": "充能达到 100% 后触发最终波：深岩母机登场",
+    "win": "击毁深岩母机且引擎完整度 > 0 → 引擎点火，光束射向环星",
+    "lose": [
+      "玩家生命归零",
+      "引擎完整度归零"
+    ]
+  },
+  "wave_plan": [
+    {
+      "wave": 1,
+      "name": "侦察",
+      "trigger": "开局 3s",
+      "composition": [
+        {
+          "type": "enemy_drill_crawler",
+          "count": 6,
+          "entry": "E_south"
+        },
+        {
+          "type": "enemy_survey_drone",
+          "count": 2,
+          "entry": "E_air_s"
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "name": "集群",
+      "trigger": "上一波清空或 70s 超时",
+      "composition": [
+        {
+          "type": "enemy_drill_crawler",
+          "count": 6,
+          "entry": "E_south"
+        },
+        {
+          "type": "enemy_drill_crawler",
+          "count": 4,
+          "entry": "E_west"
+        },
+        {
+          "type": "enemy_survey_drone",
+          "count": 4,
+          "entry": "E_air_w"
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "name": "重甲",
+      "trigger": "上一波清空或 80s 超时",
+      "composition": [
+        {
+          "type": "enemy_mining_hauler",
+          "count": 1,
+          "entry": "E_south"
+        },
+        {
+          "type": "enemy_drill_crawler",
+          "count": 8,
+          "entry": "E_south"
+        },
+        {
+          "type": "enemy_survey_drone",
+          "count": 4,
+          "entry": "E_air_e"
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "name": "合围",
+      "trigger": "上一波清空或 90s 超时",
+      "composition": [
+        {
+          "type": "enemy_mining_hauler",
+          "count": 1,
+          "entry": "E_west"
+        },
+        {
+          "type": "enemy_mining_hauler",
+          "count": 1,
+          "entry": "E_east"
+        },
+        {
+          "type": "enemy_drill_crawler",
+          "count": 12,
+          "entry": "E_south"
+        },
+        {
+          "type": "enemy_survey_drone",
+          "count": 6,
+          "entry": "E_air_s"
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "name": "深岩母机",
+      "trigger": "引擎充能 100%",
+      "composition": [
+        {
+          "type": "enemy_boss_deepcore_rig",
+          "count": 1,
+          "entry": "E_south"
+        }
+      ],
+      "reinforcements": "每 20s 召唤 4 钻探蛛 + 2 无人机（同屏上限 10）"
+    }
+  ],
+  "difficulty": [
+    {
+      "id": "recruit",
+      "name": "新兵",
+      "enemy_damage_mult": 0.7,
+      "enemy_count_mult": 0.8,
+      "engine_damage_mult": 0.7
+    },
+    {
+      "id": "veteran",
+      "name": "老兵",
+      "enemy_damage_mult": 1,
+      "enemy_count_mult": 1,
+      "engine_damage_mult": 1
+    },
+    {
+      "id": "last_stand",
+      "name": "死守",
+      "enemy_damage_mult": 1.4,
+      "enemy_count_mult": 1.25,
+      "engine_damage_mult": 1.3
+    }
+  ],
+  "hud_data_contract": {
+    "note": "S05 定稿 HUD 只读消费以下字段（S08 通过 hud.updateHud(frame) 注入），字段名不得改动",
+    "fields": [
+      "hp",
+      "armor",
+      "weapon_slot",
+      "weapon_name",
+      "ammo_in_mag",
+      "ammo_reserve",
+      "capacitor_pips",
+      "engine_charge_pct",
+      "engine_integrity_pct",
+      "wave_index",
+      "wave_name",
+      "enemies_remaining",
+      "boss_hp_pct",
+      "boss_phase",
+      "boss_name",
+      "skill_cooldowns",
+      "resonance_charges",
+      "objective_text",
+      "kill_feed",
+      "damage_direction",
+      "hitmarker",
+      "crosshair_spread",
+      "interaction_prompt"
+    ]
+  },
+  "audio_hooks": {
+    "note": "S07 需覆盖的事件（优先本地 CC0 库与 14 站免版权下载）",
+    "events": [
+      "primary_fire",
+      "secondary_fire",
+      "capacitor_charge",
+      "rail_pierce",
+      "melee_swing",
+      "melee_parry",
+      "reload",
+      "dash",
+      "slide",
+      "footstep_metal",
+      "footstep_dust",
+      "spore_burst",
+      "engine_resonance",
+      "hitmarker",
+      "crit",
+      "kill_confirm",
+      "player_damaged",
+      "low_hp",
+      "crawler_drill",
+      "drone_pulse",
+      "hauler_lob",
+      "hauler_hammer",
+      "boss_emergence",
+      "boss_slam",
+      "boss_beam",
+      "engine_charge_tick",
+      "engine_milestone",
+      "engine_ignition",
+      "ui_hover",
+      "ui_click",
+      "ui_back",
+      "wave_start",
+      "wave_clear",
+      "victory",
+      "defeat"
+    ]
+  }
+}

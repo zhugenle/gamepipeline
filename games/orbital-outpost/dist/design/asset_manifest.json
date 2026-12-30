@@ -1,0 +1,1294 @@
+{
+  "schema": "action-fps-pipeline/design/asset-manifest/v1",
+  "step": "S01",
+  "dimensions_order": [
+    "width_x_m",
+    "height_y_m",
+    "depth_z_m"
+  ],
+  "dimensions_note": "dimensions_m 为规划外包络 [X 宽, Y 高, Z 深]（米）；S03 生成或下载后须实测包围盒并回填，若与规划偏差 > 10% 以实测为准并同步 level_layout 的 world_aabb_m",
+  "tracks": {
+    "hunyuan_suite": "腾讯云 TokenHub 混元 3D 多模型协作（Pro 高精 / Turbo 关键道具 / Part 部件拆解 / Texture 纹理重绘）——仅用于网上搜不到的专属英雄武器 / 敌人 / Boss / 主地标 / 英雄载具",
+    "blender_procedural": "LLM 驱动 Blender bpy 程序化建模 + 4K PBR Trim Sheet，遵守反裸方块三级结构法则——用于模块化建筑、碰撞体、天体与微细节",
+    "external_vault": "本地 vaults/models-3d 金库与 15 个外部免费 / 免版权 3D 与 4K PBR 站点（下载优先）"
+  },
+  "asset_source_policy": {
+    "reuse_first": "先检索 vaults/models-3d 共享金库是否已有同类资产",
+    "web_download_first": "按 S03 选源铁律：本地金库 → 15 个外部免费 / 免版权 3D 站点 → 仅对专属英雄资产调用混元 3D 或 Blender 程序化",
+    "upgrade_rule": "Tier B 低模（kenney / quaternius / kaykit / poly.pizza）必须经 Blender 倒角细分 + 4K PBR 升级，严禁素模直出",
+    "normalize": "下载或生成的资产按本表 dimensions_m 与 level_layout 的 world_aabb_m 做米制归一与轴向归位",
+    "fallback": "若某 external_vault 资产在 15 站均无合适匹配，允许改走 blender_procedural 或 hunyuan_suite，并登记到 S03 资产审计与 CREDITS.json"
+  },
+  "ortho_protocol": {
+    "background": "#808080 中性灰底",
+    "lighting": "均匀棚拍柔光，零地面阴影，零雾气与浮空道具",
+    "margin": "物体四周留白 >= 12%，绝不裁切",
+    "note": "requires_ortho = true 的资产在 S02 需单独出 2K 去光照设定图（每件 1 张，裁切 bbox_px 长边 >= 640px）"
+  },
+  "material_quota_target": {
+    "specularRatio_min": 0.7,
+    "metallicRatio_min": 0.4,
+    "planned_specularRatio": 0.81,
+    "planned_metallicRatio": 0.67
+  },
+  "material_sets": [
+    {
+      "id": "mat_pad_deck",
+      "source_hint": "ambientcg / polyhaven 4K 金属甲板 + 程序化标线贴花",
+      "note": "全场最大可见面，须 4K"
+    },
+    {
+      "id": "mat_titanium_armor",
+      "source_hint": "ambientcg 拉丝钛 / 金属板",
+      "note": "发动机与栈桥主材"
+    },
+    {
+      "id": "mat_gunmetal",
+      "source_hint": "ambientcg 枪黑磷化钢",
+      "note": "机械集群主材"
+    },
+    {
+      "id": "mat_olive_paint",
+      "source_hint": "polyhaven 军绿涂装金属 + 边缘磨损",
+      "note": "集装箱 / 弹药箱 / 护木"
+    },
+    {
+      "id": "mat_engine_coil",
+      "source_hint": "ambientcg 紫铜 / 超导线圈",
+      "note": "发动机高光来源"
+    },
+    {
+      "id": "mat_hazard_paint",
+      "source_hint": "程序化警示斜纹贴花",
+      "note": "标线与包角"
+    },
+    {
+      "id": "mat_ceramic_tile",
+      "source_hint": "polyhaven 陶瓷 / 隔热瓦",
+      "note": "台基与登陆艇底部"
+    },
+    {
+      "id": "mat_plasma_glass",
+      "source_hint": "程序化发光玻璃",
+      "note": "自发光体"
+    },
+    {
+      "id": "mat_regolith",
+      "source_hint": "polyhaven 岩石 / 砂土 4K",
+      "note": "墙外风化层"
+    },
+    {
+      "id": "mat_spore_film",
+      "source_hint": "程序化生物膜 + 琥珀自发光",
+      "note": "孢子菌毯"
+    },
+    {
+      "id": "mat_rubber",
+      "source_hint": "ambientcg 橡胶",
+      "note": "轮胎与软管"
+    }
+  ],
+  "asset_count": 47,
+  "assets": [
+    {
+      "requires_ortho": true,
+      "concept_views": [
+        "front_3q",
+        "side",
+        "rear_3q"
+      ],
+      "sockets": [
+        "socket_muzzle",
+        "socket_eject",
+        "socket_optic",
+        "socket_grip_l",
+        "socket_grip_r",
+        "socket_capacitor"
+      ],
+      "instances_planned": 1,
+      "asset_id": "weapon_primary_rail_rifle",
+      "name_zh": "磁轨步枪「破晓」",
+      "category": "weapon",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.94,
+        0.27,
+        0.09
+      ],
+      "tris_budget": 32000,
+      "tris_budget_range": [
+        15000,
+        45000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_gunmetal+mat_olive_paint+mat_plasma_glass",
+      "note": "主武器；外露双导轨与青白电容辉光管是第一识别特征"
+    },
+    {
+      "requires_ortho": true,
+      "concept_views": [
+        "front_3q",
+        "side",
+        "rear_3q"
+      ],
+      "sockets": [
+        "socket_muzzle",
+        "socket_eject",
+        "socket_grip_l",
+        "socket_grip_r",
+        "socket_vent"
+      ],
+      "instances_planned": 1,
+      "asset_id": "weapon_secondary_plasma_scatter",
+      "name_zh": "等离子霰弹炮「熔炉」",
+      "category": "weapon",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.88,
+        0.26,
+        0.1
+      ],
+      "tris_budget": 30000,
+      "tris_budget_range": [
+        15000,
+        45000
+      ],
+      "material_quota_tag": "mat_gunmetal+mat_hazard_paint+mat_plasma_glass",
+      "note": "副武器；粗短双筒 + 橙黄警示环 + 侧置散热鳍片"
+    },
+    {
+      "requires_ortho": true,
+      "concept_views": [
+        "front_3q",
+        "side"
+      ],
+      "sockets": [
+        "socket_blade_base",
+        "socket_blade_tip",
+        "socket_grip_r"
+      ],
+      "instances_planned": 1,
+      "asset_id": "weapon_melee_thermal_cutter",
+      "name_zh": "热能切割刃「断岩」",
+      "category": "weapon",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.66,
+        0.12,
+        0.045
+      ],
+      "tris_budget": 14000,
+      "tris_budget_range": [
+        8000,
+        20000
+      ],
+      "material_quota_tag": "mat_gunmetal+mat_hazard_paint+mat_plasma_glass",
+      "note": "近战；采掘用等离子切割刀改造，刃缘青白热能线"
+    },
+    {
+      "requires_ortho": true,
+      "concept_views": [
+        "front_3q",
+        "top"
+      ],
+      "sockets": [
+        "socket_hand_l",
+        "socket_hand_r"
+      ],
+      "instances_planned": 1,
+      "asset_id": "fp_arms_rig",
+      "name_zh": "第一人称手臂与战术手套",
+      "category": "player_arms",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.62,
+        0.28,
+        0.46
+      ],
+      "tris_budget": 22000,
+      "tris_budget_range": [
+        12000,
+        30000
+      ],
+      "material_quota_tag": "mat_olive_paint+mat_rubber+mat_gunmetal",
+      "note": "与三把武器共用；须支持握持 / 换弹 / 近战三种姿态"
+    },
+    {
+      "requires_ortho": true,
+      "concept_views": [
+        "front_3q",
+        "side",
+        "rear_3q"
+      ],
+      "sockets": [
+        "socket_weak_coolant",
+        "socket_drill_tip"
+      ],
+      "instances_planned": 12,
+      "asset_id": "enemy_drill_crawler",
+      "name_zh": "钻探蛛「掘爪」",
+      "category": "enemy",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        1.7,
+        1.15,
+        1.9
+      ],
+      "tris_budget": 18000,
+      "tris_budget_range": [
+        12000,
+        24000
+      ],
+      "material_quota_tag": "mat_gunmetal+mat_hazard_paint+mat_plasma_glass",
+      "note": "集群近战；背部橙红冷却罐为弱点"
+    },
+    {
+      "requires_ortho": true,
+      "concept_views": [
+        "front_3q",
+        "bottom_3q",
+        "side"
+      ],
+      "sockets": [
+        "socket_weak_lens",
+        "socket_muzzle"
+      ],
+      "instances_planned": 6,
+      "asset_id": "enemy_survey_drone",
+      "name_zh": "测绘无人机「蜂标」",
+      "category": "enemy",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        1.4,
+        0.75,
+        1.4
+      ],
+      "tris_budget": 14000,
+      "tris_budget_range": [
+        10000,
+        20000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_gunmetal+mat_plasma_glass",
+      "note": "空中远程；底部测绘镜头为弱点"
+    },
+    {
+      "requires_ortho": true,
+      "concept_views": [
+        "front_3q",
+        "side",
+        "rear_3q"
+      ],
+      "sockets": [
+        "socket_weak_canister_1",
+        "socket_weak_canister_2",
+        "socket_weak_canister_3",
+        "socket_weak_sensor",
+        "socket_lobber"
+      ],
+      "instances_planned": 2,
+      "asset_id": "enemy_mining_hauler",
+      "name_zh": "采掘重甲「岩甲」",
+      "category": "enemy",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        2.4,
+        2.9,
+        2.6
+      ],
+      "tris_budget": 28000,
+      "tris_budget_range": [
+        20000,
+        36000
+      ],
+      "material_quota_tag": "mat_gunmetal+mat_ceramic_tile+mat_hazard_paint+mat_plasma_glass",
+      "note": "重装精英；正面陶瓷装甲板 + 背部三联矿样罐"
+    },
+    {
+      "requires_ortho": true,
+      "concept_views": [
+        "front_3q",
+        "side",
+        "rear_3q",
+        "top"
+      ],
+      "sockets": [
+        "socket_cooling_tower_1",
+        "socket_cooling_tower_2",
+        "socket_cooling_tower_3",
+        "socket_core",
+        "socket_drill",
+        "socket_beam"
+      ],
+      "instances_planned": 1,
+      "asset_id": "enemy_boss_deepcore_rig",
+      "name_zh": "深岩母机「碎星者」",
+      "category": "boss",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        6.5,
+        7.5,
+        8
+      ],
+      "tris_budget": 45000,
+      "tris_budget_range": [
+        30000,
+        60000
+      ],
+      "material_quota_tag": "mat_gunmetal+mat_titanium_armor+mat_hazard_paint+mat_plasma_glass+mat_engine_coil",
+      "note": "Boss；三座冷却塔可独立击毁并露出胸口熔核"
+    },
+    {
+      "requires_ortho": true,
+      "concept_views": [
+        "front_3q",
+        "side",
+        "top"
+      ],
+      "sockets": [
+        "socket_nozzle",
+        "socket_ring_mount_1",
+        "socket_ring_mount_2",
+        "socket_ring_mount_3",
+        "socket_ring_mount_4"
+      ],
+      "instances_planned": 1,
+      "asset_id": "hero_orbital_engine_core",
+      "name_zh": "行星轨道发动机「擎天」",
+      "category": "landmark",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        7.5,
+        22,
+        7.5
+      ],
+      "tris_budget": 45000,
+      "tris_budget_range": [
+        30000,
+        60000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_engine_coil+mat_plasma_glass+mat_ceramic_tile",
+      "note": "全场唯一主地标；八棱柱塔身 + 顶部喷口，造型不得漂移"
+    },
+    {
+      "requires_ortho": true,
+      "concept_views": [
+        "front_3q",
+        "side",
+        "rear_3q"
+      ],
+      "sockets": [
+        "socket_engine_l",
+        "socket_engine_r",
+        "socket_ramp"
+      ],
+      "instances_planned": 1,
+      "asset_id": "vehicle_supply_lander",
+      "name_zh": "补给登陆艇",
+      "category": "vehicle",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        8.5,
+        4.2,
+        6.5
+      ],
+      "tris_budget": 40000,
+      "tris_budget_range": [
+        28000,
+        50000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_olive_paint+mat_ceramic_tile+mat_gunmetal",
+      "note": "英雄载具；起落架放下、舱门半开，作为西南侧最大单体掩体"
+    },
+    {
+      "requires_ortho": true,
+      "concept_views": [
+        "front_3q"
+      ],
+      "sockets": [],
+      "instances_planned": 14,
+      "asset_id": "prop_spore_pod_cluster",
+      "name_zh": "孢子囊簇",
+      "category": "prop_flora",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        1.3,
+        0.95,
+        1.3
+      ],
+      "tris_budget": 9000,
+      "tris_budget_range": [
+        5000,
+        14000
+      ],
+      "material_quota_tag": "mat_spore_film",
+      "note": "墙根与岩柱上的琥珀微光孢子囊；可与其它小件合板出图"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "collision_arena",
+      "name_zh": "竞技场碰撞壳体",
+      "category": "collision",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        48,
+        12,
+        40
+      ],
+      "tris_budget": 4000,
+      "tris_budget_range": [
+        1000,
+        8000
+      ],
+      "material_quota_tag": "无（纯碰撞体，不参与渲染）",
+      "note": "按 level_layout.occluders + cover_clusters + ramps 生成；门扇为独立可破坏节点"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 120,
+      "asset_id": "arch_pad_deck_tile",
+      "name_zh": "停机坪甲板模块",
+      "category": "architecture_floor",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        4,
+        0.4,
+        4
+      ],
+      "tris_budget": 6000,
+      "tris_budget_range": [
+        3000,
+        9000
+      ],
+      "material_quota_tag": "mat_pad_deck+mat_hazard_paint",
+      "note": "4m 模数，带标线、编号与格栅排水槽；顶面对齐 y=0"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "arch_engine_plinth",
+      "name_zh": "发动机台基",
+      "category": "architecture_platform",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        18,
+        1.2,
+        11
+      ],
+      "tris_budget": 16000,
+      "tris_budget_range": [
+        10000,
+        22000
+      ],
+      "material_quota_tag": "mat_pad_deck+mat_ceramic_tile+mat_titanium_armor",
+      "note": "实心台基，南侧留 4m 坡道口，边缘有陶瓷护角与警示斜纹"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [
+        "socket_ring_center"
+      ],
+      "instances_planned": 1,
+      "asset_id": "arch_engine_ring_gantry",
+      "name_zh": "发动机约束环与支柱",
+      "category": "architecture_landmark",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        15,
+        10.5,
+        15
+      ],
+      "tris_budget": 22000,
+      "tris_budget_range": [
+        14000,
+        30000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_engine_coil+mat_plasma_glass",
+      "note": "四根 9.3m 支柱 + 直径 13m 倾斜约束环；充能时缓慢自转"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "arch_west_cargo_dock",
+      "name_zh": "西货运码头",
+      "category": "architecture_platform",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        7,
+        1.8,
+        26.7
+      ],
+      "tris_budget": 14000,
+      "tris_budget_range": [
+        8000,
+        20000
+      ],
+      "material_quota_tag": "mat_pad_deck+mat_olive_paint+mat_hazard_paint",
+      "note": "实心码头，东立面带系缆环、编号与防撞护角"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "arch_east_gantry_gallery",
+      "name_zh": "东检修栈桥（含顶棚与立柱）",
+      "category": "architecture_platform",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        6,
+        7.6,
+        24
+      ],
+      "tris_budget": 26000,
+      "tris_budget_range": [
+        16000,
+        34000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_gunmetal+mat_hazard_paint",
+      "note": "3.6m 桥面 + 7.2m 顶棚 + 10 根立柱；南端留楼梯井 x[20.2,21.8] × z[8,14]"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "arch_gantry_stair",
+      "name_zh": "栈桥内置楼梯",
+      "category": "architecture_stair",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        1.6,
+        3.6,
+        6
+      ],
+      "tris_budget": 6000,
+      "tris_budget_range": [
+        3000,
+        9000
+      ],
+      "material_quota_tag": "mat_gunmetal+mat_hazard_paint",
+      "note": "31° 钢格栅楼梯，两侧带扶手"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "arch_plinth_ramp",
+      "name_zh": "台基南坡道",
+      "category": "architecture_ramp",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        4,
+        1.2,
+        3.4
+      ],
+      "tris_budget": 3000,
+      "tris_budget_range": [
+        1500,
+        5000
+      ],
+      "material_quota_tag": "mat_pad_deck+mat_hazard_paint",
+      "note": "19.4° 防滑坡道，两侧警示斜纹"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "arch_dock_ramp",
+      "name_zh": "码头南坡道",
+      "category": "architecture_ramp",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        3,
+        1.8,
+        2.4
+      ],
+      "tris_budget": 3000,
+      "tris_budget_range": [
+        1500,
+        5000
+      ],
+      "material_quota_tag": "mat_pad_deck+mat_hazard_paint",
+      "note": "31° 坡道"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "arch_dock_stair",
+      "name_zh": "码头东台阶",
+      "category": "architecture_stair",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        2.2,
+        1.8,
+        2
+      ],
+      "tris_budget": 3500,
+      "tris_budget_range": [
+        1500,
+        6000
+      ],
+      "material_quota_tag": "mat_gunmetal+mat_hazard_paint",
+      "note": "39.3° 钢台阶"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "arch_catwalk_bridge",
+      "name_zh": "东连接桥",
+      "category": "architecture_bridge",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        2,
+        0.3,
+        4.5
+      ],
+      "tris_budget": 5000,
+      "tris_budget_range": [
+        2500,
+        8000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_gunmetal",
+      "note": "桥下净高 3.3m，可通行"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "arch_bridge_ramp_long",
+      "name_zh": "台基东坡道",
+      "category": "architecture_ramp",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        9,
+        2.4,
+        2.4
+      ],
+      "tris_budget": 6000,
+      "tris_budget_range": [
+        3000,
+        9000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_pad_deck",
+      "note": "实心斜坡 14.9°，侧壁带检修门与管线"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "arch_bridge_ramp_short",
+      "name_zh": "台基西缓坡",
+      "category": "architecture_ramp",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        7,
+        0.6,
+        2.4
+      ],
+      "tris_budget": 5000,
+      "tris_budget_range": [
+        2500,
+        8000
+      ],
+      "material_quota_tag": "mat_pad_deck+mat_hazard_paint",
+      "note": "实心缓坡 4.9°"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 38,
+      "asset_id": "arch_perimeter_wall_module",
+      "name_zh": "防爆矮墙模块",
+      "category": "architecture_wall",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        4,
+        5,
+        1
+      ],
+      "tris_budget": 8000,
+      "tris_budget_range": [
+        4000,
+        12000
+      ],
+      "material_quota_tag": "mat_ceramic_tile+mat_hazard_paint",
+      "note": "5m 高，顶部带传感器与喷淋头；必须按 4m 模数带变体（斜撑 / 编号 / 观察窗），禁止单一模块平铺"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [
+        "socket_leaf_w",
+        "socket_leaf_e",
+        "socket_beacon"
+      ],
+      "instances_planned": 1,
+      "asset_id": "arch_breach_gate",
+      "name_zh": "被撕开的防爆闸门",
+      "category": "architecture_gate",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        16,
+        6.5,
+        1.4
+      ],
+      "tris_budget": 14000,
+      "tris_budget_range": [
+        8000,
+        20000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_hazard_paint+mat_gunmetal",
+      "note": "无门楣；两片残破门扇为独立可破坏节点"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "master_keyframe"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "sky_ringed_planet",
+      "name_zh": "环状气态行星「烬环」",
+      "category": "sky",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        1600,
+        1600,
+        1600
+      ],
+      "tris_budget": 20000,
+      "tris_budget_range": [
+        8000,
+        40000
+      ],
+      "material_quota_tag": "无（自发光着色器，不参与材质配额）",
+      "note": "正北、仰角 20°、角半径 16°、环倾角 18°；环系与云带须程序化生成，造型与概念图完全一致"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 10,
+      "asset_id": "prop_rock_spire",
+      "name_zh": "赤铁矿岩柱",
+      "category": "environment_rock",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        9,
+        14,
+        8
+      ],
+      "tris_budget": 12000,
+      "tris_budget_range": [
+        6000,
+        20000
+      ],
+      "material_quota_tag": "mat_regolith+mat_spore_film",
+      "note": "墙外天际线；程序化位移 + 4K PBR，根部带孢子菌毯"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 2,
+      "asset_id": "prop_coolant_pylon",
+      "name_zh": "发动机冷却塔",
+      "category": "prop",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        1,
+        2.4,
+        1
+      ],
+      "tris_budget": 4000,
+      "tris_budget_range": [
+        2000,
+        7000
+      ],
+      "material_quota_tag": "mat_engine_coil+mat_plasma_glass+mat_titanium_armor",
+      "note": "台基上的青色冷却液柱，带液位窗"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [],
+      "sockets": [],
+      "instances_planned": 240,
+      "asset_id": "prop_micro_fasteners_pack",
+      "name_zh": "微细节紧固件包",
+      "category": "prop_micro",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        0.09,
+        0.035,
+        0.09
+      ],
+      "tris_budget": 400,
+      "tris_budget_range": [
+        100,
+        900
+      ],
+      "material_quota_tag": "mat_gunmetal",
+      "note": "螺栓 / 垫片 / 卡扣散件，按真实比例散布，严禁放大 >= 2x 凑覆盖率"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 4,
+      "asset_id": "prop_container_20ft",
+      "name_zh": "20 尺军用集装箱",
+      "category": "prop_cover",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        6.06,
+        2.59,
+        2.44
+      ],
+      "tris_budget": 9000,
+      "tris_budget_range": [
+        5000,
+        14000
+      ],
+      "material_quota_tag": "mat_olive_paint+mat_gunmetal",
+      "source_hint": "vaults/models-3d → polyhaven / ambientcg / sketchfab CC0",
+      "note": "全掩体 2.59m；须带军绿涂装、编号与锈蚀细节"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 8,
+      "asset_id": "prop_crate_stack",
+      "name_zh": "军用弹药箱堆",
+      "category": "prop_cover",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        2.4,
+        2.6,
+        2.4
+      ],
+      "tris_budget": 6000,
+      "tris_budget_range": [
+        3000,
+        10000
+      ],
+      "material_quota_tag": "mat_olive_paint+mat_hazard_paint",
+      "source_hint": "vaults/models-3d → polyhaven / kenney（低模须倒角 + 4K PBR 升级）"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 5,
+      "asset_id": "prop_ammo_pallet",
+      "name_zh": "弹药托盘",
+      "category": "prop_cover",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        2,
+        1.1,
+        1.2
+      ],
+      "tris_budget": 5000,
+      "tris_budget_range": [
+        2500,
+        8000
+      ],
+      "material_quota_tag": "mat_olive_paint+mat_gunmetal",
+      "source_hint": "vaults/models-3d → polyhaven / ambientcg"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 6,
+      "asset_id": "prop_jersey_barrier",
+      "name_zh": "警示隔离墩",
+      "category": "prop_cover",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        3,
+        1.1,
+        0.6
+      ],
+      "tris_budget": 2500,
+      "tris_budget_range": [
+        1200,
+        5000
+      ],
+      "material_quota_tag": "mat_hazard_paint+mat_ceramic_tile",
+      "source_hint": "vaults/models-3d → polyhaven"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 2,
+      "asset_id": "prop_fuel_tank_vertical",
+      "name_zh": "立式燃料罐",
+      "category": "prop_cover",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        3.2,
+        4.5,
+        3.2
+      ],
+      "tris_budget": 8000,
+      "tris_budget_range": [
+        4000,
+        14000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_hazard_paint",
+      "source_hint": "vaults/models-3d → polyhaven / sketchfab CC0"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "prop_coolant_tank_horizontal",
+      "name_zh": "卧式冷却液罐",
+      "category": "prop_cover",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        4.2,
+        2.2,
+        1.8
+      ],
+      "tris_budget": 7000,
+      "tris_budget_range": [
+        3500,
+        12000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_plasma_glass",
+      "source_hint": "vaults/models-3d → polyhaven / ambientcg"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "prop_fuel_bowser",
+      "name_zh": "燃油拖车",
+      "category": "prop_cover",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        4.5,
+        2.2,
+        2
+      ],
+      "tris_budget": 10000,
+      "tris_budget_range": [
+        5000,
+        16000
+      ],
+      "material_quota_tag": "mat_olive_paint+mat_rubber+mat_gunmetal",
+      "source_hint": "vaults/models-3d → sketchfab / blenderkit CC0"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "prop_tow_tractor",
+      "name_zh": "停机坪牵引车",
+      "category": "prop_cover",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        3.2,
+        2,
+        2
+      ],
+      "tris_budget": 12000,
+      "tris_budget_range": [
+        6000,
+        18000
+      ],
+      "material_quota_tag": "mat_hazard_paint+mat_rubber+mat_gunmetal",
+      "source_hint": "vaults/models-3d → sketchfab / blenderkit CC0"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "prop_generator_skid",
+      "name_zh": "发电机组撬座",
+      "category": "prop_cover",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        3,
+        2.4,
+        2
+      ],
+      "tris_budget": 9000,
+      "tris_budget_range": [
+        4500,
+        14000
+      ],
+      "material_quota_tag": "mat_olive_paint+mat_gunmetal+mat_engine_coil",
+      "source_hint": "vaults/models-3d → polyhaven / ambientcg"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 3,
+      "asset_id": "prop_pump_skid",
+      "name_zh": "冷却泵撬",
+      "category": "prop_cover",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        2.4,
+        1.8,
+        1.6
+      ],
+      "tris_budget": 7000,
+      "tris_budget_range": [
+        3500,
+        12000
+      ],
+      "material_quota_tag": "mat_gunmetal+mat_engine_coil",
+      "source_hint": "vaults/models-3d → polyhaven / ambientcg"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "prop_cable_drum",
+      "name_zh": "电缆盘",
+      "category": "prop_cover",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1.6,
+        1.6,
+        1.1
+      ],
+      "tris_budget": 4000,
+      "tris_budget_range": [
+        2000,
+        7000
+      ],
+      "material_quota_tag": "mat_rubber+mat_gunmetal",
+      "source_hint": "vaults/models-3d → polyhaven"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 2,
+      "asset_id": "prop_floodlight_mast",
+      "name_zh": "泛光灯塔",
+      "category": "prop_light",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1.4,
+        7.5,
+        1.4
+      ],
+      "tris_budget": 6000,
+      "tris_budget_range": [
+        3000,
+        10000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_gunmetal+mat_plasma_glass",
+      "source_hint": "vaults/models-3d → sketchfab CC0"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 6,
+      "asset_id": "prop_hazard_beacon",
+      "name_zh": "警示旋转信标",
+      "category": "prop_light",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.45,
+        0.7,
+        0.45
+      ],
+      "tris_budget": 1500,
+      "tris_budget_range": [
+        800,
+        3000
+      ],
+      "material_quota_tag": "mat_plasma_glass+mat_gunmetal",
+      "source_hint": "vaults/models-3d → polyhaven / kenney（低模须升级）"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 2,
+      "asset_id": "prop_equipment_rack",
+      "name_zh": "检修设备架",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1,
+        2.2,
+        2.4
+      ],
+      "tris_budget": 5000,
+      "tris_budget_range": [
+        2500,
+        9000
+      ],
+      "material_quota_tag": "mat_gunmetal+mat_olive_paint",
+      "source_hint": "vaults/models-3d → polyhaven / ambientcg"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 1,
+      "asset_id": "prop_engine_control_console",
+      "name_zh": "发动机控制台",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        2.4,
+        1.2,
+        0.8
+      ],
+      "tris_budget": 6000,
+      "tris_budget_range": [
+        3000,
+        10000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_plasma_glass+mat_hazard_paint",
+      "source_hint": "vaults/models-3d → sketchfab CC0",
+      "note": "台基南缘；显示充能进度，是玩家出生点前的叙事道具"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 3,
+      "asset_id": "prop_coolant_pipe_run",
+      "name_zh": "冷却管路",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.5,
+        0.5,
+        4
+      ],
+      "tris_budget": 2500,
+      "tris_budget_range": [
+        1200,
+        5000
+      ],
+      "material_quota_tag": "mat_engine_coil+mat_rubber",
+      "source_hint": "vaults/models-3d → polyhaven / ambientcg"
+    },
+    {
+      "requires_ortho": false,
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "sockets": [],
+      "instances_planned": 6,
+      "asset_id": "prop_antenna_mast",
+      "name_zh": "墙外天线桅杆",
+      "category": "environment",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1.6,
+        9,
+        1.6
+      ],
+      "tris_budget": 5000,
+      "tris_budget_range": [
+        2500,
+        9000
+      ],
+      "material_quota_tag": "mat_titanium_armor+mat_gunmetal",
+      "source_hint": "vaults/models-3d → sketchfab CC0"
+    }
+  ]
+}

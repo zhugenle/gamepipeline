@@ -1,0 +1,1142 @@
+{
+  "schema": "action-fps-pipeline/design/art-bible/v1",
+  "step": "S01",
+  "title": "《环星前哨》3A 美术圣经",
+  "style_keywords": [
+    "外星军工写实",
+    "暗红天幕",
+    "环状气态行星",
+    "微光孢子",
+    "青白等离子",
+    "烧蚀合金甲板"
+  ],
+  "reference_mood": "异星薄大气下的军事前哨：暗红天幕与赤铁矿尘构成基调，冷灰钛合金与军绿涂装构成结构，青白等离子只在引擎与玩家手中发光；每一帧都要同时读到巨构（22m 发动机 / 环星 / 栈桥）与微观（铆钉、标线、孢子、冷却液水洼）",
+  "art_direction_principles": [
+    "暗红环境 + 冷灰结构 + 青白点缀：环境永远偏暗红，金属结构偏冷灰，发光只服务于战斗可读性",
+    "尺度叙事：巨构与微观细节必须同框，禁止只有中景的平庸构图",
+    "光色即阵营：玩家 / 引擎 = 青白等离子；敌人弱点 = 橙红；孢子 = 低亮度琥珀微光；Boss 熔核 = 橙红转白热",
+    "材质真实：高金属场景靠高动态 IBL 与局部灯读出反射，干燥地表是薄尘微反射而非镜面"
+  ],
+  "world_anchor_dna": {
+    "enclosure_grammar": "半露天停机坪：48m × 40m 甲板被 5m 高防爆矮墙围合（不遮挡地平线），北端是 18m × 11m 的发动机台基与 22m 高的轨道发动机，东侧是 3.6m 桥面 + 7.2m 顶棚的检修栈桥，西侧是 1.8m 高的货运码头，南侧是被撕开的防爆闸门；墙外是赤铁矿岩柱与天线阵列。严禁出现哥特废墟、森林、城市街区等无关题材",
+    "hero_landmark_form": "行星轨道发动机「擎天」：八棱柱形合金塔身（底径 7.5m、高 22m），腰部四根 9.3m 支柱托举一圈直径 13m 的倾斜约束环，顶部喷口持续喷出青白等离子柱并指向正北的环星；环星为带 18° 倾角环系的巨型气态行星，位于正北地平线上方（仰角 20°、角半径 16°）。两者在每一张图里必须是同一组造型",
+    "scale_and_bans": "第一人称 1.68m 视高；禁止出现破坏比例尺的路人、雕像、巨型昆虫或与世界观无关的生物；禁止把环星画成月亮 / 球形基地 / 平面圆盘；禁止把发动机画成火箭、灯塔或烟囱",
+    "palette_and_craft": "60% 暗红 / 赤铁矿 / 冷灰混凝土，30% 冷灰钛合金 / 军绿涂装 / 枪黑，10% 青白等离子 / 橙红弱点 / 琥珀孢子；材质须有清晰高光与 4K PBR 细节，禁止塑料感纯色块"
+  },
+  "color_script": {
+    "ratio": "60-30-10",
+    "base_60": {
+      "role": "环境基调：暗红天幕、赤铁矿尘、风化混凝土与甲板暗部",
+      "share_pct": 60,
+      "colors": [
+        {
+          "name": "暗红天幕",
+          "hex": "#3a1418",
+          "usage": "天穹天顶、暗部环境色"
+        },
+        {
+          "name": "赤铁矿尘",
+          "hex": "#5a2a26",
+          "usage": "墙外风化层、浮尘、薄尘覆盖"
+        },
+        {
+          "name": "风化混凝土灰",
+          "hex": "#4a4446",
+          "usage": "防爆墙、码头立面、阴影"
+        },
+        {
+          "name": "氧化铁锈",
+          "hex": "#6b3a2a",
+          "usage": "甲板接缝、旧设施锈蚀"
+        },
+        {
+          "name": "深岩影",
+          "hex": "#1e1517",
+          "usage": "最深暗部（须由 IBL 与局部灯托起，禁止死黑）"
+        }
+      ]
+    },
+    "contrast_30": {
+      "role": "金属与架构对比色：冷灰钛合金、军绿涂装、枪黑与警示橙黄",
+      "share_pct": 30,
+      "colors": [
+        {
+          "name": "冷灰钛合金",
+          "hex": "#9aa3a8",
+          "usage": "发动机塔身、栈桥结构、装甲板、枪身机匣"
+        },
+        {
+          "name": "军绿陶瓷涂装",
+          "hex": "#4c5a45",
+          "usage": "集装箱、掩体面板、武器护木"
+        },
+        {
+          "name": "枪黑磷化钢",
+          "hex": "#1c1f22",
+          "usage": "武器机匣、栈桥立柱、机械底盘"
+        },
+        {
+          "name": "警示橙黄",
+          "hex": "#d98c1f",
+          "usage": "停机坪标线、警示斜纹、UI 强调色"
+        },
+        {
+          "name": "烧蚀陶瓷米白",
+          "hex": "#cfc8b8",
+          "usage": "隔热瓦、编号喷字、UI 文字"
+        }
+      ]
+    },
+    "accent_10": {
+      "role": "HDR 战斗引导发光色（仅光源、弱点、武器与技能）",
+      "share_pct": 10,
+      "colors": [
+        {
+          "name": "引擎青白等离子",
+          "hex": "#8ff5ff",
+          "hdr_intensity": 2.4,
+          "usage": "发动机等离子柱、约束环、玩家全部光效与技能"
+        },
+        {
+          "name": "弱点橙红",
+          "hex": "#ff5a2a",
+          "hdr_intensity": 2.6,
+          "usage": "机械弱点、敌方信号灯、Boss 熔核"
+        },
+        {
+          "name": "孢子琥珀微光",
+          "hex": "#ffc24d",
+          "hdr_intensity": 1.2,
+          "usage": "飘散孢子、菌毯（低亮度环境点缀，不参与战斗可读性）"
+        },
+        {
+          "name": "告警赤红",
+          "hex": "#ff3b2f",
+          "hdr_intensity": 2.2,
+          "usage": "突破门洞警示信标、危险告警"
+        }
+      ]
+    },
+    "rules": [
+      "任何时刻画面 HDR 发光面积不超过 10%，发光只服务于战斗可读性",
+      "敌我光色永不混用：玩家与引擎青白、敌人弱点橙红、孢子琥珀",
+      "环境主色必须保持暗红冷调，金属结构保持冷灰，禁止整体发黄或发紫",
+      "UI 与场景 60-30-10 完全同源：军绿 / 钛灰 / 橙黄 / 青白"
+    ]
+  },
+  "material_quota_plan": {
+    "weighting": "按可见表面积加权（weight_by_visible_surface_area = true）",
+    "specular_threshold": "粗糙度 <= 0.55 计为带反射材质",
+    "metallic_threshold": "金属度 >= 0.5 计为金属材质",
+    "specularRatio": 0.81,
+    "metallicRatio": 0.67,
+    "quota_floor": {
+      "min_specular_ratio": 0.7,
+      "min_metallic_ratio": 0.4
+    },
+    "note": "规划值按下方材质槽面积加权自洽核算（反射 81% / 金属 67%），均高于硬红线；金属占比高是因为停机坪甲板、发动机、栈桥与机械集群全部为合金",
+    "slots": [
+      {
+        "id": "mat_pad_deck",
+        "name": "停机坪烧蚀合金甲板",
+        "core": true,
+        "visible_area_pct": 26,
+        "metallic": 1,
+        "roughness": 0.38,
+        "specular": true,
+        "glb_material_aliases": [
+          "pad_deck_alloy",
+          "deck_plate"
+        ],
+        "used_by": [
+          "arch_pad_deck_tile",
+          "arch_engine_plinth",
+          "arch_dock_ramp"
+        ],
+        "notes": "全场最大可见面，带标线、接缝与薄尘；薄尘处粗糙度升到 0.5"
+      },
+      {
+        "id": "mat_titanium_armor",
+        "name": "冷灰钛合金装甲板",
+        "core": true,
+        "visible_area_pct": 14,
+        "metallic": 1,
+        "roughness": 0.28,
+        "specular": true,
+        "glb_material_aliases": [
+          "titanium_plate",
+          "brushed_titanium"
+        ],
+        "used_by": [
+          "hero_orbital_engine_core",
+          "arch_east_gantry_gallery",
+          "weapon_primary_rail_rifle",
+          "vehicle_supply_lander"
+        ],
+        "notes": "发动机与栈桥主材，承担主要反射高光"
+      },
+      {
+        "id": "mat_gunmetal",
+        "name": "枪黑磷化钢",
+        "core": true,
+        "visible_area_pct": 9,
+        "metallic": 0.9,
+        "roughness": 0.45,
+        "specular": true,
+        "glb_material_aliases": [
+          "gunmetal",
+          "phosphated_steel"
+        ],
+        "used_by": [
+          "arch_gantry_stair",
+          "weapon_secondary_plasma_scatter",
+          "enemy_drill_crawler",
+          "enemy_mining_hauler"
+        ],
+        "notes": "机械集群与栈桥立柱，粗糙度偏高以打破大面积统一反射"
+      },
+      {
+        "id": "mat_olive_paint",
+        "name": "军绿陶瓷涂装",
+        "core": true,
+        "visible_area_pct": 10,
+        "metallic": 0.55,
+        "roughness": 0.42,
+        "specular": true,
+        "glb_material_aliases": [
+          "olive_ceramic_paint",
+          "military_green"
+        ],
+        "used_by": [
+          "prop_container_20ft",
+          "prop_crate_stack",
+          "prop_fuel_bowser",
+          "weapon_primary_rail_rifle"
+        ],
+        "notes": "含金属底漆与清漆层，边缘磨损露出合金"
+      },
+      {
+        "id": "mat_engine_coil",
+        "name": "超导线圈与紫铜母排",
+        "core": true,
+        "visible_area_pct": 8,
+        "metallic": 1,
+        "roughness": 0.2,
+        "specular": true,
+        "glb_material_aliases": [
+          "superconductor_coil",
+          "copper_busbar"
+        ],
+        "used_by": [
+          "hero_orbital_engine_core",
+          "arch_engine_ring_gantry",
+          "prop_coolant_pylon"
+        ],
+        "notes": "发动机最亮的高光来源"
+      },
+      {
+        "id": "mat_hazard_paint",
+        "name": "警示橙黄漆",
+        "core": false,
+        "visible_area_pct": 3,
+        "metallic": 0.2,
+        "roughness": 0.5,
+        "specular": true,
+        "glb_material_aliases": [
+          "hazard_yellow"
+        ],
+        "used_by": [
+          "arch_pad_deck_tile",
+          "prop_jersey_barrier",
+          "arch_breach_gate"
+        ],
+        "notes": "标线与斜纹，接近反射阈值边缘"
+      },
+      {
+        "id": "mat_ceramic_tile",
+        "name": "烧蚀陶瓷隔热瓦",
+        "core": true,
+        "visible_area_pct": 7,
+        "metallic": 0,
+        "roughness": 0.3,
+        "specular": true,
+        "glb_material_aliases": [
+          "ablative_ceramic"
+        ],
+        "used_by": [
+          "arch_engine_plinth",
+          "vehicle_supply_lander",
+          "prop_engine_control_console"
+        ],
+        "notes": "非金属高光，台基与登陆艇底部的隔热层"
+      },
+      {
+        "id": "mat_plasma_glass",
+        "name": "等离子约束玻璃",
+        "core": true,
+        "visible_area_pct": 4,
+        "metallic": 0,
+        "roughness": 0.1,
+        "specular": true,
+        "glb_material_aliases": [
+          "plasma_glass",
+          "emissive_tube"
+        ],
+        "used_by": [
+          "hero_orbital_engine_core",
+          "prop_coolant_pylon",
+          "prop_hazard_beacon"
+        ],
+        "notes": "自发光体，emissive 强度受 HDR 配额控制"
+      },
+      {
+        "id": "mat_regolith",
+        "name": "赤铁矿风化层",
+        "core": false,
+        "visible_area_pct": 12,
+        "metallic": 0,
+        "roughness": 0.85,
+        "specular": false,
+        "glb_material_aliases": [
+          "iron_oxide_regolith"
+        ],
+        "used_by": [
+          "prop_rock_spire",
+          "arch_perimeter_wall_module"
+        ],
+        "notes": "墙外地面与岩柱，唯一大面积非反射材质"
+      },
+      {
+        "id": "mat_spore_film",
+        "name": "孢子菌毯",
+        "core": false,
+        "visible_area_pct": 4,
+        "metallic": 0,
+        "roughness": 0.7,
+        "specular": false,
+        "glb_material_aliases": [
+          "spore_mat",
+          "fungal_film"
+        ],
+        "used_by": [
+          "prop_spore_pod_cluster",
+          "prop_rock_spire"
+        ],
+        "notes": "岩柱与墙根的生物膜，带微弱琥珀自发光"
+      },
+      {
+        "id": "mat_rubber",
+        "name": "工程橡胶与软管",
+        "core": false,
+        "visible_area_pct": 3,
+        "metallic": 0,
+        "roughness": 0.65,
+        "specular": false,
+        "glb_material_aliases": [
+          "rubber_hose",
+          "tire_rubber"
+        ],
+        "used_by": [
+          "prop_fuel_bowser",
+          "prop_tow_tractor",
+          "prop_coolant_pipe_run"
+        ],
+        "notes": "轮胎、软管与密封条"
+      }
+    ],
+    "area_accounting": {
+      "core_slots_pct": 78,
+      "accent_slots_pct": 22,
+      "total_pct": 100,
+      "specular_pct": 81,
+      "metallic_pct": 67
+    }
+  },
+  "lookdev_plan": {
+    "mode": "C",
+    "quality": "high",
+    "scale": 1,
+    "render_contract": {
+      "single_view_render_per_frame": true,
+      "forbid_renderer_render_bypass": true,
+      "forbid_per_frame_view_update": true,
+      "diagnostics_must_be_empty": true,
+      "note": "每帧仅一次 view.render(timestampMs / 1000)，禁止循环内 view.update(preset) 以免重置 TAA"
+    },
+    "mandatory_effects": [
+      {
+        "code": "A01",
+        "path": "climate.dome",
+        "enabled": true,
+        "theme_value": "period night；zenith #2a0d12 / horizon #7a2a22 / tint 0（暗红薄大气天幕）"
+      },
+      {
+        "code": "B02",
+        "path": "weather.wet",
+        "enabled": true,
+        "theme_value": "moisture 0.18 / coverage 0.34 / roughness 0.12，仅冷却液泄漏与冷凝水成镜面水洼"
+      },
+      {
+        "code": "C01",
+        "path": "grade.fog",
+        "enabled": true,
+        "theme_value": "density 0.024 / near 9 / height 5 / color #5a2a26 / scatter 0.16（赤铁矿尘霾）"
+      },
+      {
+        "code": "C03",
+        "path": "medium.motes",
+        "enabled": true,
+        "theme_value": "count 1600 / size 1.15 / drift 0.45（微光孢子悬浮层，须在每帧可见）"
+      },
+      {
+        "code": "C04",
+        "path": "medium.mist",
+        "enabled": true,
+        "theme_value": "height 0.6 / density 0.38 / flow 0.6（贴地尘雾）"
+      },
+      {
+        "code": "D02",
+        "path": "climate.shade",
+        "enabled": true,
+        "theme_value": "coverage 0.5 / scale 30 / softness 0.1（栈桥顶棚与发动机投影）"
+      },
+      {
+        "code": "D04",
+        "path": "climate.wind",
+        "enabled": true,
+        "theme_value": "angle 24 / speed 3.4 / gust 0.4（驱动孢子漂移）"
+      },
+      {
+        "code": "E01",
+        "path": "grade.lighting",
+        "enabled": true,
+        "theme_value": "key 2.9 / fill 1.15 / sky 1.0 / azimuth 6 / elevation 26 / keyColor #ff8a6a（环星反照）/ fillColor #7fd6e6 / skyColor #8a3a34"
+      },
+      {
+        "code": "E02",
+        "path": "grade.contact",
+        "enabled": true,
+        "theme_value": "strength 0.9 / blur 2.2 / reach 0.8"
+      },
+      {
+        "code": "E03",
+        "path": "grade.rim",
+        "enabled": true,
+        "theme_value": "color #8ff5ff / intensity 0.3 / power 3.6 / angle 168（发动机方向的青白轮廓光）"
+      },
+      {
+        "code": "E04",
+        "path": "optics.spill",
+        "enabled": true,
+        "theme_value": "color #8ff5ff / radius 6.2 / intensity 0.9"
+      },
+      {
+        "code": "E05",
+        "path": "screen.ao",
+        "enabled": true,
+        "theme_value": "radius 0.65 / intensity 1.32 / samples 5"
+      },
+      {
+        "code": "F01",
+        "path": "detail.grain",
+        "enabled": true,
+        "theme_value": "scale 1.45 / amplitude 0.92"
+      },
+      {
+        "code": "F02",
+        "path": "detail.wear",
+        "enabled": true,
+        "theme_value": "width 0.015 / coverage 0.56"
+      },
+      {
+        "code": "F05",
+        "path": "screen.ssr",
+        "enabled": true,
+        "theme_value": "steps 72 / distance 18 / thickness 0.24（配合 B02 水洼）"
+      },
+      {
+        "code": "F06",
+        "path": "detail.bevel",
+        "enabled": true,
+        "theme_value": "width 0.003 / strength 1 / angle 38"
+      },
+      {
+        "code": "G02",
+        "path": "lens.adapt",
+        "enabled": true,
+        "theme_value": "minEV -1 / maxEV 1.5 / bright 0.4 / dark 0.8"
+      },
+      {
+        "code": "G03",
+        "path": "optics.flare",
+        "enabled": true,
+        "theme_value": "brightness 0.6 / size 1.16 / fade 0.42"
+      },
+      {
+        "code": "H01",
+        "path": "grade.exposure",
+        "enabled": true,
+        "theme_value": "ev -0.2 / mapping filmic"
+      },
+      {
+        "code": "H02",
+        "path": "grade.grade",
+        "enabled": true,
+        "theme_value": "warmth 0.04 / contrast 1.12 / saturation 1.05"
+      },
+      {
+        "code": "H03",
+        "path": "grade.bloom",
+        "enabled": true,
+        "theme_value": "strength 0.38 / threshold 1.2 / radius 0.76"
+      },
+      {
+        "code": "H04",
+        "path": "grade.vignette",
+        "enabled": true,
+        "theme_value": "amount 0.34 / onset 0.22 / softness 0.79"
+      },
+      {
+        "code": "H05",
+        "path": "grade.grain",
+        "enabled": true,
+        "theme_value": "amount 0.028（<= 0.03 红线）"
+      }
+    ],
+    "mandatory_effects_count": 23,
+    "theme_optional_effects": [
+      {
+        "code": "A04",
+        "path": "climate.stars",
+        "enabled": true,
+        "theme_value": "density 0.42 / brightness 1.0 / twinkle 0.3 / size 0.5 / glow 0.6（薄大气下的稀疏星点）"
+      },
+      {
+        "code": "D01",
+        "path": "climate.sky",
+        "enabled": true,
+        "theme_value": "amount 0.36 / rate 0.4（高空暗红云带缓慢漂移）"
+      },
+      {
+        "code": "C02",
+        "path": "medium.shaft",
+        "enabled": true,
+        "theme_value": "strength 0.28 / width 0.55 / decay 1.2（环星反照穿过约束环的光柱）"
+      },
+      {
+        "code": "C05",
+        "path": "lens.heat",
+        "enabled": true,
+        "theme_value": "offset 3.2 / speed 0.8 / scale 0.6 / falloff 1.4 / source core（发动机喷口热浪折射）"
+      },
+      {
+        "code": "F04",
+        "path": "detail.deposit",
+        "enabled": true,
+        "theme_value": "kind dust / angle 28 / coverage 0.34 / humidity 0.12（赤铁矿薄尘与孢子膜）"
+      },
+      {
+        "code": "G04",
+        "path": "optics.streak",
+        "enabled": true,
+        "theme_value": "length 0.6 / width 0.005 / threshold 1.7（等离子柱横向电影光条）"
+      },
+      {
+        "code": "G05",
+        "path": "optics.dirt",
+        "enabled": true,
+        "theme_value": "scale 1.12 / intensity 1.1（镜头上的尘与孢子）"
+      }
+    ],
+    "disabled_effects": [
+      {
+        "code": "A02",
+        "name": "太阳与日照",
+        "enabled": false,
+        "reason": "本作无直射恒星主光，照明由环星反照（E01 主光）+ HDR 环境光 + 局部灯构成；保持关闭以免与暗红天幕光照冲突"
+      },
+      {
+        "code": "A03",
+        "path": "climate.moon",
+        "enabled": false,
+        "reason": "环星为自定义天体网格，不占用月亮通道"
+      },
+      {
+        "code": "B01",
+        "path": "weather.rain",
+        "enabled": false,
+        "reason": "题材为干燥异星，不降雨"
+      },
+      {
+        "code": "B03",
+        "path": "weather.ripple",
+        "enabled": false,
+        "reason": "同上"
+      },
+      {
+        "code": "B04",
+        "path": "weather.snow",
+        "enabled": false,
+        "reason": "同上"
+      },
+      {
+        "code": "B05",
+        "path": "weather.snowpack",
+        "enabled": false,
+        "reason": "同上"
+      },
+      {
+        "code": "B06",
+        "path": "weather.sand",
+        "enabled": false,
+        "reason": "尘霾由 C01 / C03 / F04 承担，不叠加沙暴"
+      },
+      {
+        "code": "D03",
+        "path": "climate.overcast",
+        "enabled": false,
+        "reason": "暗红天幕需要可见的环星与星点，不加阴云遮蔽"
+      },
+      {
+        "code": "F03",
+        "path": "detail.caustic",
+        "enabled": false,
+        "reason": "无水体焦散"
+      },
+      {
+        "code": "G01",
+        "path": "lens.dof",
+        "enabled": false,
+        "reason": "FPS 常态不开景深"
+      }
+    ],
+    "emitters": [
+      {
+        "id": "emitter_engine_plasma",
+        "position": [
+          0,
+          9.5,
+          -14
+        ],
+        "color": "#8ff5ff",
+        "type": "PointLight",
+        "intensity": 3.6,
+        "distance": 34,
+        "decay": 2,
+        "role": "发动机约束环等离子辉光：全场最高光源与视觉中心"
+      },
+      {
+        "id": "emitter_flood_sw",
+        "position": [
+          -15.2,
+          7.2,
+          17.6
+        ],
+        "color": "#ffd9b0",
+        "type": "PointLight",
+        "intensity": 2.6,
+        "distance": 22,
+        "decay": 2,
+        "role": "西南门泛光灯塔：照亮登陆艇与南门防线"
+      },
+      {
+        "id": "emitter_flood_ne",
+        "position": [
+          14.6,
+          7.2,
+          -7
+        ],
+        "color": "#ffd9b0",
+        "type": "PointLight",
+        "intensity": 2.4,
+        "distance": 22,
+        "decay": 2,
+        "role": "东北泛光灯塔：照亮发电机组与台基东坡道"
+      },
+      {
+        "id": "emitter_breach_beacon",
+        "position": [
+          0,
+          5.6,
+          19.2
+        ],
+        "color": "#ff3b2f",
+        "type": "PointLight",
+        "intensity": 2.8,
+        "distance": 20,
+        "decay": 2,
+        "role": "突破门洞赤红警示信标：敌方来袭与 Boss 登场信号"
+      }
+    ],
+    "emitter_contract": "场景内真实发光体 1-4 盏；所有战斗 / VFX 点光必须常驻 visible=true、仅调制 intensity，禁止中途切换 visible 触发 Lookdev 着色器重编译",
+    "lighting_hierarchy": {
+      "ibl": "scene.environment 使用高动态 HalfFloatType PMREM 环境贴图（暗红天穹 + 环星反照 + 青白补光），杜绝高金属场景死黑",
+      "key_light": "E01 主光来自正北环星方向（暖红 #ff8a6a，低仰角 26°），为全场唯一方向光",
+      "local_lights": "4 盏 emitters：发动机青白（主）+ 两座暖白泛光灯（辅）+ 门洞赤红信标（警示）",
+      "priority_rule": "发动机与主交火区照度必须高于外围防爆墙，严禁背景刺眼而主角死黑的主次倒置",
+      "forbidden": "不得引入任何暖黄晴日直射主光"
+    },
+    "anti_crushed_black": {
+      "min_local_lights": 2,
+      "ibl_required": true,
+      "grain_amount_max": 0.03,
+      "check": "8 机位逐帧检查暗部：栈桥下方与台基西侧凹地不得出现纯黑块，金属暗部必须能读出环境反射"
+    },
+    "atmosphere": {
+      "theme": "暗红天幕 + 微光孢子 + 低空尘霾",
+      "must_read_in_static_frame": true,
+      "requirements": [
+        "3D 孢子粒子必须在每一帧可见（琥珀微光，随 D04 风场漂移）",
+        "fog.density >= 0.02 提供远近层次",
+        "C03 motes 密度与尺寸须保证孢子在 1080p 下可辨",
+        "optics.dirt 与 optics.streak 打开以强化尘感与等离子光条",
+        "禁止用过度遮罩把孢子与尘霾藏起来"
+      ]
+    },
+    "wet_surface_policy": {
+      "mode": "薄尘微反射 + 局部冷却液水洼",
+      "rule": "干燥地表使用粗糙度噪声遮罩（0.3-0.55 斑驳分布）+ level_layout.wetMap.puddles 指定的镜面水洼，严禁整片地面做成纯镜面",
+      "puddles": "仅冷却液泄漏与冷凝水处形成高反射水洼，带青色染色"
+    },
+    "performance": {
+      "p95_ms_target": 33.33,
+      "strategies": [
+        "静态网格合批",
+        "HUD 脏值门控",
+        "InstancedBufferAttribute 局部更新",
+        "帧循环零分配"
+      ],
+      "forbidden": [
+        "降低分辨率",
+        "关闭已启用特效",
+        "降低采样精度"
+      ]
+    },
+    "climate_sun_enabled": false
+  },
+  "vfx_plan": {
+    "library": "@prism/vfx",
+    "catalog_cli": "node pipeline/libraries/vfx/vfx-cli.mjs stats|search|info",
+    "selection_note": "以下编号均通过 vfx-cli 动态查表确认存在于当前目录（253 个特效 / 15 个分类）；S06 按需精确导入 @prism/vfx/effects/<CODE>，禁止导入根 barrel，禁止写死特效总数",
+    "primary_fire": [
+      {
+        "code": "GUN01",
+        "name": "多瓣枪口焰与枪管热烟",
+        "variant": "rifle_flash",
+        "use": "磁轨步枪膛口焰（收敛在枪口附近）"
+      },
+      {
+        "code": "GUN02",
+        "name": "高速弹道曳光连发",
+        "variant": "pulse_rounds",
+        "use": "磁轨弹曳光（飞行窗弹道）"
+      },
+      {
+        "code": "GUN04",
+        "name": "物理黄铜抛壳与弹链退壳",
+        "variant": "brass_556",
+        "use": "抛壳"
+      },
+      {
+        "code": "GUN05",
+        "name": "武器蓄力聚能与过载释放",
+        "variant": "rail_charge",
+        "use": "轨道电容蓄力过程"
+      },
+      {
+        "code": "BEM02",
+        "name": "瞬时穿刺轨炮离子光束",
+        "variant": "electromagnetic_slug",
+        "use": "蓄力贯穿弹"
+      }
+    ],
+    "secondary_fire": [
+      {
+        "code": "GUN03",
+        "name": "霰弹多弹丸光扇与膛压",
+        "variant": "buckshot_fan",
+        "use": "等离子霰弹扇面"
+      },
+      {
+        "code": "GUN05",
+        "name": "武器蓄力聚能与过载释放",
+        "variant": "plasma_overcharge",
+        "use": "过载喷流蓄能"
+      },
+      {
+        "code": "STR04",
+        "name": "反应堆等离子熔流与电离喷涌",
+        "variant": "reactor_plasma_vent",
+        "use": "过载喷流本体"
+      },
+      {
+        "code": "EXP08",
+        "name": "能量等离子与 EMP 电磁爆",
+        "variant": "plasma_nova",
+        "use": "熔痕爆燃溅射"
+      }
+    ],
+    "hit_and_crit": [
+      {
+        "code": "IMP01",
+        "name": "多材质碰撞火花与飞溅系统",
+        "variant": "metal",
+        "use": "金属命中火花"
+      },
+      {
+        "code": "IMP02",
+        "name": "3D 多面体物理碎片旋转飞散",
+        "variant": "metal_shrapnel",
+        "use": "装甲碎片"
+      },
+      {
+        "code": "IMP06",
+        "name": "通用弹孔、焦坑与斩痕投影贴花",
+        "variant": "scorch_crater",
+        "use": "熔痕与焦坑贴花"
+      },
+      {
+        "code": "FBK02",
+        "name": "目标局部受击闪白与微抖",
+        "variant": "weakpoint_crimson",
+        "use": "弱点暴击闪白"
+      }
+    ],
+    "melee_or_skill": [
+      {
+        "code": "MEL01",
+        "name": "3D 弯曲刀光斩击与弹反星芒",
+        "variant": "parry_starburst",
+        "use": "热能切割刃斩击与弹反"
+      },
+      {
+        "code": "TRL17",
+        "name": "高速武器挥砍热浪残光拖尾",
+        "variant": "plasma_saber_cyan",
+        "use": "刃身残光"
+      },
+      {
+        "code": "AUR11",
+        "name": "武器刃身烈焰与霓虹附魔缠绕",
+        "variant": "neon_cyber_edge",
+        "use": "刃缘热能线"
+      },
+      {
+        "code": "FBK01",
+        "name": "短暂停帧 Hit Stop 与慢动作",
+        "variant": "parry_45ms",
+        "use": "弹反顿帧"
+      },
+      {
+        "code": "SCN05",
+        "name": "持续战术烟雾、毒雾与冰霜场",
+        "variant": "ember_haze",
+        "use": "孢子燃爆云"
+      },
+      {
+        "code": "EXP01",
+        "name": "复合湍流火球爆破",
+        "variant": "micro_barrel",
+        "use": "催化弹起爆"
+      },
+      {
+        "code": "ENV04",
+        "name": "环境生态响应（草丛与萤火虫）",
+        "variant": "pollen_flurry",
+        "use": "孢子群被扰动飞散"
+      },
+      {
+        "code": "SHK12",
+        "name": "赛博六边形电磁瘫痪冲击穹顶",
+        "variant": "tactical_emp_cyan",
+        "use": "引擎谐振 EMP 环"
+      },
+      {
+        "code": "BEM19",
+        "name": "程序化分支闪电与连锁电弧",
+        "variant": "chain_jump",
+        "use": "谐振电弧跳链"
+      }
+    ],
+    "explosion_or_heavy_impact": [
+      {
+        "code": "EXP01",
+        "name": "复合湍流火球爆破",
+        "variant": "fuel_blast",
+        "use": "岩石抛射弹落地"
+      },
+      {
+        "code": "EXP02",
+        "name": "工业油罐爆燃滚腾黑烟火球",
+        "variant": "jp8_industrial_tank",
+        "use": "燃料罐被击穿爆燃"
+      },
+      {
+        "code": "EXP07",
+        "name": "高温熔炉钢水飞溅与焦炭爆",
+        "variant": "thermite_breach_melt",
+        "use": "Boss 熔核喷发"
+      },
+      {
+        "code": "SHK01",
+        "name": "通用冲击波与空气环形折射",
+        "variant": "heavy_slam",
+        "use": "重型落地冲击波"
+      },
+      {
+        "code": "SHK03",
+        "name": "贴地高速环形尘浪冲击波",
+        "variant": "concrete_urban_wave",
+        "use": "钻地冲击波尘浪"
+      },
+      {
+        "code": "SHK10",
+        "name": "重锤震地冲击波与扇形岩刺",
+        "variant": "kinetic_earth",
+        "use": "Boss 钻地冲击波"
+      }
+    ],
+    "movement_dash_or_slide": [
+      {
+        "code": "TRL01",
+        "name": "通用镜头朝向运动丝带拖尾",
+        "variant": "dash_ribbon",
+        "use": "闪避冲刺拖尾"
+      },
+      {
+        "code": "AUR06",
+        "name": "角色冲刺菲涅尔透明残影",
+        "variant": "cyber_ghost",
+        "use": "闪避残影"
+      },
+      {
+        "code": "ENV01",
+        "name": "飞行器低飞与滑铲地面尘浪",
+        "variant": "slide_kickup",
+        "use": "滑铲扬尘"
+      },
+      {
+        "code": "ENV05",
+        "name": "高速漂移卷雪、沙暴与砾石喷尾",
+        "variant": "dune_desert_sand",
+        "use": "滑铲砾石喷尾"
+      },
+      {
+        "code": "ENV03",
+        "name": "积水荡开与水面交互涟漪波纹",
+        "variant": "impact_splash_ring",
+        "use": "冷却液水洼涟漪"
+      }
+    ],
+    "player_damaged": [
+      {
+        "code": "FBK05",
+        "name": "速度线、受击方向楔与低血心跳",
+        "variant": "damage_wedge",
+        "use": "受击方向楔与低血心跳"
+      },
+      {
+        "code": "FBK04",
+        "name": "WebGL2 镜头折射、模糊与色散",
+        "variant": "crit_chroma_split",
+        "use": "受击 / 暴击屏幕色散"
+      },
+      {
+        "code": "FBK03",
+        "name": "镜头震动、武器后坐与 FOV",
+        "variant": "rifle_recoil",
+        "use": "后坐与镜头创伤"
+      },
+      {
+        "code": "FBK06",
+        "name": "全屏异常状态覆盖（EMP/冰/火）",
+        "variant": "emp_tear",
+        "use": "被 EMP 干扰时的屏幕撕裂"
+      }
+    ],
+    "enemy_and_boss": [
+      {
+        "code": "PRJ02",
+        "name": "能量脉冲与等离子球发射",
+        "variant": "plasma_orb",
+        "use": "测绘无人机脉冲弹"
+      },
+      {
+        "code": "PRJ01",
+        "name": "火箭、追踪导弹与抛物榴弹",
+        "variant": "arc_grenade",
+        "use": "重甲岩石抛射弹"
+      },
+      {
+        "code": "PRJ03",
+        "name": "多联装导弹巢与迫击炮齐射",
+        "variant": "mortar_barrage",
+        "use": "Boss 抛射弹幕"
+      },
+      {
+        "code": "BEM01",
+        "name": "持续引导高能激光束",
+        "variant": "industrial_cutter",
+        "use": "Boss 切割激光束"
+      },
+      {
+        "code": "SCN04",
+        "name": "多轴技能领域与 AoE 预警圈",
+        "variant": "aoe_circle_warn",
+        "use": "钻地冲击波与抛射落点预警"
+      },
+      {
+        "code": "SCN01",
+        "name": "空间地形战术雷达扫描波",
+        "variant": "threat_ping",
+        "use": "无人机测绘扫描"
+      },
+      {
+        "code": "JET03",
+        "name": "机甲喷气背包与悬浮反推喷射",
+        "variant": "hover_stabilizer",
+        "use": "无人机悬停喷流"
+      },
+      {
+        "code": "AUR09",
+        "name": "物体边缘燃烧溶解粒子消散",
+        "variant": "ember_burn",
+        "use": "机械被击毁消散"
+      },
+      {
+        "code": "AUR10",
+        "name": "角色周身电弧爆发充能光环",
+        "variant": "overcharge_cyan",
+        "use": "Boss 阶段转换充能"
+      },
+      {
+        "code": "STR02",
+        "name": "油井与喷口垂直冲天火柱",
+        "variant": "gas_main_rupture",
+        "use": "Boss 钻出地面"
+      },
+      {
+        "code": "STR06",
+        "name": "高压蒸汽与工业管道泄压喷射",
+        "variant": "pressure_steam",
+        "use": "冷却塔被击毁泄压"
+      }
+    ],
+    "engine_and_world": [
+      {
+        "code": "JET08",
+        "name": "超导磁流体螺旋等离子推进",
+        "variant": "tokamak_blue",
+        "use": "发动机充能等离子柱"
+      },
+      {
+        "code": "JET05",
+        "name": "深空离子引擎静谧光羽",
+        "variant": "xenon_blue",
+        "use": "约束环离子辉光"
+      },
+      {
+        "code": "STR09",
+        "name": "极寒等离子冷凝喷口白雾流",
+        "variant": "reactor_cryo_cyan",
+        "use": "冷却塔冷凝喷雾"
+      },
+      {
+        "code": "STR06",
+        "name": "高压蒸汽与工业管道泄压喷射",
+        "variant": "superheated_pipe",
+        "use": "台基冷却管路泄压"
+      },
+      {
+        "code": "SHK07",
+        "name": "同心多频脉冲谐振冲击环",
+        "variant": "amber_resonance_wave",
+        "use": "充能里程碑脉冲环"
+      },
+      {
+        "code": "BEM05",
+        "name": "泰坦级歼星电磁轨炮光束",
+        "variant": "amber_orbital_rail",
+        "use": "终幕点火光束"
+      },
+      {
+        "code": "JET02",
+        "name": "重型运载火箭发射台巨焰烟幕",
+        "variant": "saturn_pad_launch",
+        "use": "终幕点火台面烟幕"
+      },
+      {
+        "code": "EXP10",
+        "name": "科幻核聚变核心坍缩爆轰",
+        "variant": "tokamak_cyan_fusion",
+        "use": "Boss 核心被击毁"
+      }
+    ],
+    "screen_fx_contract": {
+      "layer": "#combat-screen-fx 独立 WebGL2 全屏层",
+      "rules": [
+        "真实帧采样：径向模糊 / RGB 像素色散 / 冲击波折射",
+        "严禁调用 view.update，零 TAA 重置",
+        "中心 30% 瞄准视野完全清零",
+        "使用解析阻尼弹簧驱动，禁止逐帧 new 分配"
+      ],
+      "codes": [
+        "FBK03",
+        "FBK04",
+        "FBK05",
+        "FBK06"
+      ]
+    },
+    "mesh_contract": [
+      "所有 VFX 网格标记 prismShadow:false / prismContact:false / noLOD:true",
+      "粒子走对象池，帧循环零分配",
+      "火花与碎片必须用相机法向软光条带 InstancedBufferGeometry Shader，严禁 BoxGeometry + MeshBasicMaterial",
+      "弹道必须由 uProgress / travel 驱动飞行光头与尾迹推进",
+      "6 个核心动作各至少 3 个反馈通道"
+    ]
+  },
+  "s02_concept_brief": {
+    "must_deliver": [
+      "concept/master_keyframe.png（全局画风锚点：第一人称视角，发动机 + 环星 + 孢子 + 登陆艇同框）",
+      "concept/env_arena_overview.png（鸟瞰剖面：三路 + 三层高差 + 坡道）",
+      "concept/env_locations_board.png（>= 4 个地点构图板）",
+      "concept/lighting_mood_sheet.png（打光与孢子 / 尘霾指导板）",
+      "concept/ui_main_menu_concept.png（role: ui_main_menu，bespoke 无 ui_kit_code）",
+      "concept/ui_gameplay_hud_concept.png（role: ui_gameplay_hud，bespoke 无 ui_kit_code）",
+      "concept/ui_components_sheet.png（role: ui_components_sheet，纯 #808080 中性灰底密集全组件板）",
+      "去光照 #808080 正交设定图（武器 / 手臂 / 敌人 / Boss / 发动机 / 登陆艇 / 建筑件 / 道具簇）"
+    ],
+    "ui_mockup_rule": "三张 UI 概念图必须严格复现 art_bible#ui_style_bible 的军规野战仪器工艺（军绿钢板 / 钛合金 / 警示斜纹 / 液位管 / 压力表 / 断路器拨杆 / 钢印字）；仅供 S05/S08 参照布局与样式，不约束 3D 模型与场景",
+    "ortho_rule": "正交设定图必须去光照、纯 #808080 中性灰底、物体完整无裁切，并在 concept_manifest.json 记录不越界 regions[*].bbox_px（长边 >= 640px）"
+  },
+  "ui_mode": "bespoke",
+  "ui_style_bible": {
+    "mode": "bespoke",
+    "title": "《环星前哨》军规野战仪器 × 异星孢子 强风格化 3A FUI 圣经（无 UI-Kits 从头定制）",
+    "stylization_law": "盖住标题识题材：彻底告别通用蓝黑科幻扁平线框与 iOS 胶囊控件。每一枚框体、仪表、开关与图标都必须呈现军绿陶瓷涂装钢板、冷灰钛合金拉丝、警示橙黄斜纹、烧蚀陶瓷角撑、玻璃液位管与钢印字的野战仪器质感，同时保持现代 3A 的通透视野与呼吸感。",
+    "diegetic_craft_vocabulary": {
+      "frame_metallurgy": "军绿陶瓷涂装钢板切角框 + 冷灰钛合金拉丝内衬 + 警示橙黄斜纹包角与防撞护角 + 烧蚀陶瓷角撑 + 微缩内六角螺栓与蚀刻坐标刻度 + 黑色防尘密封胶条；严禁无装饰的极简 1px 蓝黑线框与毛玻璃",
+      "diegetic_vessels": "生命 = 装甲完整性压力表（钛合金表盘 + 橙黄指针 + 红色危险区）+ 冷却液液位管（青色荧光液柱 + 刻度环）；护甲 = 陶瓷插板卡槽（逐片嵌合）；弹药 = 磁轨步枪弹链计数滚轮 + 霰弹弹壳排架 + 琥珀辉光电容管（3 格充能）；引擎充能 = 竖直轨道刻度柱 + 四段环形充能环（带点火锁与里程碑铆钉）；Boss = 钻探深度计 + 岩芯采样管",
+      "tactile_controls": "按钮 = 军规切角钢牌铭牌（悬停橙黄警示边 + 压力表微动，按下机械沉降 2px，禁用态氧化暗绿）；滑块 = 带刻度尺的精密导轨 + 菱形游标；开关 = 物理断路器拨杆 / 闸刀（严禁 iOS 圆角胶囊开关）；步进器 = 棘轮旋钮 + 左右刻度瓣；弹窗 = 装甲舱门式对开面板；结算 = 引擎点火许可钢印（S/A/B/C 评级钢印 + 蚀刻编号）",
+      "typography": "军工钢印模板字（stencil）展示标题 + 等宽琥珀荧光数字（tabular-nums）+ 微缩蚀刻铭文（装备编号 / 经纬坐标 / 校验码）",
+      "original_icons": "6–8 枚 100% 取材本作世界的专属精雕图标：磁轨步枪轮廓、孢子燃爆弹、轨道发动机环、钻探蛛徽记、测绘无人机、热能切割刃、冷却液泄漏警告、充能环准星；严禁画无关现代步枪、公文包或通用网站图标"
+    },
+    "palette_tokens": {
+      "--ui-bg": "rgba(18, 20, 18, 0.82)",
+      "--ui-surface": "rgba(34, 38, 33, 0.92)",
+      "--ui-glass": "rgba(26, 30, 27, 0.74)",
+      "--ui-ink": "#e9e6da",
+      "--ui-ink-muted": "rgba(233, 230, 218, 0.66)",
+      "--ui-accent": "#f0a02c",
+      "--ui-plasma": "#7df3ff",
+      "--ui-coolant": "#4fe0c0",
+      "--ui-spore": "#ffc861",
+      "--ui-danger": "#ff4a3d",
+      "--ui-border": "rgba(154, 163, 168, 0.55)",
+      "--ui-border-strong": "rgba(240, 160, 44, 0.92)"
+    },
+    "main_menu_direction": "100% 全屏真 3D 停机坪舞台（同一座停机坪 + 充能中的发动机 + 环星 + 孢子 + 悬浮的磁轨步枪 + 远处登陆艇与南门信标）；左侧 28% 钢印标题「环星前哨 ORBITAL OUTPOST」与切角钢牌导航（部署 / 武器库 / 设置 / 退出）；难度 = 三档棘轮旋钮（新兵 / 老兵 / 死守）；右下三张钛合金武器蓝图卡（磁轨步枪 / 等离子霰弹炮 / 热能切割刃）与琥珀电容读数；主按钮 DEPLOY = 橙黄斜纹大钢牌",
+    "gameplay_hud_direction": "严格锁定同一座停机坪战场与暗红冷灰光影；四周轻薄高精强风格化四象限仪表（总边高 <= 12%，中心 30% 瞄准区 100% 净空）：顶中 = 引擎四段充能环 + Boss 钻探深度计血条；左上 = 波次任务牌 + 引擎完整度条；右上 = 击杀流与威胁方位；左下 = 生命压力表 + 护甲插板 + 冷却液液位管；底中 = 3 枚钢牌技能槽（孢子燃爆弹 / 引擎谐振 / 热能切割刃）；右下 = 武器蓝图 + 弹链滚轮 + 琥珀电容辉光管",
+    "components_sheet_direction": "纯中性灰 #808080 棚拍底（无深色噪点底纹），6–8 个模块密集排布的全组件风格图谱：按钮 5 态矩阵、断路器开关 4 态、精密滑块、棘轮步进器、导航 Tab、下拉展开、键位提示、舱门式暂停确认弹窗、钢印结算卡、Alert/Warn/Danger Toast、充能环与 Boss 血条、8 枚本作原创图标与 4 态光学准星；盖住标题也能一眼认出是《环星前哨》"
+  }
+}

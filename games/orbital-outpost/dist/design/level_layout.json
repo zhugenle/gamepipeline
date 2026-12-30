@@ -1,0 +1,2796 @@
+{
+  "schema": "action-fps-pipeline/design/level-layout/v1",
+  "step": "S01",
+  "name": "环星前哨 · 七号停机坪",
+  "units": "meter",
+  "up_axis": "Y",
+  "axes": {
+    "x": "东(+)/西(-)",
+    "z": "南(+)/北(-)",
+    "y": "上(+)"
+  },
+  "bounds": [
+    -24,
+    -20,
+    24,
+    20
+  ],
+  "floor": 0,
+  "grid_module_m": 4,
+  "tier_height_m": 3.6,
+  "wall_height_m": 5,
+  "arena_size_m": [
+    48,
+    40
+  ],
+  "player_metrics": {
+    "capsule_radius_m": 0.35,
+    "capsule_height_m": 1.8,
+    "eye_height_m": 1.68,
+    "crouch_eye_height_m": 1.1,
+    "cover_heights_m": {
+      "half": 1.1,
+      "full": 2.2
+    },
+    "min_door_clearance_m": 2.4
+  },
+  "max_open_span_m": 6.5,
+  "max_open_span_rule": "定义：地面层（y=0）上不含任何掩体 / 道具 / 平台 / 墙体 / 坡道投影的最大内接正方形边长（即玩家可无遮挡直线冲刺的最长裸地跨度）。硬红线 <= 10m，本布局按 0.25m 栅格自检实测后取整到 0.5m 写入；S04 最终以 createCoverageProbe 实测 8 机位纯裸地占比 < 18% 判定",
+  "max_open_span_selfcheck": "见 ._tmp/S01/rev0/s01_selfcheck.json（verify-s01-layout.mjs 实测）",
+  "zones": [
+    {
+      "id": "zone_pad_deck",
+      "name": "中央停机坪甲板",
+      "rect": [
+        -16,
+        -8,
+        16,
+        19
+      ],
+      "y": 0,
+      "role": "主交火区"
+    },
+    {
+      "id": "zone_plinth",
+      "name": "发动机台基",
+      "rect": [
+        -9,
+        -19,
+        9,
+        -8
+      ],
+      "y": 1.2,
+      "role": "防守核心 / 引擎本体"
+    },
+    {
+      "id": "zone_dock",
+      "name": "西货运码头",
+      "rect": [
+        -23,
+        -14.7,
+        -16,
+        12
+      ],
+      "y": 1.8,
+      "role": "侧翼高台（北延段直通台基西坡道）"
+    },
+    {
+      "id": "zone_gallery",
+      "name": "东检修栈桥",
+      "rect": [
+        16,
+        -10,
+        22,
+        14
+      ],
+      "y": 3.6,
+      "role": "制高点（桥面）/ 遮蔽区（桥下 y=0）"
+    },
+    {
+      "id": "zone_nw_yard",
+      "name": "西北冷却泵站",
+      "rect": [
+        -23,
+        -19,
+        -9,
+        -14.7
+      ],
+      "y": 0,
+      "role": "次要交火区"
+    },
+    {
+      "id": "zone_nw_pocket",
+      "name": "台基西侧凹地",
+      "rect": [
+        -16,
+        -12.3,
+        -9,
+        -8
+      ],
+      "y": 0,
+      "role": "近引擎掩体区"
+    },
+    {
+      "id": "zone_ne_yard",
+      "name": "东北储罐区",
+      "rect": [
+        9,
+        -19,
+        23,
+        -10
+      ],
+      "y": 0,
+      "role": "次要交火区"
+    },
+    {
+      "id": "zone_sw_gate",
+      "name": "西南门",
+      "rect": [
+        -23,
+        12,
+        -16,
+        19
+      ],
+      "y": 0,
+      "role": "敌方入口"
+    },
+    {
+      "id": "zone_se_gate",
+      "name": "东南门",
+      "rect": [
+        16,
+        14,
+        23,
+        19
+      ],
+      "y": 0,
+      "role": "敌方入口"
+    }
+  ],
+  "macro_layer": {
+    "perimeter": {
+      "asset_id": "arch_perimeter_wall_module",
+      "module_m": [
+        4,
+        5,
+        1
+      ],
+      "note": "四周为 5m 高防爆矮墙（不遮挡地平线与环星），南侧留 13m 突破门洞，西南 / 东南各留 4m 侧门；墙外为赤铁矿岩柱与天线阵列",
+      "outside_dressing": [
+        "prop_rock_spire",
+        "prop_antenna_mast",
+        "prop_floodlight_mast"
+      ]
+    },
+    "overhead": [
+      {
+        "id": "macro_gallery_canopy",
+        "asset_id": "arch_east_gantry_gallery",
+        "position": [
+          19,
+          7.4,
+          2
+        ],
+        "size": [
+          6.8,
+          0.4,
+          24.8
+        ],
+        "note": "东栈桥顶棚，为桥面提供顶棚框景并与桥下形成室内外过渡"
+      },
+      {
+        "id": "macro_engine_ring",
+        "asset_id": "arch_engine_ring_gantry",
+        "position": [
+          0,
+          9.9,
+          -14
+        ],
+        "size": [
+          15,
+          1.4,
+          15
+        ],
+        "note": "发动机约束环（四根 9.3m 支柱托举的倾斜环），是全场最高的人工结构，充能时缓慢自转"
+      },
+      {
+        "id": "macro_breach_gate",
+        "asset_id": "arch_breach_gate",
+        "position": [
+          0,
+          0,
+          19.3
+        ],
+        "size": [
+          16,
+          6.5,
+          1.4
+        ],
+        "note": "南侧被撕开的防爆闸门（无门楣），两片残破门扇为可破坏体"
+      }
+    ],
+    "floor": {
+      "asset_id": "arch_pad_deck_tile",
+      "tile_m": [
+        4,
+        0.4,
+        4
+      ],
+      "note": "4m 模数烧蚀合金甲板（顶面对齐 y=0），带停机坪标线、编号与格栅排水槽；墙外为赤铁矿风化层"
+    }
+  },
+  "sky_anchor": {
+    "id": "sky_ringed_planet",
+    "name": "环状气态行星「烬环」",
+    "bearing_deg": 0,
+    "bearing_note": "正北（-Z 方向），位于发动机正后方",
+    "elevation_deg": 20,
+    "angular_radius_deg": 16,
+    "ring_tilt_deg": 18,
+    "ring_outer_ratio": 2.3,
+    "note": "地平线上悬着的巨大环状气态行星：每张概念图与每个北向机位都必须出现同一颗行星、同一倾角与同一环宽比例；严禁画成月亮、球形基地或平面圆盘"
+  },
+  "landmarks": [
+    {
+      "id": "landmark_engine",
+      "asset_id": "hero_orbital_engine_core",
+      "position": [
+        0,
+        1.2,
+        -14
+      ],
+      "envelope_m": [
+        7.5,
+        22,
+        7.5
+      ],
+      "footprint_radius_m": 3.4,
+      "height_m": 22,
+      "rotation_y": 0,
+      "role": "行星轨道发动机「擎天」：全场唯一主地标与防守目标，顶部喷口向环星方向蓄能，充能 0→100%"
+    },
+    {
+      "id": "landmark_lander",
+      "asset_id": "vehicle_supply_lander",
+      "position": [
+        -8.5,
+        0,
+        9
+      ],
+      "envelope_m": [
+        8.5,
+        4.2,
+        6.5
+      ],
+      "rotation_y": 0,
+      "role": "停泊的补给登陆艇（英雄载具），西南侧最大单体掩体"
+    },
+    {
+      "id": "landmark_gallery",
+      "asset_id": "arch_east_gantry_gallery",
+      "position": [
+        19,
+        0,
+        2
+      ],
+      "envelope_m": [
+        6,
+        7.6,
+        24
+      ],
+      "rotation_y": 0,
+      "role": "东侧检修栈桥：3.6m 桥面 + 7.2m 顶棚，制高点与室内外过渡"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "P1",
+      "name": "发动机台基",
+      "tier": 1,
+      "asset_id": "arch_engine_plinth",
+      "center": [
+        0,
+        0.6,
+        -13.5
+      ],
+      "size": [
+        18,
+        1.2,
+        11
+      ],
+      "deck_y": 1.2,
+      "underside_y": 0,
+      "collision_box": {
+        "min": [
+          -9,
+          0,
+          -19
+        ],
+        "max": [
+          9,
+          1.2,
+          -8
+        ]
+      },
+      "note": "实心台基，南侧 4m 宽坡道登顶"
+    },
+    {
+      "id": "P2",
+      "name": "西货运码头",
+      "tier": 1,
+      "asset_id": "arch_west_cargo_dock",
+      "center": [
+        -19.5,
+        0.9,
+        -1.35
+      ],
+      "size": [
+        7,
+        1.8,
+        26.7
+      ],
+      "deck_y": 1.8,
+      "underside_y": 0,
+      "collision_box": {
+        "min": [
+          -23,
+          0,
+          -14.7
+        ],
+        "max": [
+          -16,
+          1.8,
+          12
+        ]
+      },
+      "note": "实心码头（北延段与台基西坡道相接），南面坡道 + 东面台阶登顶"
+    },
+    {
+      "id": "P3",
+      "name": "东检修栈桥桥面",
+      "tier": 2,
+      "asset_id": "arch_east_gantry_gallery",
+      "center": [
+        19,
+        3.45,
+        2
+      ],
+      "size": [
+        6,
+        0.3,
+        24
+      ],
+      "deck_y": 3.6,
+      "underside_y": 3.3,
+      "collision_box": {
+        "min": [
+          16,
+          3.3,
+          -10
+        ],
+        "max": [
+          22,
+          3.6,
+          14
+        ]
+      },
+      "note": "桥下为可通行遮蔽区（净高 3.3m），南端内置楼梯登桥面；楼梯井 x[20.2,21.8] × z[8,14] 开洞"
+    },
+    {
+      "id": "P4",
+      "name": "东连接桥",
+      "tier": 2,
+      "asset_id": "arch_catwalk_bridge",
+      "center": [
+        19,
+        3.45,
+        -12.25
+      ],
+      "size": [
+        2,
+        0.3,
+        4.5
+      ],
+      "deck_y": 3.6,
+      "underside_y": 3.3,
+      "collision_box": {
+        "min": [
+          18,
+          3.3,
+          -14.5
+        ],
+        "max": [
+          20,
+          3.6,
+          -10
+        ]
+      },
+      "note": "连接栈桥北端与台基东坡道，桥下可通行"
+    }
+  ],
+  "ramps": [
+    {
+      "id": "RP1",
+      "name": "台基南坡道",
+      "asset_id": "arch_plinth_ramp",
+      "start": [
+        0,
+        0,
+        -4.6
+      ],
+      "end": [
+        0,
+        1.2,
+        -8
+      ],
+      "width_m": 4,
+      "run_m": 3.4,
+      "rise_m": 1.2,
+      "slope_deg": 19.4,
+      "connects": [
+        "ground",
+        "P1"
+      ]
+    },
+    {
+      "id": "RP2",
+      "name": "码头南坡道",
+      "asset_id": "arch_dock_ramp",
+      "start": [
+        -13,
+        0,
+        13.3
+      ],
+      "end": [
+        -16,
+        1.8,
+        13.3
+      ],
+      "width_m": 2.4,
+      "run_m": 3,
+      "rise_m": 1.8,
+      "slope_deg": 31,
+      "connects": [
+        "ground",
+        "P2"
+      ]
+    },
+    {
+      "id": "RP3",
+      "name": "码头东台阶",
+      "asset_id": "arch_dock_stair",
+      "start": [
+        -13.8,
+        0,
+        5
+      ],
+      "end": [
+        -16,
+        1.8,
+        5
+      ],
+      "width_m": 2,
+      "run_m": 2.2,
+      "rise_m": 1.8,
+      "slope_deg": 39.3,
+      "connects": [
+        "ground",
+        "P2"
+      ]
+    },
+    {
+      "id": "ST1",
+      "name": "栈桥内置楼梯",
+      "asset_id": "arch_gantry_stair",
+      "start": [
+        21,
+        0,
+        14
+      ],
+      "end": [
+        21,
+        3.6,
+        8
+      ],
+      "width_m": 1.6,
+      "run_m": 6,
+      "rise_m": 3.6,
+      "slope_deg": 31,
+      "connects": [
+        "ground",
+        "P3"
+      ],
+      "note": "桥面在 x[20.2,21.8] × z[8,14] 开楼梯井"
+    },
+    {
+      "id": "RP4",
+      "name": "台基东坡道",
+      "asset_id": "arch_bridge_ramp_long",
+      "start": [
+        18,
+        3.6,
+        -13.5
+      ],
+      "end": [
+        9,
+        1.2,
+        -13.5
+      ],
+      "width_m": 2.4,
+      "run_m": 9,
+      "rise_m": -2.4,
+      "slope_deg": 14.9,
+      "connects": [
+        "P4",
+        "P1"
+      ],
+      "solid": true,
+      "note": "实心斜坡，坡下不可通行"
+    },
+    {
+      "id": "RP5",
+      "name": "台基西坡道",
+      "asset_id": "arch_bridge_ramp_short",
+      "start": [
+        -16,
+        1.8,
+        -13.5
+      ],
+      "end": [
+        -9,
+        1.2,
+        -13.5
+      ],
+      "width_m": 2.4,
+      "run_m": 7,
+      "rise_m": -0.6,
+      "slope_deg": 4.9,
+      "connects": [
+        "P2",
+        "P1"
+      ],
+      "solid": true,
+      "note": "实心缓坡，连接码头北延段与台基"
+    }
+  ],
+  "vertical_mobility": [
+    "地面 → 台基：RP1 台基南坡道（19.4°，4m 宽）",
+    "地面 → 西码头：RP2 南坡道（31°）或 RP3 东台阶（39.3°）",
+    "地面 → 栈桥桥面：ST1 内置楼梯（31°）",
+    "西码头 → 台基：RP5 台基西缓坡（4.9°）",
+    "栈桥桥面 → 台基：P4 东连接桥 + RP4 台基东坡道（14.9°）",
+    "台基 / 码头 / 栈桥 → 地面：直接跃下，无坠落伤害（最大落差 3.6m）"
+  ],
+  "routes": [
+    {
+      "id": "R1",
+      "name": "正面 · 停机坪主轴",
+      "type": "ground_main",
+      "length_m": 36,
+      "waypoints": [
+        [
+          0,
+          0,
+          19
+        ],
+        [
+          0,
+          0,
+          15.2
+        ],
+        [
+          0.5,
+          0,
+          9.5
+        ],
+        [
+          0,
+          0,
+          5.5
+        ],
+        [
+          -0.5,
+          0,
+          2.5
+        ],
+        [
+          0,
+          0,
+          -2
+        ],
+        [
+          0,
+          0,
+          -4.6
+        ],
+        [
+          0,
+          1.2,
+          -8
+        ],
+        [
+          2.4,
+          1.2,
+          -8.6
+        ],
+        [
+          4,
+          1.2,
+          -10.8
+        ],
+        [
+          4.5,
+          1.2,
+          -13.5
+        ]
+      ],
+      "risk": "敌方主攻轴线，正面火力与 Boss 登场通道",
+      "cover_density": "中（每 6m 内必有掩体）"
+    },
+    {
+      "id": "R2",
+      "name": "西翼 · 货运码头",
+      "type": "ground_flank",
+      "length_m": 62,
+      "waypoints": [
+        [
+          -23,
+          0,
+          16
+        ],
+        [
+          -21.5,
+          0,
+          13.4
+        ],
+        [
+          -16.5,
+          0,
+          13.3
+        ],
+        [
+          -13,
+          0,
+          13.3
+        ],
+        [
+          -16,
+          1.8,
+          13.3
+        ],
+        [
+          -17.8,
+          1.8,
+          9
+        ],
+        [
+          -17.8,
+          1.8,
+          -1.2
+        ],
+        [
+          -17.8,
+          1.8,
+          -8
+        ],
+        [
+          -17.5,
+          1.8,
+          -13.5
+        ],
+        [
+          -16,
+          1.8,
+          -13.5
+        ],
+        [
+          -9,
+          1.2,
+          -13.5
+        ],
+        [
+          -5.5,
+          1.2,
+          -13.5
+        ]
+      ],
+      "risk": "绕后包抄线，经码头高台与台基西缓坡切入引擎西侧",
+      "cover_density": "高"
+    },
+    {
+      "id": "R3",
+      "name": "东翼 · 检修栈桥",
+      "type": "elevated_flank",
+      "length_m": 60,
+      "waypoints": [
+        [
+          23,
+          0,
+          17
+        ],
+        [
+          22.2,
+          0,
+          17.5
+        ],
+        [
+          21,
+          0,
+          15
+        ],
+        [
+          21,
+          0,
+          14
+        ],
+        [
+          21,
+          3.6,
+          8
+        ],
+        [
+          19.5,
+          3.6,
+          2
+        ],
+        [
+          19.5,
+          3.6,
+          -6.5
+        ],
+        [
+          19,
+          3.6,
+          -10
+        ],
+        [
+          19,
+          3.6,
+          -13.5
+        ],
+        [
+          18,
+          3.6,
+          -13.5
+        ],
+        [
+          9,
+          1.2,
+          -13.5
+        ],
+        [
+          5.5,
+          1.2,
+          -13.5
+        ]
+      ],
+      "risk": "制高线：视野最好但桥面暴露，撤离路线单一",
+      "cover_density": "中"
+    },
+    {
+      "id": "R4",
+      "name": "环线 · 掩体机动环",
+      "type": "ring_maneuver",
+      "length_m": 58,
+      "closed": true,
+      "waypoints": [
+        [
+          -9.5,
+          0,
+          4
+        ],
+        [
+          -9.5,
+          0,
+          -7.4
+        ],
+        [
+          -4.8,
+          0,
+          -7.4
+        ],
+        [
+          -5,
+          0,
+          -3.6
+        ],
+        [
+          -2.6,
+          0,
+          -3.6
+        ],
+        [
+          2.6,
+          0,
+          -3.6
+        ],
+        [
+          8.6,
+          0,
+          -3.2
+        ],
+        [
+          9,
+          0,
+          5.5
+        ],
+        [
+          8.4,
+          0,
+          8
+        ],
+        [
+          8.4,
+          0,
+          11.9
+        ],
+        [
+          2.6,
+          0,
+          12.6
+        ],
+        [
+          -3.2,
+          0,
+          5
+        ]
+      ],
+      "risk": "近战周旋与风筝路线，被 Boss 钻地冲击波覆盖",
+      "cover_density": "高"
+    }
+  ],
+  "cover_clusters": [
+    {
+      "id": "K1",
+      "name": "南门入口防线",
+      "center": [
+        0,
+        0,
+        15.2
+      ],
+      "items": [
+        {
+          "asset_id": "prop_jersey_barrier",
+          "position": [
+            -3.5,
+            0,
+            15.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            3,
+            0.6
+          ],
+          "cover_type": "half_1.1m",
+          "height_m": 1.1,
+          "world_aabb_m": [
+            -5,
+            14.9,
+            -2,
+            15.5
+          ]
+        },
+        {
+          "asset_id": "prop_jersey_barrier",
+          "position": [
+            3.5,
+            0,
+            15.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            3,
+            0.6
+          ],
+          "cover_type": "half_1.1m",
+          "height_m": 1.1,
+          "world_aabb_m": [
+            2,
+            14.9,
+            5,
+            15.5
+          ]
+        },
+        {
+          "asset_id": "prop_hazard_beacon",
+          "position": [
+            6.6,
+            0,
+            16.4
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            0.45,
+            0.45
+          ],
+          "cover_type": "light_source",
+          "height_m": 0.7,
+          "world_aabb_m": [
+            6.38,
+            16.17,
+            6.82,
+            16.62
+          ]
+        },
+        {
+          "asset_id": "prop_micro_fasteners_pack",
+          "position": [
+            0,
+            0,
+            16.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            0.09,
+            0.09
+          ],
+          "cover_type": "micro_detail",
+          "height_m": 0.035,
+          "scatter_radius_m": 3.2,
+          "world_aabb_m": [
+            -0.04,
+            16.15,
+            0.04,
+            16.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "name": "西南 · 补给登陆艇",
+      "center": [
+        -8.5,
+        0,
+        9
+      ],
+      "items": [
+        {
+          "asset_id": "vehicle_supply_lander",
+          "position": [
+            -8.5,
+            0,
+            9
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            8.5,
+            6.5
+          ],
+          "cover_type": "full_4.2m",
+          "height_m": 4.2,
+          "world_aabb_m": [
+            -12.75,
+            5.75,
+            -4.25,
+            12.25
+          ]
+        },
+        {
+          "asset_id": "prop_crate_stack",
+          "position": [
+            -3,
+            0,
+            13.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            2.4
+          ],
+          "cover_type": "full_2.6m",
+          "height_m": 2.6,
+          "world_aabb_m": [
+            -4.2,
+            12,
+            -1.8,
+            14.4
+          ]
+        },
+        {
+          "asset_id": "prop_floodlight_mast",
+          "position": [
+            -15.2,
+            0,
+            17.6
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            1.4,
+            1.4
+          ],
+          "cover_type": "light_source",
+          "height_m": 7.5,
+          "world_aabb_m": [
+            -15.9,
+            16.9,
+            -14.5,
+            18.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "name": "中路 · 牵引车与弹药托盘",
+      "center": [
+        0,
+        0,
+        3
+      ],
+      "items": [
+        {
+          "asset_id": "prop_tow_tractor",
+          "position": [
+            3.5,
+            0,
+            2.6
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            3.2,
+            2
+          ],
+          "cover_type": "full_2.0m",
+          "height_m": 2,
+          "world_aabb_m": [
+            1.9,
+            1.6,
+            5.1,
+            3.6
+          ]
+        },
+        {
+          "asset_id": "prop_ammo_pallet",
+          "position": [
+            -4.5,
+            0,
+            2.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2,
+            1.2
+          ],
+          "cover_type": "half_1.1m",
+          "height_m": 1.1,
+          "world_aabb_m": [
+            -5.5,
+            1.6,
+            -3.5,
+            2.8
+          ]
+        },
+        {
+          "asset_id": "prop_cable_drum",
+          "position": [
+            -1.5,
+            0,
+            9.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            1.6,
+            1.1
+          ],
+          "cover_type": "half_1.6m",
+          "height_m": 1.6,
+          "world_aabb_m": [
+            -2.3,
+            8.95,
+            -0.7,
+            10.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "name": "东南 · 冷却罐组",
+      "center": [
+        9,
+        0,
+        9.5
+      ],
+      "items": [
+        {
+          "asset_id": "prop_coolant_tank_horizontal",
+          "position": [
+            5.5,
+            0,
+            9.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            4.2,
+            1.8
+          ],
+          "cover_type": "full_2.2m",
+          "height_m": 2.2,
+          "world_aabb_m": [
+            3.4,
+            8.6,
+            7.6,
+            10.4
+          ]
+        },
+        {
+          "asset_id": "prop_pump_skid",
+          "position": [
+            12.5,
+            0,
+            9.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            1.6
+          ],
+          "cover_type": "half_1.8m",
+          "height_m": 1.8,
+          "world_aabb_m": [
+            11.3,
+            8.7,
+            13.7,
+            10.3
+          ]
+        },
+        {
+          "asset_id": "prop_coolant_pipe_run",
+          "position": [
+            9.4,
+            0,
+            9.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            0.5,
+            4
+          ],
+          "cover_type": "low_obstacle_0.5m",
+          "height_m": 0.5,
+          "world_aabb_m": [
+            9.15,
+            7.5,
+            9.65,
+            11.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K5",
+      "name": "西侧 · 集装箱堆",
+      "center": [
+        -10,
+        0,
+        -1
+      ],
+      "items": [
+        {
+          "asset_id": "prop_container_20ft",
+          "position": [
+            -13,
+            0,
+            -4
+          ],
+          "rotation_y": 90,
+          "footprint_m": [
+            6.06,
+            2.44
+          ],
+          "cover_type": "full_2.59m",
+          "height_m": 2.59,
+          "world_aabb_m": [
+            -14.22,
+            -7.03,
+            -11.78,
+            -0.97
+          ]
+        },
+        {
+          "asset_id": "prop_crate_stack",
+          "position": [
+            -12.5,
+            0,
+            2.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            2.4
+          ],
+          "cover_type": "full_2.6m",
+          "height_m": 2.6,
+          "world_aabb_m": [
+            -13.7,
+            1.3,
+            -11.3,
+            3.7
+          ]
+        },
+        {
+          "asset_id": "prop_crate_stack",
+          "position": [
+            -6.8,
+            0,
+            -5.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            2.4
+          ],
+          "cover_type": "full_2.6m",
+          "height_m": 2.6,
+          "world_aabb_m": [
+            -8,
+            -6.4,
+            -5.6,
+            -4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K6",
+      "name": "东北 · 发电机组",
+      "center": [
+        9,
+        0,
+        -3
+      ],
+      "items": [
+        {
+          "asset_id": "prop_generator_skid",
+          "position": [
+            6.5,
+            0,
+            -5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            3,
+            2
+          ],
+          "cover_type": "full_2.4m",
+          "height_m": 2.4,
+          "world_aabb_m": [
+            5,
+            -6,
+            8,
+            -4
+          ]
+        },
+        {
+          "asset_id": "prop_fuel_bowser",
+          "position": [
+            11.5,
+            0,
+            2
+          ],
+          "rotation_y": 90,
+          "footprint_m": [
+            4.5,
+            2
+          ],
+          "cover_type": "full_2.2m",
+          "height_m": 2.2,
+          "world_aabb_m": [
+            10.5,
+            -0.25,
+            12.5,
+            4.25
+          ]
+        },
+        {
+          "asset_id": "prop_jersey_barrier",
+          "position": [
+            12.5,
+            0,
+            -5.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            3,
+            0.6
+          ],
+          "cover_type": "half_1.1m",
+          "height_m": 1.1,
+          "world_aabb_m": [
+            11,
+            -5.8,
+            14,
+            -5.2
+          ]
+        },
+        {
+          "asset_id": "prop_floodlight_mast",
+          "position": [
+            14.6,
+            0,
+            -7
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            1.4,
+            1.4
+          ],
+          "cover_type": "light_source",
+          "height_m": 7.5,
+          "world_aabb_m": [
+            13.9,
+            -7.7,
+            15.3,
+            -6.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K7",
+      "name": "发动机坡脚",
+      "center": [
+        0,
+        0,
+        -6.2
+      ],
+      "items": [
+        {
+          "asset_id": "prop_ammo_pallet",
+          "position": [
+            -3.4,
+            0,
+            -6.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2,
+            1.2
+          ],
+          "cover_type": "half_1.1m",
+          "height_m": 1.1,
+          "world_aabb_m": [
+            -4.4,
+            -6.8,
+            -2.4,
+            -5.6
+          ]
+        },
+        {
+          "asset_id": "prop_ammo_pallet",
+          "position": [
+            3.6,
+            0,
+            -6.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2,
+            1.2
+          ],
+          "cover_type": "half_1.1m",
+          "height_m": 1.1,
+          "world_aabb_m": [
+            2.6,
+            -6.8,
+            4.6,
+            -5.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K8",
+      "name": "西北 · 冷却泵站",
+      "center": [
+        -14,
+        0,
+        -13
+      ],
+      "items": [
+        {
+          "asset_id": "prop_pump_skid",
+          "position": [
+            -13,
+            0,
+            -10.5
+          ],
+          "rotation_y": 90,
+          "footprint_m": [
+            2.4,
+            1.6
+          ],
+          "cover_type": "half_1.8m",
+          "height_m": 1.8,
+          "world_aabb_m": [
+            -13.8,
+            -11.7,
+            -12.2,
+            -9.3
+          ]
+        },
+        {
+          "asset_id": "prop_container_20ft",
+          "position": [
+            -18.5,
+            0,
+            -16.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            6.06,
+            2.44
+          ],
+          "cover_type": "full_2.59m",
+          "height_m": 2.59,
+          "world_aabb_m": [
+            -21.53,
+            -17.72,
+            -15.47,
+            -15.28
+          ]
+        },
+        {
+          "asset_id": "prop_coolant_pipe_run",
+          "position": [
+            -10,
+            0,
+            -17
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            0.5,
+            4
+          ],
+          "cover_type": "low_obstacle_0.5m",
+          "height_m": 0.5,
+          "world_aabb_m": [
+            -10.25,
+            -19,
+            -9.75,
+            -15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K9",
+      "name": "东北 · 储罐区",
+      "center": [
+        14,
+        0,
+        -14
+      ],
+      "items": [
+        {
+          "asset_id": "prop_fuel_tank_vertical",
+          "position": [
+            12.5,
+            0,
+            -17.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            3.2,
+            3.2
+          ],
+          "cover_type": "full_4.5m",
+          "height_m": 4.5,
+          "world_aabb_m": [
+            10.9,
+            -18.8,
+            14.1,
+            -15.6
+          ]
+        },
+        {
+          "asset_id": "prop_crate_stack",
+          "position": [
+            13.5,
+            0,
+            -9
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            2.4
+          ],
+          "cover_type": "full_2.6m",
+          "height_m": 2.6,
+          "world_aabb_m": [
+            12.3,
+            -10.2,
+            14.7,
+            -7.8
+          ]
+        },
+        {
+          "asset_id": "prop_container_20ft",
+          "position": [
+            19,
+            0,
+            -17
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            6.06,
+            2.44
+          ],
+          "cover_type": "full_2.59m",
+          "height_m": 2.59,
+          "world_aabb_m": [
+            15.97,
+            -18.22,
+            22.03,
+            -15.78
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K10",
+      "name": "西南门",
+      "center": [
+        -17,
+        0,
+        16
+      ],
+      "items": [
+        {
+          "asset_id": "prop_fuel_tank_vertical",
+          "position": [
+            -18.2,
+            0,
+            17.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            3.2,
+            3.2
+          ],
+          "cover_type": "full_4.5m",
+          "height_m": 4.5,
+          "world_aabb_m": [
+            -19.8,
+            15.6,
+            -16.6,
+            18.8
+          ]
+        },
+        {
+          "asset_id": "prop_jersey_barrier",
+          "position": [
+            -11,
+            0,
+            15.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            3,
+            0.6
+          ],
+          "cover_type": "half_1.1m",
+          "height_m": 1.1,
+          "world_aabb_m": [
+            -12.5,
+            15.2,
+            -9.5,
+            15.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K11",
+      "name": "东南门",
+      "center": [
+        16,
+        0,
+        16
+      ],
+      "items": [
+        {
+          "asset_id": "prop_jersey_barrier",
+          "position": [
+            17,
+            0,
+            17
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            3,
+            0.6
+          ],
+          "cover_type": "half_1.1m",
+          "height_m": 1.1,
+          "world_aabb_m": [
+            15.5,
+            16.7,
+            18.5,
+            17.3
+          ]
+        },
+        {
+          "asset_id": "prop_crate_stack",
+          "position": [
+            10,
+            0,
+            15.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            2.4
+          ],
+          "cover_type": "full_2.6m",
+          "height_m": 2.6,
+          "world_aabb_m": [
+            8.8,
+            14.3,
+            11.2,
+            16.7
+          ]
+        },
+        {
+          "asset_id": "prop_crate_stack",
+          "position": [
+            17.5,
+            0,
+            15.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            2.4
+          ],
+          "cover_type": "full_2.6m",
+          "height_m": 2.6,
+          "world_aabb_m": [
+            16.3,
+            14,
+            18.7,
+            16.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K12",
+      "name": "栈桥下方（遮蔽区）",
+      "center": [
+        19,
+        0,
+        2
+      ],
+      "items": [
+        {
+          "asset_id": "prop_crate_stack",
+          "position": [
+            19,
+            0,
+            0
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            2.4
+          ],
+          "cover_type": "full_2.6m",
+          "height_m": 2.6,
+          "world_aabb_m": [
+            17.8,
+            -1.2,
+            20.2,
+            1.2
+          ]
+        },
+        {
+          "asset_id": "prop_equipment_rack",
+          "position": [
+            18,
+            0,
+            -6
+          ],
+          "rotation_y": 90,
+          "footprint_m": [
+            1,
+            2.4
+          ],
+          "cover_type": "full_2.2m",
+          "height_m": 2.2,
+          "world_aabb_m": [
+            16.8,
+            -6.5,
+            19.2,
+            -5.5
+          ]
+        },
+        {
+          "asset_id": "prop_coolant_pipe_run",
+          "position": [
+            20.8,
+            0,
+            -2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            0.5,
+            4
+          ],
+          "cover_type": "low_obstacle_0.5m",
+          "height_m": 0.5,
+          "world_aabb_m": [
+            20.55,
+            -4,
+            21.05,
+            0
+          ]
+        },
+        {
+          "asset_id": "prop_pump_skid",
+          "position": [
+            18.5,
+            0,
+            8
+          ],
+          "rotation_y": 90,
+          "footprint_m": [
+            2.4,
+            1.6
+          ],
+          "cover_type": "half_1.8m",
+          "height_m": 1.8,
+          "world_aabb_m": [
+            17.7,
+            6.8,
+            19.3,
+            9.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K13",
+      "name": "西码头顶面",
+      "center": [
+        -19.5,
+        1.8,
+        -1
+      ],
+      "items": [
+        {
+          "asset_id": "prop_container_20ft",
+          "position": [
+            -21,
+            1.8,
+            3
+          ],
+          "rotation_y": 90,
+          "footprint_m": [
+            6.06,
+            2.44
+          ],
+          "cover_type": "full_2.59m",
+          "height_m": 2.59,
+          "world_aabb_m": [
+            -22.22,
+            -0.03,
+            -19.78,
+            6.03
+          ]
+        },
+        {
+          "asset_id": "prop_crate_stack",
+          "position": [
+            -21,
+            1.8,
+            -3.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            2.4
+          ],
+          "cover_type": "full_2.6m",
+          "height_m": 2.6,
+          "world_aabb_m": [
+            -22.2,
+            -4.7,
+            -19.8,
+            -2.3
+          ]
+        },
+        {
+          "asset_id": "prop_jersey_barrier",
+          "position": [
+            -19.5,
+            1.8,
+            7.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            3,
+            0.6
+          ],
+          "cover_type": "half_1.1m",
+          "height_m": 1.1,
+          "world_aabb_m": [
+            -21,
+            6.9,
+            -18,
+            7.5
+          ]
+        },
+        {
+          "asset_id": "prop_crate_stack",
+          "position": [
+            -21.3,
+            1.8,
+            10.2
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            2.4
+          ],
+          "cover_type": "full_2.6m",
+          "height_m": 2.6,
+          "world_aabb_m": [
+            -22.5,
+            9,
+            -20.1,
+            11.4
+          ]
+        },
+        {
+          "asset_id": "prop_crate_stack",
+          "position": [
+            -21.5,
+            1.8,
+            -12.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            2.4
+          ],
+          "cover_type": "full_2.6m",
+          "height_m": 2.6,
+          "world_aabb_m": [
+            -22.7,
+            -13.7,
+            -20.3,
+            -11.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K14",
+      "name": "东栈桥桥面",
+      "center": [
+        19,
+        3.6,
+        2
+      ],
+      "items": [
+        {
+          "asset_id": "prop_equipment_rack",
+          "position": [
+            17.2,
+            3.6,
+            4
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            1,
+            2.4
+          ],
+          "cover_type": "full_2.2m",
+          "height_m": 2.2,
+          "world_aabb_m": [
+            16.7,
+            2.8,
+            17.7,
+            5.2
+          ]
+        },
+        {
+          "asset_id": "prop_ammo_pallet",
+          "position": [
+            21,
+            3.6,
+            -4
+          ],
+          "rotation_y": 90,
+          "footprint_m": [
+            2,
+            1.2
+          ],
+          "cover_type": "half_1.1m",
+          "height_m": 1.1,
+          "world_aabb_m": [
+            20.4,
+            -5,
+            21.6,
+            -3
+          ]
+        },
+        {
+          "asset_id": "prop_ammo_pallet",
+          "position": [
+            17.2,
+            3.6,
+            -7.5
+          ],
+          "rotation_y": 90,
+          "footprint_m": [
+            2,
+            1.2
+          ],
+          "cover_type": "half_1.1m",
+          "height_m": 1.1,
+          "world_aabb_m": [
+            16.6,
+            -8.5,
+            17.8,
+            -6.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K15",
+      "name": "发动机台基顶面",
+      "center": [
+        0,
+        1.2,
+        -13
+      ],
+      "items": [
+        {
+          "asset_id": "prop_engine_control_console",
+          "position": [
+            0,
+            1.2,
+            -9.6
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            2.4,
+            0.8
+          ],
+          "cover_type": "half_1.2m",
+          "height_m": 1.2,
+          "world_aabb_m": [
+            -1.2,
+            -10,
+            1.2,
+            -9.2
+          ]
+        },
+        {
+          "asset_id": "prop_coolant_pylon",
+          "position": [
+            5.2,
+            1.2,
+            -9.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            1,
+            1
+          ],
+          "cover_type": "full_2.4m",
+          "height_m": 2.4,
+          "world_aabb_m": [
+            4.7,
+            -10,
+            5.7,
+            -9
+          ]
+        },
+        {
+          "asset_id": "prop_coolant_pylon",
+          "position": [
+            -5.2,
+            1.2,
+            -9.5
+          ],
+          "rotation_y": 0,
+          "footprint_m": [
+            1,
+            1
+          ],
+          "cover_type": "full_2.4m",
+          "height_m": 2.4,
+          "world_aabb_m": [
+            -5.7,
+            -10,
+            -4.7,
+            -9
+          ]
+        }
+      ]
+    }
+  ],
+  "enemy_entries": [
+    {
+      "id": "E_south",
+      "name": "南侧突破门洞",
+      "position": [
+        0,
+        0,
+        19
+      ],
+      "width_m": 7,
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "role": "主攻入口；Boss 登场时两片门扇被击毁，净宽扩至 13m"
+    },
+    {
+      "id": "E_west",
+      "name": "西南侧门",
+      "position": [
+        -23.5,
+        0,
+        16
+      ],
+      "width_m": 4,
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "role": "侧翼入口（地面）"
+    },
+    {
+      "id": "E_east",
+      "name": "东南侧门",
+      "position": [
+        23.5,
+        0,
+        17
+      ],
+      "width_m": 4,
+      "direction": [
+        -1,
+        0,
+        0
+      ],
+      "role": "侧翼入口（地面）"
+    },
+    {
+      "id": "E_air_s",
+      "name": "南侧空域",
+      "position": [
+        0,
+        7.5,
+        22
+      ],
+      "role": "测绘无人机越墙航线"
+    },
+    {
+      "id": "E_air_w",
+      "name": "西侧空域",
+      "position": [
+        -26,
+        7.5,
+        0
+      ],
+      "role": "测绘无人机越墙航线"
+    },
+    {
+      "id": "E_air_e",
+      "name": "东侧空域",
+      "position": [
+        26,
+        7.5,
+        0
+      ],
+      "role": "测绘无人机越墙航线"
+    }
+  ],
+  "destructibles": [
+    {
+      "id": "gate_leaf_w",
+      "note": "Boss 登场时击毁，碎裂为 IMP02 金属碎片"
+    },
+    {
+      "id": "gate_leaf_e",
+      "note": "同上"
+    }
+  ],
+  "player_spawn": {
+    "position": [
+      0,
+      1.2,
+      -8.8
+    ],
+    "yaw_deg": 180,
+    "facing": "+Z（面向南侧突破门洞）",
+    "note": "出生在台基南缘控制台前，背靠发动机"
+  },
+  "engine": {
+    "id": "hero_orbital_engine_core",
+    "position": [
+      0,
+      1.2,
+      -14
+    ],
+    "charge_range_pct": [
+      0,
+      100
+    ],
+    "integrity_hp": 1000,
+    "charge_rate_pct_per_s": 0.32,
+    "wave_clear_surge_pct": 8,
+    "note": "充能约 310s 充满（每清一波额外 +8%）；完整度 < 50% 时充能速度减半，归零即失败"
+  },
+  "wetMap": {
+    "moisture": 0.18,
+    "coverage": 0.34,
+    "roughness": 0.12,
+    "policy": "异星干燥地表：仅冷却液泄漏与冷凝水形成镜面水洼，其余为薄尘微反射；严禁整片地面做成镜面",
+    "puddles": [
+      {
+        "id": "puddle_plinth_e",
+        "center": [
+          5.6,
+          -6.6
+        ],
+        "radius_m": 2.2,
+        "tint": "#7fe9ff",
+        "note": "台基东侧冷却液泄漏"
+      },
+      {
+        "id": "puddle_plinth_w",
+        "center": [
+          -6.2,
+          -6.9
+        ],
+        "radius_m": 1.8,
+        "tint": "#7fe9ff",
+        "note": "台基西侧冷凝水"
+      },
+      {
+        "id": "puddle_pump_se",
+        "center": [
+          11.6,
+          11.6
+        ],
+        "radius_m": 1.6,
+        "tint": "#7fe9ff",
+        "note": "东南泵组泄漏"
+      },
+      {
+        "id": "puddle_gallery",
+        "center": [
+          18.9,
+          4.6
+        ],
+        "radius_m": 1.4,
+        "tint": "#9fd8e6",
+        "note": "栈桥下方积水"
+      },
+      {
+        "id": "puddle_nw_yard",
+        "center": [
+          -13.4,
+          -8.4
+        ],
+        "radius_m": 1.5,
+        "tint": "#7fe9ff",
+        "note": "西北泵站泄漏"
+      }
+    ]
+  },
+  "localProbe": {
+    "note": "最多 3 个反射分区；分区外统一使用全局 HDR 天穹探针",
+    "zones": [
+      {
+        "id": "probe_open_pad",
+        "type": "exterior",
+        "box": {
+          "min": [
+            -16,
+            0,
+            -8
+          ],
+          "max": [
+            16,
+            9,
+            19
+          ]
+        },
+        "env": "sky_dome_pmrem",
+        "note": "中央停机坪露天甲板"
+      },
+      {
+        "id": "probe_engine_plinth",
+        "type": "semi_exterior",
+        "box": {
+          "min": [
+            -9,
+            1.2,
+            -19
+          ],
+          "max": [
+            9,
+            10.6,
+            -8
+          ]
+        },
+        "env": "engine_local_pmrem",
+        "note": "约束环下方的台基，受等离子辉光主导"
+      },
+      {
+        "id": "probe_gallery_shelter",
+        "type": "covered",
+        "box": {
+          "min": [
+            16,
+            0,
+            -10
+          ],
+          "max": [
+            22,
+            7.2,
+            14
+          ]
+        },
+        "env": "shelter_local_pmrem",
+        "note": "东栈桥桥下遮蔽区与桥面顶棚下"
+      }
+    ]
+  },
+  "occluders": [
+    {
+      "id": "wall_north",
+      "kind": "perimeter_wall",
+      "min": [
+        -24,
+        0,
+        -20
+      ],
+      "max": [
+        24,
+        5,
+        -19
+      ]
+    },
+    {
+      "id": "wall_south_w",
+      "kind": "perimeter_wall",
+      "min": [
+        -24,
+        0,
+        19
+      ],
+      "max": [
+        -8,
+        5,
+        20
+      ]
+    },
+    {
+      "id": "wall_south_e",
+      "kind": "perimeter_wall",
+      "min": [
+        8,
+        0,
+        19
+      ],
+      "max": [
+        24,
+        5,
+        20
+      ]
+    },
+    {
+      "id": "gate_pylon_w",
+      "kind": "gate_frame",
+      "min": [
+        -8,
+        0,
+        18.6
+      ],
+      "max": [
+        -6.5,
+        6.5,
+        20
+      ]
+    },
+    {
+      "id": "gate_pylon_e",
+      "kind": "gate_frame",
+      "min": [
+        6.5,
+        0,
+        18.6
+      ],
+      "max": [
+        8,
+        6.5,
+        20
+      ]
+    },
+    {
+      "id": "gate_leaf_w",
+      "kind": "gate_leaf_destructible",
+      "min": [
+        -6.5,
+        0,
+        19
+      ],
+      "max": [
+        -3.5,
+        4.2,
+        19.6
+      ],
+      "destructible": true
+    },
+    {
+      "id": "gate_leaf_e",
+      "kind": "gate_leaf_destructible",
+      "min": [
+        3.5,
+        0,
+        19.2
+      ],
+      "max": [
+        6.5,
+        3,
+        19.8
+      ],
+      "destructible": true
+    },
+    {
+      "id": "wall_west_n",
+      "kind": "perimeter_wall",
+      "min": [
+        -24,
+        0,
+        -20
+      ],
+      "max": [
+        -23,
+        5,
+        14
+      ]
+    },
+    {
+      "id": "wall_west_s",
+      "kind": "perimeter_wall",
+      "min": [
+        -24,
+        0,
+        18
+      ],
+      "max": [
+        -23,
+        5,
+        20
+      ]
+    },
+    {
+      "id": "wall_east_n",
+      "kind": "perimeter_wall",
+      "min": [
+        23,
+        0,
+        -20
+      ],
+      "max": [
+        24,
+        5,
+        15
+      ]
+    },
+    {
+      "id": "wall_east_s",
+      "kind": "perimeter_wall",
+      "min": [
+        23,
+        0,
+        19
+      ],
+      "max": [
+        24,
+        5,
+        20
+      ]
+    },
+    {
+      "id": "plinth",
+      "kind": "platform_solid",
+      "min": [
+        -9,
+        0,
+        -19
+      ],
+      "max": [
+        9,
+        1.2,
+        -8
+      ]
+    },
+    {
+      "id": "dock",
+      "kind": "platform_solid",
+      "min": [
+        -23,
+        0,
+        -14.7
+      ],
+      "max": [
+        -16,
+        1.8,
+        12
+      ]
+    },
+    {
+      "id": "engine_core",
+      "kind": "landmark_solid",
+      "min": [
+        -3.4,
+        1.2,
+        -17.4
+      ],
+      "max": [
+        3.4,
+        23.2,
+        -10.6
+      ]
+    },
+    {
+      "id": "engine_pylon_nw",
+      "kind": "landmark_solid",
+      "min": [
+        -6.95,
+        1.2,
+        -17.45
+      ],
+      "max": [
+        -6.05,
+        10.5,
+        -16.55
+      ]
+    },
+    {
+      "id": "engine_pylon_ne",
+      "kind": "landmark_solid",
+      "min": [
+        6.05,
+        1.2,
+        -17.45
+      ],
+      "max": [
+        6.95,
+        10.5,
+        -16.55
+      ]
+    },
+    {
+      "id": "engine_pylon_sw",
+      "kind": "landmark_solid",
+      "min": [
+        -6.95,
+        1.2,
+        -11.45
+      ],
+      "max": [
+        -6.05,
+        10.5,
+        -10.55
+      ]
+    },
+    {
+      "id": "engine_pylon_se",
+      "kind": "landmark_solid",
+      "min": [
+        6.05,
+        1.2,
+        -11.45
+      ],
+      "max": [
+        6.95,
+        10.5,
+        -10.55
+      ]
+    },
+    {
+      "id": "vehicle_supply_lander",
+      "kind": "vehicle_solid",
+      "min": [
+        -12.75,
+        0,
+        5.75
+      ],
+      "max": [
+        -4.25,
+        4.2,
+        12.25
+      ]
+    },
+    {
+      "id": "gallery_stair",
+      "kind": "stair_wedge",
+      "min": [
+        20.2,
+        0,
+        8
+      ],
+      "max": [
+        21.8,
+        3.6,
+        14
+      ]
+    },
+    {
+      "id": "ramp_west_plinth",
+      "kind": "ramp_solid",
+      "min": [
+        -16,
+        0,
+        -14.7
+      ],
+      "max": [
+        -9,
+        1.2,
+        -12.3
+      ]
+    },
+    {
+      "id": "ramp_east_plinth",
+      "kind": "ramp_solid",
+      "min": [
+        9,
+        0,
+        -14.7
+      ],
+      "max": [
+        18,
+        3.6,
+        -12.3
+      ]
+    },
+    {
+      "id": "gallery_deck_main",
+      "kind": "platform_deck_elevated",
+      "min": [
+        16,
+        3.3,
+        -10
+      ],
+      "max": [
+        22,
+        3.6,
+        8
+      ],
+      "blocks_ground": false
+    },
+    {
+      "id": "gallery_deck_sw",
+      "kind": "platform_deck_elevated",
+      "min": [
+        16,
+        3.3,
+        8
+      ],
+      "max": [
+        20.2,
+        3.6,
+        14
+      ],
+      "blocks_ground": false
+    },
+    {
+      "id": "gallery_deck_se",
+      "kind": "platform_deck_elevated",
+      "min": [
+        21.8,
+        3.3,
+        8
+      ],
+      "max": [
+        22,
+        3.6,
+        14
+      ],
+      "blocks_ground": false
+    },
+    {
+      "id": "gallery_canopy",
+      "kind": "canopy_elevated",
+      "min": [
+        15.6,
+        7.2,
+        -10.4
+      ],
+      "max": [
+        22.4,
+        7.6,
+        14.4
+      ],
+      "blocks_ground": false
+    },
+    {
+      "id": "bridge_east_deck",
+      "kind": "platform_deck_elevated",
+      "min": [
+        18,
+        3.3,
+        -14.5
+      ],
+      "max": [
+        20,
+        3.6,
+        -10
+      ],
+      "blocks_ground": false
+    },
+    {
+      "id": "gallery_col_w_-9.7",
+      "kind": "column",
+      "min": [
+        16.1,
+        0,
+        -10
+      ],
+      "max": [
+        16.7,
+        7.2,
+        -9.4
+      ]
+    },
+    {
+      "id": "gallery_col_e_-9.7",
+      "kind": "column",
+      "min": [
+        21.3,
+        0,
+        -10
+      ],
+      "max": [
+        21.9,
+        7.2,
+        -9.4
+      ]
+    },
+    {
+      "id": "gallery_col_w_-3.7",
+      "kind": "column",
+      "min": [
+        16.1,
+        0,
+        -4
+      ],
+      "max": [
+        16.7,
+        7.2,
+        -3.4
+      ]
+    },
+    {
+      "id": "gallery_col_e_-3.7",
+      "kind": "column",
+      "min": [
+        21.3,
+        0,
+        -4
+      ],
+      "max": [
+        21.9,
+        7.2,
+        -3.4
+      ]
+    },
+    {
+      "id": "gallery_col_w_2.3",
+      "kind": "column",
+      "min": [
+        16.1,
+        0,
+        2
+      ],
+      "max": [
+        16.7,
+        7.2,
+        2.6
+      ]
+    },
+    {
+      "id": "gallery_col_e_2.3",
+      "kind": "column",
+      "min": [
+        21.3,
+        0,
+        2
+      ],
+      "max": [
+        21.9,
+        7.2,
+        2.6
+      ]
+    },
+    {
+      "id": "gallery_col_w_8.3",
+      "kind": "column",
+      "min": [
+        16.1,
+        0,
+        8
+      ],
+      "max": [
+        16.7,
+        7.2,
+        8.6
+      ]
+    },
+    {
+      "id": "gallery_col_e_8.3",
+      "kind": "column",
+      "min": [
+        21.3,
+        0,
+        8
+      ],
+      "max": [
+        21.9,
+        7.2,
+        8.6
+      ]
+    },
+    {
+      "id": "gallery_col_w_13.7",
+      "kind": "column",
+      "min": [
+        16.1,
+        0,
+        13.4
+      ],
+      "max": [
+        16.7,
+        7.2,
+        14
+      ]
+    },
+    {
+      "id": "gallery_col_e_13.7",
+      "kind": "column",
+      "min": [
+        21.3,
+        0,
+        13.4
+      ],
+      "max": [
+        21.9,
+        7.2,
+        14
+      ]
+    }
+  ],
+  "collision_plan": {
+    "asset_id": "collision_arena",
+    "note": "S03 按本布局生成 collision.glb：全部 occluders 实心盒 + cover_clusters 道具盒 + ramps 坡道/楼梯楔形 + 楼梯井开洞；门扇按 destructibles 拆分独立节点",
+    "walkable_deck_heights_m": [
+      0,
+      1.2,
+      1.8,
+      3.6
+    ],
+    "required_invariants": [
+      "bounds = [-24,-20,24,20]",
+      "floor = 0",
+      "平台甲板高度 1.2 / 1.8 / 3.6m",
+      "楼梯井开洞 x[20.2,21.8] × z[8,14]",
+      "南门洞净宽 7m（Boss 登场后 13m）"
+    ]
+  },
+  "cover_footprint_convention": "footprint_m = 资产本地占位 [宽X, 深Z]（rotation_y=0 时与世界轴对齐）；world_aabb_m = 旋转后的世界轴对齐外包络 [minX, minZ, maxX, maxZ]（已含 rotation_y）"
+}
