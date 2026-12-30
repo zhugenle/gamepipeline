@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>隔离环七号 // ISO-RING 07</title>
+  <script>
+    window.__FPS_ASSET_BASE__ = '.';
+  </script>
+  <script type="importmap">
+{
+  "imports": {
+    "three": "../../../vendor/three/build/three.module.js",
+    "three/addons/": "../../../vendor/three/examples/jsm/",
+    "three/examples/jsm/": "../../../vendor/three/examples/jsm/",
+    "postprocessing": "../../../vendor/postprocessing/build/index.js",
+    "n8ao": "../../../vendor/n8ao/dist/N8AO.js"
+  }
+}
+</script>
+  <!-- Offline bundled UI fonts (fetched by fetch-ui-font.mjs, never a runtime CDN) -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./workspace/src/ui/assets/fonts/barlow_condensed_09.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./workspace/src/ui/assets/fonts/barlow_condensed_06.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./workspace/src/ui/assets/fonts/barlow_09.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./workspace/src/ui/assets/fonts/barlow_06.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./workspace/src/ui/assets/fonts/jetbrains_mono_06.woff2" />
+  <link rel="stylesheet" href="./workspace/src/ui/assets/fonts.css" />
+  <link rel="stylesheet" href="./workspace/src/ui/ui.css" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090c10;
+      user-select: none;
+    }
+    #stage, #combat-screen-fx, #ui-root {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #stage { z-index: 1; display: block; }
+    #combat-screen-fx { z-index: 2; pointer-events: none; }
+    #ui-root { z-index: 3; pointer-events: none; }
+    #ui-root > * { pointer-events: none; }
+
+    /* ================================================================
+     * 3A Loading Screen Contract: 100% opaque boot splash from frame 0.
+     * Zero empty 3D sky / horizon bleed-through, zero flash of unstyled UI.
+     * ================================================================ */
+    #fps-boot-splash {
+      --boot-amber: #FFB23A;
+      --boot-cyan: #39E6D8;
+      --boot-text: #F2F5F7;
+      --boot-muted: #8E9AA6;
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      padding: 54px 72px 46px;
+      color: var(--boot-text);
+      font-family: 'Barlow', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Segoe UI', sans-serif;
+      background:
+        repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+        radial-gradient(ellipse 58% 62% at 74% 34%, rgba(57, 230, 216, 0.16) 0%, rgba(57, 230, 216, 0) 62%),
+        radial-gradient(ellipse 46% 40% at 20% 88%, rgba(255, 178, 58, 0.12) 0%, rgba(255, 178, 58, 0) 64%),
+        linear-gradient(160deg, #0b1016 0%, #080b10 46%, #05070a 100%),
+        #070a0e;
+      transition: opacity 0.35s ease;
+    }
+    #fps-boot-splash.is-hidden { opacity: 0; pointer-events: none; }
+
+    .boot-frame { position: absolute; inset: 22px; pointer-events: none; }
+    .boot-frame i {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border: 2px solid rgba(216, 222, 228, 0.4);
+    }
+    .boot-frame i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+    .boot-frame i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+    .boot-frame i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+    .boot-frame i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+
+    .boot-top { display: flex; align-items: center; justify-content: space-between; }
+    .boot-kicker {
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 12px;
+      letter-spacing: 0.34em;
+      color: var(--boot-amber);
+    }
+    .boot-kicker-r {
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      color: var(--boot-muted);
+    }
+
+    .boot-mid { max-width: 1080px; }
+    .boot-title {
+      margin: 0;
+      font-family: 'Barlow Condensed', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: 0.04em;
+    }
+    .boot-title .boot-sep { color: var(--boot-amber); font-weight: 500; margin: 0 18px; }
+    .boot-sub {
+      margin-top: 12px;
+      font-family: 'Barlow Condensed', 'Microsoft YaHei', sans-serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      color: var(--boot-muted);
+    }
+    .boot-rule {
+      margin-top: 26px;
+      width: 320px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--boot-amber) 0%, rgba(255, 178, 58, 0) 100%);
+    }
+    .boot-dossier-label {
+      margin-top: 26px;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      color: var(--boot-cyan);
+    }
+    .boot-dossier {
+      margin: 10px 0 0;
+      max-width: 900px;
+      font-size: 17px;
+      line-height: 1.78;
+      letter-spacing: 0.02em;
+      color: rgba(242, 245, 247, 0.88);
+    }
+
+    .boot-bottom { }
+    .boot-progress-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .boot-stage {
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      color: var(--boot-muted);
+    }
+    .boot-pct {
+      font-family: 'Barlow Condensed', 'Microsoft YaHei', sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--boot-amber);
+    }
+    .boot-track {
+      position: relative;
+      height: 4px;
+      background: rgba(216, 222, 228, 0.16);
+      overflow: hidden;
+    }
+    .boot-bar {
+      height: 100%;
+      width: 6%;
+      background: linear-gradient(90deg, #FFB23A, #FFE1A8);
+      transition: width 0.25s ease;
+    }
+    .boot-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+    .boot-ticks i { width: 1px; height: 6px; background: rgba(216, 222, 228, 0.26); }
+    .boot-ticks i.is-major { height: 10px; background: rgba(255, 178, 58, 0.6); }
+    .boot-foot {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: rgba(142, 154, 166, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="3D FPS viewport"></canvas>
+  <canvas id="combat-screen-fx" aria-hidden="true"></canvas>
+  <div id="ui-root"></div>
+
+  <div id="fps-boot-splash" role="status" aria-live="polite">
+    <div class="boot-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+    <div class="boot-top">
+      <div class="boot-kicker">ISO-RING 07 // BOOT SEQUENCE</div>
+      <div class="boot-kicker-r">RINGWARDEN-7 · COLD WAKE</div>
+    </div>
+
+    <div class="boot-mid">
+      <h1 class="boot-title">隔离环七号<span class="boot-sep">//</span>ISO-RING 07</h1>
+      <div class="boot-sub">DAY 1095 // CONTAINMENT BREACH</div>
+      <div class="boot-rule"></div>
+      <div class="boot-dossier-label">FIELD DOSSIER // 战地档案</div>
+      <p class="boot-dossier">远岸号 · 隔离环 7 号舱 · 失联第 1095 天。培养主塔样本泄漏，三处气闸已被寄生巢核封死，41 名船员仍在休眠。舱务中控「环务」已唤醒唯一一具休眠舱。</p>
+    </div>
+
+    <div class="boot-bottom">
+      <div class="boot-progress-row">
+        <div class="boot-stage" data-boot-stage>INITIALIZING 3A RUNTIME // NATIVE KNOWLEDGE PBR</div>
+        <div class="boot-pct" data-boot-pct>6%</div>
+      </div>
+      <div class="boot-track"><div class="boot-bar" data-boot-progress></div></div>
+      <div class="boot-ticks" aria-hidden="true">
+        <i class="is-major"></i><i></i><i></i><i></i><i></i><i class="is-major"></i><i></i><i></i><i></i><i></i>
+        <i class="is-major"></i><i></i><i></i><i></i><i></i><i class="is-major"></i><i></i><i></i><i></i><i></i><i class="is-major"></i>
+      </div>
+      <div class="boot-foot">
+        <span>SECTOR 7 // CULTURE SPIRE</span>
+        <span>41 CREW IN CRYO-STASIS</span>
+        <span>3 AIRLOCKS SEALED</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Warm the offline font subsets actually used by the boot splash and the HUD.
+      try {
+        if (document.fonts && typeof document.fonts.load === 'function') {
+          Promise.all([
+            document.fonts.load('700 74px "Barlow Condensed"', 'ISO-RING 07'),
+            document.fonts.load('500 22px "Barlow Condensed"', 'DAY 1095'),
+            document.fonts.load('400 17px "Barlow"', 'A'),
+            document.fonts.load('500 17px "Barlow"', 'A'),
+            document.fonts.load('600 17px "Barlow"', 'A'),
+            document.fonts.load('500 12px "JetBrains Mono"', '0123456789'),
+            document.fonts.load('700 12px "JetBrains Mono"', '0123456789')
+          ]).catch(function () {});
+        }
+      } catch (e) {}
+
+      // Slow creep so the loading screen reads as alive until the runtime takes over.
+      var splash = document.getElementById('fps-boot-splash');
+      var bar = splash && splash.querySelector('[data-boot-progress]');
+      var pct = splash && splash.querySelector('[data-boot-pct]');
+      var stage = splash && splash.querySelector('[data-boot-stage]');
+      var STAGES = [
+        'INITIALIZING 3A RUNTIME // NATIVE KNOWLEDGE PBR',
+        'MOUNTING HDR ENVIRONMENT // ISO-RING 07',
+        'LOADING HERO ASSETS // S03 REFINED GLB',
+        'ARMING HUD TELEMETRY // SECTOR 7'
+      ];
+      var value = 6;
+      var step = 0;
+      var timer = 0;
+      function paint() {
+        if (!splash || !splash.isConnected) { stop(); return; }
+        if (bar) bar.style.width = value.toFixed(1) + '%';
+        if (pct) pct.textContent = Math.round(value) + '%';
+      }
+      function stop() {
+        if (timer) { clearInterval(timer); timer = 0; }
+      }
+      timer = setInterval(function () {
+        if (!splash || !splash.isConnected) { stop(); return; }
+        value = Math.min(92, value + (value < 40 ? 3.4 : value < 70 ? 1.8 : 0.9));
+        step = Math.min(STAGES.length - 1, Math.floor(value / 24));
+        if (stage) stage.textContent = STAGES[step];
+        paint();
+      }, 180);
+      window.__FPS_BOOT_ANIM__ = { stop: stop, set: function (v, text) { value = v; if (text && stage) stage.textContent = text; paint(); } };
+    })();
+  </script>
+  <script type="module">
+    // Boot the heavy 3A runtime only after the 100% opaque loading splash has painted a
+    // complete first frame. Without this hold, main.js saturates the main thread
+    // synchronously (scene build + GLB decode) before the browser ever composites the
+    // splash, which both risks an empty first frame and makes the automated freeze
+    // capture of reviews/s05_ui_loading.png impossible (page.screenshot times out).
+    var started = false
+    function start() {
+      if (started) return
+      started = true
+      import('./workspace/src/main.js').catch(function (err) {
+        console.error('[boot] runtime failed to start', err)
+      })
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        setTimeout(start, 1500)
+      })
+    })
+    setTimeout(start, 4000) // safety net when rAF is throttled (background tab / headless)
+  </script>
+</body>
+</html>

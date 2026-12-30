@@ -1,0 +1,561 @@
+{
+  "schema": "action-fps-pipeline/art-bible/v2",
+  "project_slug": "3a-fps-boss-2d-hud-12272347",
+  "art_direction_pillar": "写实 PBR 钛钢工业质感 × 冷青毒雾生物隔离恐怖（Photorealistic Titanium-Steel Containment Ring with Cold-Cyan Bio-Fog）：以弧形钛钢舱壁、二层金属检修廊、高架钢肋、休眠舱掩体与深空舷窗构成多层环形战场；琥珀警灯与星云冷光在湿滑甲板上交织出冷暖对冲的高光反射，寄生生物质与荧光酸囊提供唯一的非金属高饱和色彩。",
+  "world_anchor_dna": {
+    "enclosure_grammar": "全封闭环形生物隔离舱（内半径 19.5m、净高 12.5m）：弧形钛钢舱壁环绕一周 + 顶部环形桁架与应急灯带 + 二层金属检修廊环（3.6m 高）+ 高架钢肋立柱 + 南侧逃生舱舱位与三处被封死的气闸；舷窗外为深空青紫星云。严禁出现露天户外场景、地面城市或与太空舱无关的废墟。",
+    "hero_landmark_form": "正中央破损的生物培养主塔（CULTURE SPIRE）：直径约 6.4m、高 11.6m 的圆柱形培养塔，顶部 11.6m 处断裂，断裂面缠绕发光寄生菌毯与崩断的钛钢箍环，冷青毒雾自裂口持续涌出；所有场景图与 UI 3D 舞台必须锁定同一座断裂培养塔。",
+    "scale_and_bans": "标准人类战术比例（1.75m 玩家、1.2m 幼体、2.1m 猎手、3.6m 破舱兽、4.8m 母皇、2.2m 休眠舱全掩体、1.1m 培养罐半掩体）；严禁在战场出现破坏比例尺的路人、船员尸体特写、古代雕像或奇幻元素。",
+    "palette_and_craft": "60% 钛钢深灰 / 湿滑甲板石墨 / 生物质暗青 + 30% 拉丝钛合金 / 枪铁 / 隔离警示白 + 10% 琥珀警灯 #FFB23A、脉冲青 #39E6D8、生物荧光绿 #7CFF5A、核心赤红 #FF2E3D、星云冷蓝 #4AA8FF；高对比写实 PBR 金属锐度与湿滑高光反射。"
+  },
+  "color_script": {
+    "ratio_rule": "60-30-10",
+    "dominant_60pct": [
+      {
+        "name": "Titanium Bulkhead Slate",
+        "hex": "#232A31",
+        "usage": "弧形钛钢舱壁主体、顶部桁架与结构暗部"
+      },
+      {
+        "name": "Wet Deck Graphite",
+        "hex": "#2B333B",
+        "usage": "湿滑甲板钢板基色（承接琥珀警灯与星云冷光反射）"
+      },
+      {
+        "name": "Biomass Abyss Teal",
+        "hex": "#1D3A3A",
+        "usage": "寄生菌毯、生物质增生与塔身缠绕物暗部"
+      }
+    ],
+    "secondary_30pct": [
+      {
+        "name": "Brushed Titanium Alloy",
+        "hex": "#8E9AA6",
+        "usage": "二层检修廊、高架钢肋、武器机匣与倒角护栏"
+      },
+      {
+        "name": "Gunmetal Cryo Shell",
+        "hex": "#4A545F",
+        "usage": "休眠舱掩体、培养罐底座与气闸门框"
+      },
+      {
+        "name": "Containment Signal White",
+        "hex": "#D8DEE4",
+        "usage": "舱壁区号喷漆、警示条纹、撤离路线箭头与标牌"
+      },
+      {
+        "name": "Oxidized Coolant Copper",
+        "hex": "#A66A3C",
+        "usage": "冷凝管束、阀组与检修廊线缆桥架的少量暖色金属点缀"
+      }
+    ],
+    "accent_10pct_hdr": [
+      {
+        "name": "Amber Alarm",
+        "hex": "#FFB23A",
+        "usage": "琥珀警灯、应急灯带、UI 主强调色与玩家 CTA"
+      },
+      {
+        "name": "Cold Cyan Miasma",
+        "hex": "#39E6D8",
+        "usage": "冷青毒雾发光、脉冲步枪枪口与弹道、追踪雷达扫描线"
+      },
+      {
+        "name": "Bio Fluorescent Green",
+        "hex": "#7CFF5A",
+        "usage": "寄生体神经节、酸囊与巢核核心的生物荧光"
+      },
+      {
+        "name": "Core Crimson",
+        "hex": "#FF2E3D",
+        "usage": "母皇胸口核心、Boss 预警环、受击反馈与危急读数"
+      },
+      {
+        "name": "Nebula Cold Blue",
+        "hex": "#4AA8FF",
+        "usage": "舷窗外星云冷光、休眠舱生命指示灯与护甲读数"
+      }
+    ]
+  },
+  "material_quota_plan": {
+    "specularRatio": 0.84,
+    "metallicRatio": 0.52,
+    "min_specular_target": 0.7,
+    "min_metallic_target": 0.4,
+    "weight_by_visible_surface_area": true,
+    "slots": [
+      {
+        "id": "mat_titanium_bulkhead",
+        "name": "弧形钛钢舱壁板（拉丝 + 氧化斑）",
+        "visible_area_ratio": 0.2,
+        "roughness": 0.3,
+        "metalness": 0.9,
+        "specular": true,
+        "metallic": true,
+        "surface_tag": "metal",
+        "source_ref": "ambientcg:Metal0xx 钛/钢系列 4K PBR（联网下载）"
+      },
+      {
+        "id": "mat_wet_deck_plate",
+        "name": "湿滑甲板钢板（冷凝水膜 + 局部积水）",
+        "visible_area_ratio": 0.22,
+        "roughness": 0.22,
+        "metalness": 0.82,
+        "clearcoat": 0.6,
+        "specular": true,
+        "metallic": true,
+        "surface_tag": "metal",
+        "source_ref": "polyhaven:metal_plate 4K + 运行时湿润遮罩（knowledge 切片）"
+      },
+      {
+        "id": "mat_brushed_catwalk_steel",
+        "name": "检修廊格栅与高架钢肋",
+        "visible_area_ratio": 0.14,
+        "roughness": 0.34,
+        "metalness": 0.88,
+        "specular": true,
+        "metallic": true,
+        "surface_tag": "metal",
+        "source_ref": "ambientcg:Metal 拉丝钢 4K PBR（联网下载）"
+      },
+      {
+        "id": "mat_gunmetal_cryo_shell",
+        "name": "休眠舱 / 培养罐枪铁外壳",
+        "visible_area_ratio": 0.12,
+        "roughness": 0.38,
+        "metalness": 0.8,
+        "specular": true,
+        "metallic": true,
+        "surface_tag": "metal",
+        "source_ref": "polyhaven:metal_grate_rusty / ambientcg 烤漆金属（联网下载）"
+      },
+      {
+        "id": "mat_bio_chitin",
+        "name": "寄生体甲壳（湿润几丁质）",
+        "visible_area_ratio": 0.1,
+        "roughness": 0.28,
+        "metalness": 0.08,
+        "clearcoat": 0.9,
+        "specular": true,
+        "metallic": false,
+        "surface_tag": "organic",
+        "source_ref": "混元 3D 直出 PBR + 离线清漆层"
+      },
+      {
+        "id": "mat_glass_porthole",
+        "name": "舷窗与培养罐玻璃",
+        "visible_area_ratio": 0.06,
+        "roughness": 0.08,
+        "metalness": 0,
+        "specular": true,
+        "metallic": false,
+        "surface_tag": "glass",
+        "source_ref": "程序化玻璃材质（透射 + 环境反射）"
+      },
+      {
+        "id": "mat_biomass_mat",
+        "name": "菌毯 / 生物质增生（黏液高光）",
+        "visible_area_ratio": 0.06,
+        "roughness": 0.18,
+        "metalness": 0,
+        "clearcoat": 1,
+        "specular": true,
+        "metallic": false,
+        "surface_tag": "organic",
+        "source_ref": "程序化生物质材质 + 自发光脉络"
+      },
+      {
+        "id": "mat_amber_emissive",
+        "name": "琥珀警灯 / 应急灯带 / 警示牌",
+        "visible_area_ratio": 0.04,
+        "roughness": 0.2,
+        "metalness": 0.1,
+        "emissive": true,
+        "specular": true,
+        "metallic": false,
+        "surface_tag": "emissive",
+        "source_ref": "程序化自发光 + 局部点光源载体"
+      },
+      {
+        "id": "mat_rubber_gasket",
+        "name": "密封橡胶、防滑垫与软管",
+        "visible_area_ratio": 0.06,
+        "roughness": 0.85,
+        "metalness": 0,
+        "specular": false,
+        "metallic": false,
+        "surface_tag": "rubber",
+        "source_ref": "ambientcg:Rubber004（联网下载）"
+      }
+    ]
+  },
+  "lookdev_plan": {
+    "mode": "knowledge",
+    "sdk_mode": "knowledge",
+    "renderer_stack": "public_three_postprocessing_n8ao_webgl2",
+    "public_stack": {
+      "three": "0.187.0",
+      "postprocessing": "6.39.6",
+      "n8ao": "2.1.2"
+    },
+    "tone_mapping": "ACESFilmicToneMapping",
+    "tone_mapping_exposure": 1.05,
+    "hdr_ibl": {
+      "type": "PMREMGenerator_HalfFloatType_ProceduralContainmentRingHDR",
+      "description": "程序化高动态舱内环境贴图：顶部环形冷白应急灯带、6 处琥珀警灯暖斑、舷窗方向青紫星云冷光与深灰钛钢反射地平线；全局绑定 scene.environment，杜绝高金属度暗部死黑。",
+      "env_map_intensity": 1.25
+    },
+    "lighting_hierarchy": {
+      "key_overhead_ring": {
+        "type": "DirectionalLight_with_PCFSoftShadowMap",
+        "color_hex": "#CFE8FF",
+        "intensity": 1.5,
+        "position": [
+          4,
+          12.2,
+          6
+        ],
+        "shadow_map_size": [
+          2048,
+          2048
+        ],
+        "purpose": "模拟顶部环形应急灯带的斜向主光，塑造中央培养塔与内环交火区的清晰主影（交火区照度高于外围舱壁）"
+      },
+      "hemisphere_bounce": {
+        "sky_hex": "#6FA8C8",
+        "ground_hex": "#1A2228",
+        "intensity": 0.55
+      },
+      "local_attenuated_lights": [
+        {
+          "id": "light_spire_miasma",
+          "type": "PointLight",
+          "color_hex": "#39E6D8",
+          "intensity": 34,
+          "distance": 22,
+          "decay": 1.8,
+          "position": [
+            0,
+            9.4,
+            0
+          ],
+          "role": "培养塔裂口冷青毒雾主光池，照亮塔基与内环"
+        },
+        {
+          "id": "light_airlock_west_amber",
+          "type": "PointLight",
+          "color_hex": "#FFB23A",
+          "intensity": 24,
+          "distance": 17,
+          "decay": 1.9,
+          "position": [
+            -17.6,
+            3.4,
+            0
+          ],
+          "role": "西气闸琥珀警灯暖光，与冷青毒雾形成冷暖对冲"
+        },
+        {
+          "id": "light_airlock_east_amber",
+          "type": "PointLight",
+          "color_hex": "#FFB23A",
+          "intensity": 24,
+          "distance": 17,
+          "decay": 1.9,
+          "position": [
+            17.6,
+            3.4,
+            0
+          ],
+          "role": "东气闸琥珀警灯暖光"
+        },
+        {
+          "id": "light_airlock_north_amber",
+          "type": "PointLight",
+          "color_hex": "#FFB23A",
+          "intensity": 24,
+          "distance": 17,
+          "decay": 1.9,
+          "position": [
+            0,
+            3.4,
+            -17.6
+          ],
+          "role": "北气闸琥珀警灯暖光（母皇破塔后转赤红）"
+        },
+        {
+          "id": "light_pod_bay_amber",
+          "type": "PointLight",
+          "color_hex": "#FFB23A",
+          "intensity": 20,
+          "distance": 15,
+          "decay": 2,
+          "position": [
+            0,
+            3.2,
+            17.2
+          ],
+          "role": "南侧逃生舱舱位起手引导暖光"
+        },
+        {
+          "id": "light_porthole_nebula_nw",
+          "type": "SpotLight",
+          "color_hex": "#4AA8FF",
+          "intensity": 42,
+          "distance": 26,
+          "angle_deg": 46,
+          "penumbra": 0.6,
+          "position": [
+            -13.2,
+            7.4,
+            -13.2
+          ],
+          "target": [
+            -4.5,
+            0.6,
+            -4.5
+          ],
+          "role": "西北舷窗星云冷光斜射，在湿滑甲板拉出长条反光"
+        },
+        {
+          "id": "light_porthole_nebula_se",
+          "type": "SpotLight",
+          "color_hex": "#4AA8FF",
+          "intensity": 38,
+          "distance": 26,
+          "angle_deg": 46,
+          "penumbra": 0.6,
+          "position": [
+            13.2,
+            7.4,
+            13.2
+          ],
+          "target": [
+            4.5,
+            0.6,
+            4.5
+          ],
+          "role": "东南舷窗星云冷光补光"
+        },
+        {
+          "id": "light_catwalk_work_north",
+          "type": "SpotLight",
+          "color_hex": "#FFD9A0",
+          "intensity": 26,
+          "distance": 16,
+          "angle_deg": 58,
+          "penumbra": 0.7,
+          "position": [
+            0,
+            6.2,
+            -15.6
+          ],
+          "target": [
+            0,
+            3.6,
+            -14.2
+          ],
+          "role": "北侧二层检修廊作业灯，照亮高台交火线"
+        }
+      ]
+    },
+    "atmosphere_and_postfx": {
+      "fog": {
+        "type": "FogExp2",
+        "color_hex": "#14262B",
+        "density": 0.011,
+        "note": "冷青黑底雾 + 贴地流雾分层，毒雾必须每帧可读"
+      },
+      "ambient_particles": "冷青毒雾体积粒子、塔顶涌出的雾团、冷凝水滴与悬浮孢子（不遮挡交火视距，静态单帧即可读出空气透视）",
+      "postprocessing": [
+        "EffectComposer",
+        "RenderPass",
+        "N8AOPostPass(半分辨率环境遮蔽)",
+        "UnrealBloomPass(strength 0.38, radius 0.42, threshold 0.88)",
+        "OutputPass(唯一一次色调映射)"
+      ],
+      "film_noise_max": 0.02
+    },
+    "weather_and_atmosphere": {
+      "theme": "冷青毒雾 + 冷凝水膜（室内封闭舱）",
+      "requirement": "任何静态单帧都必须一眼读出毒雾与湿滑金属反光：毒雾贴地流动、塔顶持续涌雾、甲板保留冷凝水膜与局部积水",
+      "wet_floor": "按 wetMap 水位在甲板生成湿膜与积水，倒影承接琥珀警灯与星云冷光",
+      "sheltered_zones": "无：整舱均为室内，毒雾与冷凝水全域生效，不做遮雨/遮蔽遮罩"
+    },
+    "bevel_strategy": {
+      "enabled": true,
+      "method": "real_geometry_chamfers_and_weighted_hard_normals",
+      "audit_flag": "bevel === true",
+      "notes": "舱壁模块、检修廊、钢肋、休眠舱与武器机匣均具备真实实体几何倒角（建筑 >= 8mm、贴脸武器 >= 2mm）与加权法线；静态硬表面另走离线倒角 + ORM 打包工艺。"
+    },
+    "anti_tiling_and_batching": {
+      "wall_variation": "弧形舱壁由 4 种差异化模块混搭（带区号喷漆 / 舷窗段 / 管束段 / 气闸段）+ 高架钢肋 + 悬垂线缆与标牌打破平铺感",
+      "instanced_micro_layer": "InstancedMesh 批量绘制真实比例的地面格栅、螺栓压条、防滑钉、线缆桥架与警示贴花（绝不放大微件凑覆盖率）"
+    },
+    "knowledge_mode_notes": {
+      "stack": "全程仅使用公开 three + postprocessing + n8ao，零私有渲染 SDK；UID 语义切片由 init-workspace 冻结至 .context/render_slice/",
+      "mapping": [
+        "render.pattern.public_postprocessing_stack → EffectComposer + N8AO + Bloom + 单次色调映射的组装顺序",
+        "render.pattern.hdr_ibl_local_lights → HalfFloat PMREM 环境 + 冷暖衰减局部光的层次布光",
+        "render.pattern.wet_puddle_and_weather_budget → 湿膜/积水反光甲板 + 高度雾 + 3D 雾粒子预算",
+        "render.pattern.offline_bevel_orm_bake → 离线倒角与 ORM 打包（对应 S03 精修）",
+        "render.env.miasma / render.grade.fog / render.medium.mist → 冷青毒雾的空间雾 + 贴地流雾分层",
+        "render.sky.midnight / render.climate.galaxy / render.climate.stars → 仅用于舷窗外的深空星云与星点（室内主视野不出现天空）",
+        "render.detail.bevel / render.detail.wear / render.detail.grain → 倒角高光、钛钢边缘磨损与粗糙度扰动",
+        "render.screen.ao / render.screen.ssr → 环境遮蔽与湿滑甲板屏幕反射（仅在可见湿地上启用）",
+        "render.grade.* / render.optics.spill → 曝光、辉光、调色、暗角、接触阴影、主辅光、轮廓光与局部溢色"
+      ]
+    }
+  },
+  "ui_style_bible": {
+    "mode": "knowledge",
+    "cover_the_title_identity": "盖住标题，仅凭琥珀 CRT 荧光字符 + 扇形运动追踪雷达刻度弧 + 45° 钛钢切角面板 + 冷青毒雾色差描边 + 液位管/辉光灯丝式读数容器，就能一眼认出这是「失联深空飞船生物隔离舱」的复古科幻战术 HUD。",
+    "main_menu_archetype": "MM07",
+    "main_menu_archetype_id": "radial_tactical_hub",
+    "main_menu_archetype_rationale": "本作的签名元素是复古科幻扇形运动追踪雷达，因此主菜单采用 MM07 战术同心圆弧 / 轮盘导航式：以极细 2D 矢量同心刻度圆弧环绕中央 3D 培养主塔（圆心全透露出主地标与冷青毒雾），外圈辐射排布高亮 DEPLOY 弧段与 4 个导航节点（任务简报 / 武装改装 / 设置 / 档案），左上角字标，右上难度。既是雷达本体的放大演绎，又与 Gameplay HUD 的扇形雷达形成 1:1 视觉呼应，且 100% 可用内联 SVG + 极坐标 HTML 节点还原。",
+    "diegetic_craft_vocabulary": {
+      "frame_metallurgy": "面板为熏黑钛钢磨砂玻璃（rgba(14,18,22,0.82) + backdrop-filter blur(10px)），四角采用 45° 单向钛钢切角（clip-path 八角倒角，10px/6px 连贯斜边）并压一条 1px 琥珀荧光发丝边；边框转角处嵌 2px 铆钉式定位点与微型区号铭文（ISO-RING 07 / LEAK-4），杜绝通用圆角胶囊与泛滥的左上右下双斜切。",
+      "diegetic_vessels": "核心数值全部装进题材化物理容器：① 生命/护甲为双联液位管（冷蓝护甲上管 + 琥珀生命下管，带液面波动与刻度环）；② 弹药为琥珀辉光灯丝数字 + 弹匣格脉冲；③ 热量/哨戒弹药为带散热鳍片的横条；④ 生物电荷为六角电池格；⑤ Boss 血条为三段式培养罐液位 + 双酸囊 / 核心三枚指示灯；⑥ 运动追踪雷达为扇形扫描盘。",
+      "tactile_controls": "按钮为切角钛钢键帽（常态暗钢 / 悬停琥珀描边 / 按下下沉 2px / 禁用暗化 / 报错赤红闪烁五态）；主 CTA DEPLOY 为粗体琥珀填充弧段配扫描光；开关为双轨推拉闸刀（4 态分明，非原生 checkbox）；滑块为带刻度标尺与菱形游标的精密轨道；弹窗为带应急封条与铆钉角标的检修面板；结算页盖「值更记录归档」琥珀封印。",
+      "typography": "标题与导航使用压缩几何无衬线（如 Chakra Petch / Rajdhani Bold，可由 fetch-ui-font.mjs 联网抓取后离线 @font-face 打包），遥测/弹药/倒计时严格使用等宽表格数字（Share Tech Mono / tabular-nums），中文使用 Noto Sans SC 粗体；微缩铭文采用 'ISO-RING 07 // LEAK-4 // D-1095'、'SEC-3 应急改装协议' 等舱务编号式短铭。",
+      "original_icons": [
+        "icon_pulse_rifle（HX-7 脉冲步枪侧视 CAD 剪影 + 脉冲波纹）",
+        "icon_thermal_scatter（TF-12 粗管霰弹炮 + 火舌）",
+        "icon_sentry_turret（S-3 三脚架哨戒机枪 + 扇形射界）",
+        "icon_tracker_ping（扇形扫描波 + 目标光点）",
+        "icon_stock_bash（枪托冲击弧）",
+        "icon_nest_core（脉动巢核囊体 + 触须）",
+        "icon_matriarch_sac（母皇酸囊徽记）",
+        "icon_escape_pod（逃生舱弹射箭头）"
+      ]
+    },
+    "palette_tokens": {
+      "--ui-bg-glass": "rgba(14, 18, 22, 0.82)",
+      "--ui-bg-elevated": "rgba(22, 28, 34, 0.9)",
+      "--ui-border-hairline": "rgba(255, 178, 58, 0.34)",
+      "--ui-border-rim": "rgba(216, 222, 228, 0.4)",
+      "--ui-text-primary": "#F2F5F7",
+      "--ui-text-muted": "#8E9AA6",
+      "--ui-accent-amber": "#FFB23A",
+      "--ui-accent-cyan": "#39E6D8",
+      "--ui-accent-bio": "#7CFF5A",
+      "--ui-accent-danger": "#FF2E3D",
+      "--ui-accent-nebula": "#4AA8FF"
+    },
+    "player_guidance": {
+      "mandatory_element": "both_keybind_legend_and_onboarding_tips",
+      "placement": "左中非遮挡边缘（距中心 30% 瞄准区外侧，总高 <= 18%）以紧凑琥珀键帽卡展示核心键位（WASD / LMB / 1-2-3 / Q / E / F / R / H）与当前引导步骤提示；引导完成后自动收起为一行边缘图例。"
+    },
+    "main_menu_direction": "严格遵循 MM07 构图：全屏 3D 环形舱实景（中央培养主塔吐出冷青毒雾、琥珀警灯旋转），极细同心刻度圆弧环绕主塔，圆心全透；外圈辐射 4 个导航节点与一段粗体琥珀 DEPLOY 弧段（悬停时弧段微旋并亮起扫描光），左上角压缩字标「隔离环七号 // ISO-RING 07」，右上角三档难度切换，底部一行等宽操作提示；所有节点按钮通过真机点击冒烟零死链。",
+    "gameplay_hud_direction": "无边框通透四象限复古战术 HUD（中心 30% 绝对零遮挡，上下缘占比 <= 12%）：① 左下：扇形运动追踪雷达（半圆扫描盘 + 距离刻度 + 目标光点）；② 左上：波次目标卡 + 三处气闸/巢核进度；③ 右上：通讯卡（琥珀 CRT 字符 + 信号格）与 3 选 1 模组提示；④ 顶中：Boss 三段式血条与弱点指示灯；⑤ 底中偏下：3 枚武装槽 + 追踪脉冲/哨戒/冲撞技能槽；⑥ 右下：大号等宽弹药 + 热量条 + 哨戒状态；⑦ 中心：极细动态扩散准星（命中白叉 / 暴击金双折 / 击杀赤红）。",
+    "components_sheet_direction": "L3 第一张母板 concept/ui_components_sheet.png 必须在纯平中性灰底 #808080 上排布 9 大编号 2D 矢量模块（01 切角钛钢按钮 5 态矩阵 + DEPLOY 弧段 / 02 琥珀键帽与键鼠图示 / 03 通讯卡与 Boss 三段血条 + Toast / 04 4 态推拉闸刀开关 / 05 精密刻度滑块与步进器 / 06 PAUSED 检修面板与值更归档结算卡 / 07 导航节点与下拉 / 08 8 枚题材矢量图标与 4 态准星 / 09 6 枚语义色板 Token），100% 可用 HTML/CSS + 内联 SVG 还原，严禁 3D 写实铸铁件与廉价卡通粗描边。"
+  },
+  "vfx_plan": {
+    "mode": "knowledge",
+    "sdk_mode": "knowledge",
+    "implementation_stack": "pure_three_js_custom_glsl_instanced_ribbons_and_native_webgl2_screen_fx",
+    "palette": {
+      "pulse_core_hex": "#E9FBFF",
+      "pulse_flare_hex": "#39E6D8",
+      "thermal_core_hex": "#FFF3C4",
+      "thermal_flare_hex": "#FF7A1F",
+      "sentry_tracer_hex": "#FFC857",
+      "bio_acid_hex": "#7CFF5A",
+      "boss_core_hex": "#FF2E3D",
+      "smoke_soot_hex": "#161C22",
+      "damage_red_screen_hex": "#E61435"
+    },
+    "six_action_dimensions": {
+      "primary_fire": "脉冲步枪为冷青多瓣枪口焰 + 电弧拖尾，热能霰弹炮为橙金火舌 + 熔芯爆燃，哨戒机枪为琥珀短促枪口光；三者一眼可辨；弹道随 uProgress 真实飞行推进（非僵直圆柱）+ 抛壳/枪口热烟 + 阻尼弹簧后坐",
+      "hit_and_crit": "单 DrawCall 相机法向软光条带火花（严禁 BoxGeometry 塑料棒）+ 生物甲壳青绿酸液溅射 + 弱点爆裂金色星环 + 32ms 轻顿帧 + 准星动态反馈",
+      "tactical_or_melee_or_skill": "[Q] 扇形追踪脉冲沿雷达扇面推进扫描（贴地水平环仅绕 rotation.y 自转，零穿地）+ [F] 枪托冲撞空气折射冲击弧 + 哨戒机枪部署时的展开机械动画与扇形射界投影",
+      "explosion_or_heavy_impact": "巢核熔毁 / 母皇酸囊爆裂 / 胸口核心熔毁采用多层 fbm 湍流火焰球 + 正常混合深色黑烟 + 贴地热冲击环 + 抛射软条带火星 + 距离衰减 6-DOF 震屏",
+      "movement_dash_or_slide": "冲刺与跳跃落地触发屏幕边缘高频速度线 + 短瞬 FOV 扩张脉冲 + 脚底冷凝水溅射条带",
+      "player_damaged": "独立原生 WebGL2 #combat-screen-fx 帧采样全屏层（零 view.update，中心 30% 清零）：方向受击赤红楔形弧 + 酸液暴露青绿边缘染色 + 重击像素级 RGB 色散 + 径向模糊冲击 + 低血(<35%)去饱和心跳暗角"
+    },
+    "performance_hygiene": {
+      "mesh_flags": "所有 VFX 网格统一设置 shadowOptOut / contactShadowOptOut / noLOD 元数据（knowledge 原生模式），castShadow = false",
+      "constant_visible_point_lights": "全部武器 / 爆炸 / 技能点光源永久保持 visible = true，仅调制 intensity 防止着色器重编译",
+      "zero_per_frame_allocations": "粒子与弹道使用预分配固定容量 InstancedBufferGeometry 池 + addUpdateRange 局部上传",
+      "screen_fx": "#combat-screen-fx 保持 preserveDrawingBuffer: false + sampleScale 1.0，按需 GPU 直拷，不做 2D 画布回读"
+    }
+  },
+  "knowledge_plan": {
+    "render": [
+      "render.pattern.public_postprocessing_stack",
+      "render.pattern.hdr_ibl_local_lights",
+      "render.pattern.wet_puddle_and_weather_budget",
+      "render.pattern.offline_bevel_orm_bake",
+      "render.env.miasma",
+      "render.grade.fog",
+      "render.medium.mist",
+      "render.sky.midnight",
+      "render.climate.galaxy",
+      "render.climate.stars",
+      "render.detail.bevel",
+      "render.detail.wear",
+      "render.detail.grain",
+      "render.screen.ao",
+      "render.screen.ssr",
+      "render.grade.bloom",
+      "render.grade.exposure",
+      "render.grade.grade",
+      "render.grade.vignette",
+      "render.grade.contact",
+      "render.grade.lighting",
+      "render.grade.rim",
+      "render.optics.spill"
+    ],
+    "ui": [
+      "ui.style.amber_telemetry_wire",
+      "ui.style.abyssal_submarine_sonar",
+      "ui.contract.minimap_frame",
+      "ui.contract.key_prompt",
+      "ui.contract.context_prompt",
+      "ui.contract.objective_tracker",
+      "ui.contract.boss_health_bar",
+      "ui.contract.linear_meter",
+      "ui.contract.skill_slot_bar",
+      "ui.contract.cooldown_badge",
+      "ui.contract.damage_indicator",
+      "ui.contract.reticle_overlay",
+      "ui.contract.banner_alert",
+      "ui.contract.modal_dialog",
+      "ui.contract.settings_panel",
+      "ui.contract.slider_control",
+      "ui.contract.option_selector",
+      "ui.contract.segmented_tabs",
+      "ui.contract.result_summary",
+      "ui.contract.loading_screen",
+      "ui.contract.primary_action",
+      "ui.contract.combat_text",
+      "ui.contract.codex_entry"
+    ],
+    "vfx": [
+      "vfx.gun.muzzle_flash",
+      "vfx.gun.ballistic_tracer",
+      "vfx.gun.cyber_arc_carbine",
+      "vfx.gun.belt_fed_flutter",
+      "vfx.str.flamethrower_stream",
+      "vfx.imp.multisurface_sparks",
+      "vfx.imp.polyhedral_debris_burst",
+      "vfx.str.pressurized_fluid_arc",
+      "vfx.str.corrosive_acid_fanspray",
+      "vfx.trl.toxic_acid_drip_trail",
+      "vfx.prj.blightseed",
+      "vfx.exp.fusion_core_detonation",
+      "vfx.aur.edge_burn_dissolve",
+      "vfx.scn.tactical_volume_field",
+      "vfx.bem.chain_lightning_arc",
+      "vfx.fbk.camera_recoil_trauma",
+      "vfx.pattern.virtual_point_light_pool",
+      "vfx.pattern.zero_readback_webgl2_screen_fx"
+    ]
+  },
+  "knowledge_usage_notes": {
+    "ui_style_primary": "ui.style.amber_telemetry_wire —— 琥珀工程遥测工业线框：作为全局 UI 的主风格 DNA（暗铁半透面板 + 8px 45° 切角 + 连续 1px 暖琥珀发丝线）。",
+    "ui_style_secondary": "ui.style.abyssal_submarine_sonar —— 深海潜艇声呐与压舱玻璃：仅用于扇形运动追踪雷达与声呐式扫描盘等仪表件的工艺 DNA（荧光青玻璃边光 + 压舱仪表倒角）。",
+    "ui_contract_core": "ui.contract.minimap_frame（雷达框）/ key_prompt（键帽提示）/ objective_tracker（目标追踪）/ boss_health_bar（母皇三段血条）/ linear_meter（液位管读数）/ skill_slot_bar（武装与技能槽）/ damage_indicator（受击方向弧）/ reticle_overlay（准星）",
+    "vfx_core": "vfx.gun.muzzle_flash + vfx.gun.ballistic_tracer + vfx.gun.cyber_arc_carbine（脉冲步枪）/ vfx.str.flamethrower_stream（热能霰弹炮火舌）/ vfx.gun.belt_fed_flutter（哨戒机枪）/ vfx.imp.multisurface_sparks（多材质命中）/ vfx.str.corrosive_acid_fanspray + vfx.str.pressurized_fluid_arc + vfx.prj.blightseed（酸液攻击）/ vfx.exp.fusion_core_detonation（巢核与母皇核心熔毁）/ vfx.pattern.virtual_point_light_pool + vfx.pattern.zero_readback_webgl2_screen_fx（性能与屏幕反馈基建）"
+  }
+}

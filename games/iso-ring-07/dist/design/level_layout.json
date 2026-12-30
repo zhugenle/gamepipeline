@@ -1,0 +1,1675 @@
+{
+  "schema": "action-fps-pipeline/level-layout/v2",
+  "project_slug": "3a-fps-boss-2d-hud-12272347",
+  "arena_name": "隔离环 7 号舱 // ISO-RING 07 BIO-CONTAINMENT BAY",
+  "coordinate_system": "Y_UP_METERS",
+  "bounds": [
+    -20,
+    -20,
+    20,
+    20
+  ],
+  "ceiling_height_m": 12.5,
+  "floor": 0,
+  "grid_module_m": 4,
+  "story_height_m": 3.6,
+  "max_open_span_m": 8.2,
+  "enclosure_type": "ring_bio_containment_bay_curved_titanium_bulkhead",
+  "perimeter_shape": "ring",
+  "perimeter_collision_hint": "build-collision.py 请使用 --perimeter ring 生成椭圆/圆形舱壁（内半径 19.5m）",
+  "architecture_module": {
+    "overhead_ceiling_height_m": 12.5,
+    "wall_height_m": 12.5,
+    "bulkhead_inner_radius_m": 19.5,
+    "module_arc_deg": 15
+  },
+  "hero_landmark": {
+    "id": "landmark_culture_spire",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "footprint_radius_m": 3.2,
+    "height_m": 11.6,
+    "description": "正中央破损的生物培养主塔：直径 6.4m、高 11.6m，顶部断裂面缠绕发光菌毯与崩断钢箍，冷青毒雾自裂口涌出；母皇自此破塔而出。"
+  },
+  "platforms": [
+    {
+      "id": "plat_main_deck",
+      "tier": 0,
+      "elevation_m": 0,
+      "bounds": [
+        -19.5,
+        -19.5,
+        19.5,
+        19.5
+      ],
+      "thickness_m": 0.5,
+      "description": "环形主甲板（r 5.2–19.5m 可行走），划分为内环近塔道、中环机动道、二层检修廊下通道与外环舱壁维护道。"
+    },
+    {
+      "id": "plat_spire_plinth",
+      "tier": 1,
+      "elevation_m": 1,
+      "position": [
+        0,
+        1,
+        0
+      ],
+      "size": [
+        10.4,
+        1,
+        10.4
+      ],
+      "thickness_m": 1,
+      "description": "塔基八角环形平台（顶面 1.0m），四面正交斜坡连接甲板；四角布置 1.1m 培养罐半掩体，是母皇战的近身高台。"
+    },
+    {
+      "id": "plat_catwalk_135",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        -11.17,
+        3.6,
+        11.17
+      ],
+      "size": [
+        8.8,
+        0.45,
+        3.4
+      ],
+      "rotation_y_deg": -45,
+      "description": "二层金属检修廊西南段"
+    },
+    {
+      "id": "plat_catwalk_165",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        -15.26,
+        3.6,
+        4.09
+      ],
+      "size": [
+        8.8,
+        0.45,
+        3.4
+      ],
+      "rotation_y_deg": -75,
+      "description": "二层金属检修廊西段（接西跨桥）"
+    },
+    {
+      "id": "plat_catwalk_195",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        -15.26,
+        3.6,
+        -4.09
+      ],
+      "size": [
+        8.8,
+        0.45,
+        3.4
+      ],
+      "rotation_y_deg": -105,
+      "description": "二层金属检修廊西北段"
+    },
+    {
+      "id": "plat_catwalk_225",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        -11.17,
+        3.6,
+        -11.17
+      ],
+      "size": [
+        8.8,
+        0.45,
+        3.4
+      ],
+      "rotation_y_deg": -135,
+      "description": "二层金属检修廊北西段"
+    },
+    {
+      "id": "plat_catwalk_255",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        -4.09,
+        3.6,
+        -15.26
+      ],
+      "size": [
+        8.8,
+        0.45,
+        3.4
+      ],
+      "rotation_y_deg": -165,
+      "description": "二层金属检修廊北段西侧"
+    },
+    {
+      "id": "plat_catwalk_285",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        4.09,
+        3.6,
+        -15.26
+      ],
+      "size": [
+        8.8,
+        0.45,
+        3.4
+      ],
+      "rotation_y_deg": 165,
+      "description": "二层金属检修廊北段东侧（上方为北侧观察平台）"
+    },
+    {
+      "id": "plat_catwalk_315",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        11.17,
+        3.6,
+        -11.17
+      ],
+      "size": [
+        8.8,
+        0.45,
+        3.4
+      ],
+      "rotation_y_deg": 135,
+      "description": "二层金属检修廊北东段"
+    },
+    {
+      "id": "plat_catwalk_345",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        15.26,
+        3.6,
+        -4.09
+      ],
+      "size": [
+        8.8,
+        0.45,
+        3.4
+      ],
+      "rotation_y_deg": 105,
+      "description": "二层金属检修廊东段（接东跨桥）"
+    },
+    {
+      "id": "plat_catwalk_15",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        15.26,
+        3.6,
+        4.09
+      ],
+      "size": [
+        8.8,
+        0.45,
+        3.4
+      ],
+      "rotation_y_deg": 75,
+      "description": "二层金属检修廊东南段"
+    },
+    {
+      "id": "plat_catwalk_45",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        11.17,
+        3.6,
+        11.17
+      ],
+      "size": [
+        8.8,
+        0.45,
+        3.4
+      ],
+      "rotation_y_deg": 45,
+      "description": "二层金属检修廊南东段"
+    },
+    {
+      "id": "plat_bridge_west",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        -8.65,
+        3.6,
+        0
+      ],
+      "size": [
+        10.9,
+        0.45,
+        2.6
+      ],
+      "rotation_y_deg": 0,
+      "description": "西侧钢肋跨桥：自二层检修廊直通培养塔 3.6m 检修口（桥端贴合塔身，由 1 段检修廊模块 + 塔身检修口平台拼接），可近距离仰射母皇酸囊与胸口核心"
+    },
+    {
+      "id": "plat_bridge_east",
+      "tier": 2,
+      "elevation_m": 3.6,
+      "position": [
+        8.65,
+        3.6,
+        0
+      ],
+      "size": [
+        10.9,
+        0.45,
+        2.6
+      ],
+      "rotation_y_deg": 0,
+      "description": "东侧钢肋跨桥：自二层检修廊直通培养塔 3.6m 检修口（桥端贴合塔身，由 1 段检修廊模块 + 塔身检修口平台拼接），可近距离仰射母皇酸囊与胸口核心"
+    },
+    {
+      "id": "plat_north_balcony",
+      "tier": 3,
+      "elevation_m": 6,
+      "bounds": [
+        -5,
+        -18.8,
+        2.6,
+        -17
+      ],
+      "thickness_m": 0.4,
+      "description": "北侧观察平台（6.0m）：母皇战制高点与破塔演出俯瞰位，经外侧斜坡自北段检修廊上行"
+    }
+  ],
+  "ramps": [
+    {
+      "id": "ramp_plinth_south",
+      "start": [
+        0,
+        0,
+        7.6
+      ],
+      "end": [
+        0,
+        1,
+        5.2
+      ],
+      "width_m": 3.4,
+      "description": "塔基南侧斜坡（玩家出生方向主进场坡道）"
+    },
+    {
+      "id": "ramp_plinth_north",
+      "start": [
+        0,
+        0,
+        -7.6
+      ],
+      "end": [
+        0,
+        1,
+        -5.2
+      ],
+      "width_m": 3.4,
+      "description": "塔基北侧斜坡"
+    },
+    {
+      "id": "ramp_plinth_west",
+      "start": [
+        -7.6,
+        0,
+        0
+      ],
+      "end": [
+        -5.2,
+        1,
+        0
+      ],
+      "width_m": 3.4,
+      "description": "塔基西侧斜坡"
+    },
+    {
+      "id": "ramp_plinth_east",
+      "start": [
+        7.6,
+        0,
+        0
+      ],
+      "end": [
+        5.2,
+        1,
+        0
+      ],
+      "width_m": 3.4,
+      "description": "塔基东侧斜坡"
+    },
+    {
+      "id": "ramp_catwalk_se",
+      "start": [
+        5.37,
+        0,
+        5.37
+      ],
+      "end": [
+        9.97,
+        3.6,
+        9.97
+      ],
+      "width_m": 2.8,
+      "description": "东南对角斜坡：甲板 → 二层检修廊"
+    },
+    {
+      "id": "ramp_catwalk_sw",
+      "start": [
+        -5.37,
+        0,
+        5.37
+      ],
+      "end": [
+        -9.97,
+        3.6,
+        9.97
+      ],
+      "width_m": 2.8,
+      "description": "西南对角斜坡：甲板 → 二层检修廊"
+    },
+    {
+      "id": "ramp_catwalk_nw",
+      "start": [
+        -5.37,
+        0,
+        -5.37
+      ],
+      "end": [
+        -9.97,
+        3.6,
+        -9.97
+      ],
+      "width_m": 2.8,
+      "description": "西北对角斜坡：甲板 → 二层检修廊"
+    },
+    {
+      "id": "ramp_catwalk_ne",
+      "start": [
+        5.37,
+        0,
+        -5.37
+      ],
+      "end": [
+        9.97,
+        3.6,
+        -9.97
+      ],
+      "width_m": 2.8,
+      "description": "东北对角斜坡：甲板 → 二层检修廊"
+    },
+    {
+      "id": "ramp_balcony_north",
+      "start": [
+        6.8,
+        3.6,
+        -15.4
+      ],
+      "end": [
+        2.6,
+        6,
+        -17.6
+      ],
+      "width_m": 2,
+      "description": "北段检修廊外侧斜坡：二层检修廊 → 北侧观察平台"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route_inner_ring",
+      "name": "内环近塔巡逻道",
+      "tier": "0_to_1",
+      "min_width_m": 3,
+      "waypoints": [
+        [
+          0,
+          0,
+          8.8
+        ],
+        [
+          6.22,
+          0,
+          6.22
+        ],
+        [
+          8.8,
+          0,
+          0
+        ],
+        [
+          6.22,
+          0,
+          -6.22
+        ],
+        [
+          0,
+          0,
+          -8.8
+        ],
+        [
+          -6.22,
+          0,
+          -6.22
+        ],
+        [
+          -8.8,
+          0,
+          0
+        ],
+        [
+          -6.22,
+          0,
+          6.22
+        ],
+        [
+          0,
+          0,
+          8.8
+        ]
+      ],
+      "tactical_role": "紧贴塔基的环形近战道：四条对角斜坡在此交汇，母皇破塔后这里是最近输出位，也是酸液扇喷的高危区。"
+    },
+    {
+      "id": "route_mid_ring",
+      "name": "中环机动道",
+      "tier": "0",
+      "min_width_m": 2.8,
+      "waypoints": [
+        [
+          0,
+          0,
+          12.6
+        ],
+        [
+          8.91,
+          2.77,
+          8.91
+        ],
+        [
+          12.6,
+          0,
+          0
+        ],
+        [
+          8.91,
+          2.77,
+          -8.91
+        ],
+        [
+          0,
+          0,
+          -12.6
+        ],
+        [
+          -8.91,
+          2.77,
+          -8.91
+        ],
+        [
+          -12.6,
+          0,
+          0
+        ],
+        [
+          -8.91,
+          2.77,
+          8.91
+        ],
+        [
+          0,
+          0,
+          12.6
+        ]
+      ],
+      "tactical_role": "内环掩体簇与二层检修廊之间的主机动环线，可借对角斜坡快速上下，是幼体群与破舱兽的主要交火带。"
+    },
+    {
+      "id": "route_outer_corridor",
+      "name": "外环舱壁维护道",
+      "tier": "0",
+      "min_width_m": 1.6,
+      "waypoints": [
+        [
+          -9.2,
+          0,
+          15.93
+        ],
+        [
+          -15.93,
+          0,
+          9.2
+        ],
+        [
+          -18.4,
+          0,
+          0
+        ],
+        [
+          -15.93,
+          0,
+          -9.2
+        ],
+        [
+          -9.2,
+          0,
+          -15.93
+        ],
+        [
+          0,
+          0,
+          -18.4
+        ],
+        [
+          9.2,
+          0,
+          -15.93
+        ],
+        [
+          15.93,
+          0,
+          -9.2
+        ],
+        [
+          18.4,
+          0,
+          0
+        ],
+        [
+          15.93,
+          0,
+          9.2
+        ],
+        [
+          9.2,
+          0,
+          15.93
+        ]
+      ],
+      "tactical_role": "沿弧形钛钢舱壁与气闸门的维护通道（位于二层检修廊外缘之下），是绕开巢核正面、从侧后接近的隐蔽路线。"
+    },
+    {
+      "id": "route_upper_catwalk",
+      "name": "二层金属检修廊环线",
+      "tier": "2",
+      "min_width_m": 3,
+      "waypoints": [
+        [
+          -11.17,
+          3.6,
+          11.17
+        ],
+        [
+          -15.26,
+          3.6,
+          4.09
+        ],
+        [
+          -15.26,
+          3.6,
+          -4.09
+        ],
+        [
+          -11.17,
+          3.6,
+          -11.17
+        ],
+        [
+          -4.09,
+          3.6,
+          -15.26
+        ],
+        [
+          4.09,
+          3.6,
+          -15.26
+        ],
+        [
+          11.17,
+          3.6,
+          -11.17
+        ],
+        [
+          15.26,
+          3.6,
+          -4.09
+        ],
+        [
+          15.26,
+          3.6,
+          4.09
+        ],
+        [
+          11.17,
+          3.6,
+          11.17
+        ]
+      ],
+      "tactical_role": "3.6m 高的环形制高通道：攀壁酸液猎手的主要猎场，可经四条对角斜坡快速上下，也是玩家反击母皇酸囊的高台。"
+    },
+    {
+      "id": "route_bridge_west",
+      "name": "西跨桥突击线",
+      "tier": "2",
+      "min_width_m": 2.4,
+      "waypoints": [
+        [
+          -15.26,
+          3.6,
+          0
+        ],
+        [
+          -8.65,
+          3.6,
+          0
+        ],
+        [
+          -4.1,
+          3.6,
+          0
+        ]
+      ],
+      "tactical_role": "自西段检修廊经跨桥直抵培养塔 3.6m 检修口：近距离仰射母皇酸囊与胸口核心的险位，撤离需原路折返。"
+    },
+    {
+      "id": "route_bridge_east",
+      "name": "东跨桥突击线",
+      "tier": "2",
+      "min_width_m": 2.4,
+      "waypoints": [
+        [
+          15.26,
+          3.6,
+          0
+        ],
+        [
+          8.65,
+          3.6,
+          0
+        ],
+        [
+          4.1,
+          3.6,
+          0
+        ]
+      ],
+      "tactical_role": "自东段检修廊经跨桥直抵培养塔 3.6m 检修口：与西跨桥形成东西夹击酸囊的双翼高台，撤离需原路折返。"
+    }
+  ],
+  "cover_clusters": [
+    {
+      "id": "cluster_inner_ring",
+      "description": "内环掩体簇：8 组休眠舱全掩体 / 培养罐半掩体沿 r=10.6m 均布，切碎塔基与中环之间的开阔地",
+      "items": [
+        {
+          "id": "cov_inner_022",
+          "position": [
+            9.79,
+            0,
+            4.06
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 67.5,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_inner_067",
+          "position": [
+            4.06,
+            0,
+            9.79
+          ],
+          "cover_type": "full_2.2m",
+          "size": [
+            2.4,
+            2.2,
+            1.1
+          ],
+          "rotation_y_deg": 22.5,
+          "props": [
+            "prop_cryo_pod"
+          ]
+        },
+        {
+          "id": "cov_inner_112",
+          "position": [
+            -4.06,
+            0,
+            9.79
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": -22.5,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_inner_157",
+          "position": [
+            -9.79,
+            0,
+            4.06
+          ],
+          "cover_type": "full_2.2m",
+          "size": [
+            2.4,
+            2.2,
+            1.1
+          ],
+          "rotation_y_deg": -67.5,
+          "props": [
+            "prop_cryo_pod"
+          ]
+        },
+        {
+          "id": "cov_inner_202",
+          "position": [
+            -9.79,
+            0,
+            -4.06
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": -112.5,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_inner_247",
+          "position": [
+            -4.06,
+            0,
+            -9.79
+          ],
+          "cover_type": "full_2.2m",
+          "size": [
+            2.4,
+            2.2,
+            1.1
+          ],
+          "rotation_y_deg": -157.5,
+          "props": [
+            "prop_cryo_pod"
+          ]
+        },
+        {
+          "id": "cov_inner_292",
+          "position": [
+            4.06,
+            0,
+            -9.79
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 157.5,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_inner_337",
+          "position": [
+            9.79,
+            0,
+            -4.06
+          ],
+          "cover_type": "full_2.2m",
+          "size": [
+            2.4,
+            2.2,
+            1.1
+          ],
+          "rotation_y_deg": 112.5,
+          "props": [
+            "prop_cryo_pod"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cluster_outer_ring",
+      "description": "外环掩体簇：8 组培养罐 / 休眠舱沿 r=16.2m 布置在二层检修廊下缘，切碎廊下通道与舱壁维护道",
+      "items": [
+        {
+          "id": "cov_outer_012",
+          "position": [
+            15.85,
+            0,
+            3.37
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 78,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_outer_348",
+          "position": [
+            15.85,
+            0,
+            -3.37
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 102,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_outer_078",
+          "position": [
+            3.37,
+            0,
+            15.85
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 12,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_outer_102",
+          "position": [
+            -3.37,
+            0,
+            15.85
+          ],
+          "cover_type": "full_2.2m",
+          "size": [
+            2.4,
+            2.2,
+            1.1
+          ],
+          "rotation_y_deg": -12,
+          "props": [
+            "prop_cryo_pod"
+          ],
+          "note": "玩家苏醒的休眠舱（出生点正后方）"
+        },
+        {
+          "id": "cov_outer_168",
+          "position": [
+            -15.85,
+            0,
+            3.37
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": -78,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_outer_192",
+          "position": [
+            -15.85,
+            0,
+            -3.37
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": -102,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_outer_258",
+          "position": [
+            -3.37,
+            0,
+            -15.85
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": -168,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_outer_282",
+          "position": [
+            3.37,
+            0,
+            -15.85
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 168,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cluster_plinth",
+      "description": "塔基平台四角培养罐半掩体（母皇战近身掩体）",
+      "items": [
+        {
+          "id": "cov_plinth_ne",
+          "position": [
+            3.6,
+            1,
+            -3.6
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            1.6,
+            1.1,
+            1.6
+          ],
+          "rotation_y_deg": 45,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_plinth_nw",
+          "position": [
+            -3.6,
+            1,
+            -3.6
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            1.6,
+            1.1,
+            1.6
+          ],
+          "rotation_y_deg": -45,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_plinth_se",
+          "position": [
+            3.6,
+            1,
+            3.6
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            1.6,
+            1.1,
+            1.6
+          ],
+          "rotation_y_deg": 135,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        },
+        {
+          "id": "cov_plinth_sw",
+          "position": [
+            -3.6,
+            1,
+            3.6
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            1.6,
+            1.1,
+            1.6
+          ],
+          "rotation_y_deg": -135,
+          "props": [
+            "prop_bio_tank_half"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cluster_catwalk",
+      "description": "二层检修廊上的检修箱半掩体（高台对射掩体）",
+      "items": [
+        {
+          "id": "cov_catwalk_030",
+          "position": [
+            14.38,
+            3.6,
+            8.3
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 60,
+          "props": [
+            "prop_supply_crate"
+          ]
+        },
+        {
+          "id": "cov_catwalk_150",
+          "position": [
+            -14.38,
+            3.6,
+            8.3
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": -60,
+          "props": [
+            "prop_supply_crate"
+          ]
+        },
+        {
+          "id": "cov_catwalk_210",
+          "position": [
+            -14.38,
+            3.6,
+            -8.3
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": -120,
+          "props": [
+            "prop_supply_crate"
+          ]
+        },
+        {
+          "id": "cov_catwalk_330",
+          "position": [
+            14.38,
+            3.6,
+            -8.3
+          ],
+          "cover_type": "half_1.1m",
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 120,
+          "props": [
+            "prop_supply_crate"
+          ]
+        }
+      ]
+    }
+  ],
+  "spawn_points": {
+    "player_spawn": {
+      "position": [
+        -1.9,
+        0,
+        14
+      ],
+      "yaw_deg": -7.7,
+      "facing": [
+        0.134,
+        0,
+        -0.991
+      ],
+      "note": "苏醒于南侧休眠舱阵列之间的通道口（cov_outer_102 / cov_outer_078 之间），面朝中央培养主塔；与两侧钢肋立柱净空均 > 1.2m"
+    },
+    "vent_spawns": [
+      [
+        16.11,
+        2.8,
+        9.3
+      ],
+      [
+        -9.3,
+        2.8,
+        16.11
+      ],
+      [
+        -16.11,
+        2.8,
+        9.3
+      ],
+      [
+        -16.11,
+        2.8,
+        -9.3
+      ],
+      [
+        -9.3,
+        2.8,
+        -16.11
+      ],
+      [
+        9.3,
+        2.8,
+        -16.11
+      ],
+      [
+        16.11,
+        2.8,
+        -9.3
+      ]
+    ],
+    "rib_perches": [
+      [
+        13.09,
+        6.2,
+        3.51
+      ],
+      [
+        3.51,
+        6.2,
+        13.09
+      ],
+      [
+        -3.51,
+        6.2,
+        13.09
+      ],
+      [
+        -13.09,
+        6.2,
+        3.51
+      ],
+      [
+        -13.09,
+        6.2,
+        -3.51
+      ],
+      [
+        -3.51,
+        6.2,
+        -13.09
+      ],
+      [
+        3.51,
+        6.2,
+        -13.09
+      ],
+      [
+        13.09,
+        6.2,
+        -3.51
+      ]
+    ],
+    "hull_breaches": [
+      [
+        -17.4,
+        0,
+        -7.2
+      ],
+      [
+        17.4,
+        0,
+        7.2
+      ]
+    ],
+    "nest_cores": [
+      [
+        -16.6,
+        0,
+        0
+      ],
+      [
+        16.6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        -16.6
+      ]
+    ],
+    "boss_spawn": {
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "note": "母皇自培养主塔裂口破塔而出"
+    },
+    "escape_pod": {
+      "position": [
+        0,
+        0,
+        17.9
+      ],
+      "note": "南侧逃生舱舱位（胜利触发点）"
+    }
+  },
+  "sightline_corridors": [
+    {
+      "id": "sight_spawn_to_spire",
+      "from": [
+        -1.9,
+        1.6,
+        14
+      ],
+      "to": [
+        0,
+        5.6,
+        0
+      ],
+      "note": "出生点 → 中央培养主塔：开场与主菜单镜头的主视轴，途中无全掩体遮挡"
+    },
+    {
+      "id": "sight_boss_reveal",
+      "from": [
+        12.4,
+        2.8,
+        -3.4
+      ],
+      "to": [
+        0,
+        5.8,
+        0
+      ],
+      "note": "母皇破塔演出机位视轴：距塔身 9m 以上、无钢肋遮挡"
+    },
+    {
+      "id": "sight_balcony_overlook",
+      "from": [
+        -1.2,
+        7.6,
+        -17.9
+      ],
+      "to": [
+        0,
+        3.2,
+        0
+      ],
+      "note": "北侧观察平台俯瞰全场：母皇战与破塔演出备用机位"
+    }
+  ],
+  "wetMap": {
+    "description": "冷凝水膜与毒雾积水分布：整舱甲板保留薄水膜，塔基、北气闸与逃生舱舱位为高反射积水区",
+    "zones": [
+      {
+        "id": "wet_spire_base",
+        "type": "circle",
+        "center": [
+          0,
+          0
+        ],
+        "radius_m": 9.5,
+        "roughness_bias": -0.2
+      },
+      {
+        "id": "wet_north_airlock",
+        "type": "circle",
+        "center": [
+          0,
+          -14.5
+        ],
+        "radius_m": 6,
+        "roughness_bias": -0.16
+      },
+      {
+        "id": "wet_pod_bay",
+        "type": "circle",
+        "center": [
+          0,
+          15
+        ],
+        "radius_m": 5.5,
+        "roughness_bias": -0.16
+      },
+      {
+        "id": "wet_outer_ring",
+        "type": "ring",
+        "center": [
+          0,
+          0
+        ],
+        "ring_inner_m": 14.1,
+        "ring_outer_m": 19.5,
+        "roughness_bias": -0.12
+      }
+    ]
+  },
+  "localProbe": {
+    "max_zones": 3,
+    "zones": [
+      {
+        "id": "zone_center_spire",
+        "bounds": [
+          -12,
+          -12,
+          12,
+          12
+        ],
+        "height_range_m": [
+          0,
+          12.5
+        ],
+        "tint_hex": "#7FE8E0"
+      },
+      {
+        "id": "zone_west_airlock",
+        "bounds": [
+          -20,
+          -12,
+          -12,
+          12
+        ],
+        "height_range_m": [
+          0,
+          12.5
+        ],
+        "tint_hex": "#FFB23A"
+      },
+      {
+        "id": "zone_east_airlock",
+        "bounds": [
+          12,
+          -12,
+          20,
+          12
+        ],
+        "height_range_m": [
+          0,
+          12.5
+        ],
+        "tint_hex": "#FFB23A"
+      }
+    ]
+  },
+  "occluders": [
+    {
+      "id": "occ_nest_core_west",
+      "position": [
+        -16.6,
+        0,
+        0
+      ],
+      "size": [
+        2.4,
+        2.6,
+        2.4
+      ],
+      "note": "西气闸寄生巢核（可摧毁目标占位）"
+    },
+    {
+      "id": "occ_nest_core_east",
+      "position": [
+        16.6,
+        0,
+        0
+      ],
+      "size": [
+        2.4,
+        2.6,
+        2.4
+      ],
+      "note": "东气闸寄生巢核"
+    },
+    {
+      "id": "occ_nest_core_north",
+      "position": [
+        0,
+        0,
+        -16.6
+      ],
+      "size": [
+        2.4,
+        2.6,
+        2.4
+      ],
+      "note": "北气闸寄生巢核"
+    },
+    {
+      "id": "occ_airlock_west",
+      "min": [
+        -19.9,
+        0,
+        -2.8
+      ],
+      "max": [
+        -19,
+        4.8,
+        2.8
+      ],
+      "note": "西气闸门框（被生物质封死）"
+    },
+    {
+      "id": "occ_airlock_east",
+      "min": [
+        19,
+        0,
+        -2.8
+      ],
+      "max": [
+        19.9,
+        4.8,
+        2.8
+      ],
+      "note": "东气闸门框"
+    },
+    {
+      "id": "occ_airlock_north",
+      "min": [
+        -2.8,
+        0,
+        -19.9
+      ],
+      "max": [
+        2.8,
+        4.8,
+        -19
+      ],
+      "note": "北气闸门框"
+    }
+  ],
+  "pillars": [
+    {
+      "id": "rib_015",
+      "position": [
+        13.81,
+        0,
+        3.7
+      ],
+      "size": [
+        1,
+        12.5,
+        1
+      ],
+      "rotation_y_deg": 75,
+      "note": "高架钢肋立柱（支撑二层检修廊与顶棚）"
+    },
+    {
+      "id": "rib_075",
+      "position": [
+        3.7,
+        0,
+        13.81
+      ],
+      "size": [
+        1,
+        12.5,
+        1
+      ],
+      "rotation_y_deg": 15,
+      "note": "高架钢肋立柱"
+    },
+    {
+      "id": "rib_105",
+      "position": [
+        -3.7,
+        0,
+        13.81
+      ],
+      "size": [
+        1,
+        12.5,
+        1
+      ],
+      "rotation_y_deg": -15,
+      "note": "高架钢肋立柱"
+    },
+    {
+      "id": "rib_165",
+      "position": [
+        -13.81,
+        0,
+        3.7
+      ],
+      "size": [
+        1,
+        12.5,
+        1
+      ],
+      "rotation_y_deg": -75,
+      "note": "高架钢肋立柱"
+    },
+    {
+      "id": "rib_195",
+      "position": [
+        -13.81,
+        0,
+        -3.7
+      ],
+      "size": [
+        1,
+        12.5,
+        1
+      ],
+      "rotation_y_deg": -105,
+      "note": "高架钢肋立柱"
+    },
+    {
+      "id": "rib_255",
+      "position": [
+        -3.7,
+        0,
+        -13.81
+      ],
+      "size": [
+        1,
+        12.5,
+        1
+      ],
+      "rotation_y_deg": -165,
+      "note": "高架钢肋立柱"
+    },
+    {
+      "id": "rib_285",
+      "position": [
+        3.7,
+        0,
+        -13.81
+      ],
+      "size": [
+        1,
+        12.5,
+        1
+      ],
+      "rotation_y_deg": 165,
+      "note": "高架钢肋立柱"
+    },
+    {
+      "id": "rib_345",
+      "position": [
+        13.81,
+        0,
+        -3.7
+      ],
+      "size": [
+        1,
+        12.5,
+        1
+      ],
+      "rotation_y_deg": 105,
+      "note": "高架钢肋立柱"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_culture_spire",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "radius": 3.2,
+      "height": 11.6,
+      "note": "中央破损生物培养主塔（唯一主地标）"
+    },
+    {
+      "id": "lm_escape_pod",
+      "position": [
+        0,
+        0,
+        17.9
+      ],
+      "size": [
+        4.4,
+        3.4,
+        2.6
+      ],
+      "note": "南侧逃生舱舱体（胜利触发点，舱门朝 -Z）"
+    }
+  ]
+}

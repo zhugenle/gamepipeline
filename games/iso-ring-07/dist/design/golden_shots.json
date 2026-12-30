@@ -1,0 +1,231 @@
+{
+  "schema": "action-fps-pipeline/golden-shots/v2",
+  "project_slug": "3a-fps-boss-2d-hud-12272347",
+  "contact_sheet_layout": "2x4",
+  "resolution_per_shot": [
+    960,
+    540
+  ],
+  "shots": [
+    {
+      "id": "shot_01_spawn_hero_vista",
+      "index": 1,
+      "title": "01 // 苏醒点全景 · 培养主塔与冷青毒雾",
+      "position": [
+        -1.9,
+        1.7,
+        14
+      ],
+      "target": [
+        0,
+        5.2,
+        0
+      ],
+      "lookAt": [
+        0,
+        5.2,
+        0
+      ],
+      "fov": 68,
+      "focal_subject": "中央破损生物培养主塔（顶部断裂、菌毯缠绕、冷青毒雾涌出）与其后方的环形钛钢舱壁",
+      "foreground_framing": "南侧中环甲板的冷凝水膜反光、地面排水格栅与撤离箭头喷漆、左右钢肋立柱与内环休眠舱掩体的冷暖受光",
+      "midground_focus": "内环培养罐掩体簇、塔基八角平台与四条正交斜坡",
+      "background_megastructure": "二层金属检修廊环、高架钢肋与顶棚环形桁架、舷窗外青紫星云",
+      "anti_bare_floor_anchor": "中景 8 组内环掩体 + 塔基斜坡与菌毯增生 + 左右跨桥与钢肋立柱切碎甲板，裸地占比 < 14%"
+    },
+    {
+      "id": "shot_02_fp_weapon_inspect",
+      "index": 2,
+      "title": "02 // 第一人称持枪手臂视模检视",
+      "position": [
+        2.4,
+        1.62,
+        11.6
+      ],
+      "target": [
+        -7.5,
+        2.4,
+        3.5
+      ],
+      "lookAt": [
+        -7.5,
+        2.4,
+        3.5
+      ],
+      "fov": 62,
+      "focal_subject": "第一人称 player_arms 双手规范握持 HX-7 脉冲步枪（零穿模、零悬空、袖口退到视锥外）+ 实景金属倒角高光",
+      "foreground_framing": "右下前景战术手套前臂与枪身拉丝钛合金倒角、枪口冷青待机辉光",
+      "midground_focus": "西南内环休眠舱全掩体与培养罐半掩体、地面积水倒影",
+      "background_megastructure": "西侧二层检修廊与跨桥、高架钢肋、西气闸琥珀警灯",
+      "anti_bare_floor_anchor": "掩体簇 + 斜坡 + 菌毯增生与地面格栅切碎甲板，持枪前景与背景光影统一"
+    },
+    {
+      "id": "shot_03_inner_ring_choke",
+      "index": 3,
+      "title": "03 // 内环交火咽喉 · 斜坡与检修廊交汇",
+      "position": [
+        9.2,
+        1.75,
+        1.4
+      ],
+      "target": [
+        2.5,
+        2,
+        -9.5
+      ],
+      "lookAt": [
+        2.5,
+        2,
+        -9.5
+      ],
+      "fov": 64,
+      "focal_subject": "内环近塔道与东北对角斜坡的交汇咽喉：幼体群自斜坡与检修廊下缘扑下的主交火带",
+      "foreground_framing": "东侧塔基斜坡边缘、地面排水格栅与冷凝水反光",
+      "midground_focus": "东北内环休眠舱全掩体、斜坡钢肋与菌毯缠绕的塔基",
+      "background_megastructure": "北侧二层检修廊、北气闸琥珀警灯与观察平台",
+      "anti_bare_floor_anchor": "斜坡 + 掩体簇 + 塔基菌毯 + 钢肋立柱构成连续遮挡，裸地占比 < 16%"
+    },
+    {
+      "id": "shot_04_outer_corridor_flank",
+      "index": 4,
+      "title": "04 // 外环舱壁维护道（>=90° 转角侧翼）",
+      "position": [
+        -17.8,
+        1.8,
+        6.5
+      ],
+      "target": [
+        -11.5,
+        2.4,
+        -5.5
+      ],
+      "lookAt": [
+        -11.5,
+        2.4,
+        -5.5
+      ],
+      "fov": 65,
+      "focal_subject": "自西侧外环维护道斜切向西北的侧翼通道：弧形舱壁管束、阀组、警示标牌与二层检修廊下缘的钢梁",
+      "foreground_framing": "近景弧形舱壁铆钉板、外环培养罐半掩体与地面线缆桥架",
+      "midground_focus": "画面左前的西气闸寄生巢核与被生物质封死的门框、高架钢肋立柱与青绿酸蚀痕",
+      "background_megastructure": "西北对角斜坡与二层检修廊、破损舱壁裂口、远端北气闸琥珀警灯与顶棚桁架",
+      "anti_bare_floor_anchor": "舱壁管束 + 掩体 + 线缆桥架 + 地面格栅连续铺满，零空廊感"
+    },
+    {
+      "id": "shot_05_catwalk_overlook",
+      "index": 5,
+      "title": "05 // 二层金属检修廊制高点俯瞰",
+      "position": [
+        13.6,
+        5.3,
+        9.2
+      ],
+      "target": [
+        -8.5,
+        0.8,
+        4.5
+      ],
+      "lookAt": [
+        -8.5,
+        0.8,
+        4.5
+      ],
+      "fov": 70,
+      "focal_subject": "三层垂直高差（甲板 / 塔基 1.0m / 检修廊 3.6m）与环形战场拓扑",
+      "foreground_framing": "二层检修廊防滑钢格栅、1.1m 护栏与检修箱半掩体",
+      "midground_focus": "西南内环掩体簇、塔基平台与四条斜坡的立体动线",
+      "background_megastructure": "中央培养主塔侧面、西侧跨桥与对向检修廊、顶棚环形桁架",
+      "anti_bare_floor_anchor": "高视角清晰呈现 24 组掩体与斜坡钢肋，任意无遮挡跨度 <= 8.2m"
+    },
+    {
+      "id": "shot_06_boss_spire_breach",
+      "index": 6,
+      "title": "06 // 母皇破塔地标压迫",
+      "position": [
+        8.6,
+        1.8,
+        -6
+      ],
+      "target": [
+        0,
+        4.6,
+        0
+      ],
+      "lookAt": [
+        0,
+        4.6,
+        0
+      ],
+      "fov": 60,
+      "subject_anchor": [
+        2.62,
+        2.2,
+        -1.83
+      ],
+      "subject_note": "母皇实体锚定于培养塔朝向机位的外壁（r=3.4m），上半身、双侧酸囊与胸口核心必须完整入画，不得只拍空塔",
+      "focal_subject": "异形母皇自培养主塔裂口破塔而出（必须实拍母皇实体、双侧酸囊与胸口核心发光）",
+      "foreground_framing": "东北内环休眠舱全掩体斜角、地面冷凝水倒影与菌毯增生",
+      "midground_focus": "母皇镰状前肢、双侧荧光酸囊与胸口赤红核心",
+      "background_megastructure": "崩断的培养塔钢箍、塔顶涌出的冷青毒雾与被撞碎的顶棚桁架",
+      "anti_bare_floor_anchor": "掩体簇 + 塔基菌毯 + 飞溅碎片与毒雾体积光充实地面层次"
+    },
+    {
+      "id": "shot_07_hard_edge_metal_closeup",
+      "index": 7,
+      "title": "07 // 硬边金属倒角与湿滑反光微距特写",
+      "position": [
+        1.9,
+        1.35,
+        11.4
+      ],
+      "target": [
+        2.97,
+        1.2,
+        10.56
+      ],
+      "lookAt": [
+        2.97,
+        1.2,
+        10.56
+      ],
+      "fov": 42,
+      "focal_subject": "休眠舱掩体的拉丝枪铁实体倒角高光、铆钉扣件与冷凝水膜反射细节",
+      "foreground_framing": "休眠舱端面的铆钉扣件、生命指示灯与冷凝水珠",
+      "midground_focus": "2.2m 休眠舱外壳的 4K PBR 金属纹理、实体几何倒角高光线与拉丝枪铁粗糙度变化",
+      "background_megastructure": "虚化的东侧内环掩体、跨桥钢肋与东气闸琥珀警灯光斑",
+      "anti_bare_floor_anchor": "紧贴掩体簇微距构图，验证金属 >= 40% / 反射 >= 70% 与倒角锐度"
+    },
+    {
+      "id": "shot_08_combat_fire_freeze",
+      "index": 8,
+      "title": "08 // 实战开火火光与酸液溅射定格",
+      "position": [
+        2.2,
+        1.72,
+        11.4
+      ],
+      "target": [
+        -6.5,
+        1.6,
+        4.2
+      ],
+      "lookAt": [
+        -6.5,
+        1.6,
+        4.2
+      ],
+      "fov": 64,
+      "subject_anchor": [
+        -2.4,
+        0,
+        7.6
+      ],
+      "subject_note": "至少 3 只寄生幼体位于机位与目标点之间 5–8m 的甲板上并处于中弹硬直 / 酸囊破裂状态，不得对着空地开火",
+      "focal_subject": "实战持枪开火瞬间：冷青枪口焰 + 飞行弹道 + 命中寄生幼体迸发的软条带火花与酸液溅射",
+      "foreground_framing": "前景第一人称手臂持枪后坐瞬间 + 枪口冷青多瓣火光与抛壳",
+      "midground_focus": "西南内环幼体群中弹硬直、青绿酸囊破裂溅射",
+      "background_megastructure": "西侧二层检修廊、跨桥钢肋与西气闸琥珀警灯",
+      "anti_bare_floor_anchor": "掩体簇 + 火花倒影 + 冷凝水高光层次丰富饱满"
+    }
+  ]
+}

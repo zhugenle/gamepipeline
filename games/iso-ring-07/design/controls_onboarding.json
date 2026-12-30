@@ -1,0 +1,415 @@
+{
+  "schema": "action-fps-pipeline/controls-onboarding/v1",
+  "project_slug": "3a-fps-boss-2d-hud-12272347",
+  "input_profile": {
+    "pointer_lock_hint": "点击画面锁定鼠标进入第一人称；按 [ESC] 暂停并调整灵敏度 / FOV / 音量，按 [H] 随时展开完整键位速查。",
+    "default_sensitivity": 1,
+    "default_fov": 70,
+    "camera_toggle_supported": false,
+    "settings_adjustable": [
+      "masterVolume",
+      "sfxVolume",
+      "bgmVolume",
+      "mouseSensitivity",
+      "fov",
+      "invertY",
+      "showGuidance",
+      "enablePrologue",
+      "difficulty"
+    ]
+  },
+  "keybindings": [
+    {
+      "action_id": "move",
+      "keys": [
+        "W",
+        "A",
+        "S",
+        "D"
+      ],
+      "label": "全向移动",
+      "category": "movement",
+      "description": "在环形甲板、塔基平台与二层检修廊之间走位",
+      "show_in_hud_legend": true
+    },
+    {
+      "action_id": "sprint_jump",
+      "keys": [
+        "Shift",
+        "Space"
+      ],
+      "label": "冲刺 / 跳跃",
+      "category": "movement",
+      "description": "冲刺脱离酸液落点与冲锋预警带；跳跃可登上 1.1m 半掩体",
+      "show_in_hud_legend": true
+    },
+    {
+      "action_id": "crouch",
+      "keys": [
+        "C"
+      ],
+      "label": "蹲伏",
+      "category": "movement",
+      "description": "蹲入 1.1m 培养罐半掩体后射击，降低被幼体扑击命中率",
+      "show_in_hud_legend": false
+    },
+    {
+      "action_id": "fire",
+      "keys": [
+        "LMB"
+      ],
+      "label": "开火 / 部署",
+      "category": "combat",
+      "description": "脉冲步枪连射、热能霰弹泵动喷射；持部署器时为精确部署哨戒机枪",
+      "show_in_hud_legend": true
+    },
+    {
+      "action_id": "ads",
+      "keys": [
+        "RMB"
+      ],
+      "label": "精确瞄准 (ADS)",
+      "category": "combat",
+      "description": "收束散布点射猎手喉囊、巢核核心与母皇酸囊",
+      "show_in_hud_legend": false
+    },
+    {
+      "action_id": "reload",
+      "keys": [
+        "R"
+      ],
+      "label": "换弹",
+      "category": "combat",
+      "description": "主动装填；准星同步显示环形装填进度",
+      "show_in_hud_legend": true
+    },
+    {
+      "action_id": "weapon_switch",
+      "keys": [
+        "1",
+        "2",
+        "3"
+      ],
+      "label": "切换武装",
+      "category": "weapon",
+      "description": "[1] HX-7 脉冲步枪 · [2] TF-12 热能喷火霰弹炮 · [3] S-3 哨戒机枪部署器",
+      "show_in_hud_legend": true
+    },
+    {
+      "action_id": "tracker_ping",
+      "keys": [
+        "Q"
+      ],
+      "label": "追踪脉冲扫描",
+      "category": "skill",
+      "description": "运动追踪雷达主动扫描：22m 内显形全部寄生体并锁定巢核与 Boss 弱点",
+      "show_in_hud_legend": true
+    },
+    {
+      "action_id": "sentry_quick",
+      "keys": [
+        "E"
+      ],
+      "label": "哨戒机枪部署 / 回收",
+      "category": "skill",
+      "description": "无需切槽，直接把哨戒机枪抛射到准星落点；已有哨戒时按 [E] 回收最近一台",
+      "show_in_hud_legend": true
+    },
+    {
+      "action_id": "stock_bash",
+      "keys": [
+        "F"
+      ],
+      "label": "枪托冲撞",
+      "category": "skill",
+      "description": "任何持枪状态下近身击退并打断幼体扑击与破舱兽冲锋起手（无匕首槽位）",
+      "show_in_hud_legend": true
+    },
+    {
+      "action_id": "objective_panel",
+      "keys": [
+        "TAB"
+      ],
+      "label": "目标与巢核档案",
+      "category": "system",
+      "description": "按住查看三处巢核状态、气闸解锁进度与母皇弱点档案",
+      "show_in_hud_legend": false
+    },
+    {
+      "action_id": "controls_help",
+      "keys": [
+        "H"
+      ],
+      "label": "键位速查",
+      "category": "system",
+      "description": "随时展开 / 收起完整键位表（新手引导完成后仍可调用）",
+      "show_in_hud_legend": true
+    },
+    {
+      "action_id": "pause_settings",
+      "keys": [
+        "ESC"
+      ],
+      "label": "暂停 / 设置",
+      "category": "system",
+      "description": "暂停并调整灵敏度、FOV、音量、引导开关与难度",
+      "show_in_hud_legend": false
+    }
+  ],
+  "ui_guidance_mode": {
+    "mode": "hybrid",
+    "placement": "左中边缘竖排键帽图例 + 屏幕下方动作提示坞（bottom 84–108px，高 <= 64px），二者均严格位于中心 30% 瞄准区之外",
+    "center_clear_pct": 32,
+    "auto_collapse_to_legend_on_complete": true,
+    "action_prompt_dock": {
+      "style": "琥珀 CRT 键帽：亮琥珀填充 + 深色键字 + 2px 钛灰键帽厚度与轻微呼吸描边，键帽右侧接一行等宽短指令",
+      "max_height_px": 64,
+      "bottom_offset_px": [
+        84,
+        108
+      ],
+      "sync_hud_slot_pulse": "按下提示键时同步高亮对应 HUD 武装槽 / 技能槽，让玩家一眼看到『哪个键对应哪个槽』",
+      "long_press_feedback": "需要长按的操作（哨戒回收）用键帽填充进度条表现"
+    },
+    "hud_legend_items": [
+      {
+        "key": "WASD",
+        "label": "移动"
+      },
+      {
+        "key": "SHIFT",
+        "label": "冲刺"
+      },
+      {
+        "key": "LMB",
+        "label": "开火"
+      },
+      {
+        "key": "RMB",
+        "label": "瞄准"
+      },
+      {
+        "key": "1 / 2 / 3",
+        "label": "脉冲步枪 / 热能霰弹炮 / 哨戒部署器"
+      },
+      {
+        "key": "Q",
+        "label": "追踪扫描"
+      },
+      {
+        "key": "E",
+        "label": "哨戒机枪"
+      },
+      {
+        "key": "F",
+        "label": "枪托冲撞"
+      },
+      {
+        "key": "R",
+        "label": "换弹"
+      },
+      {
+        "key": "H",
+        "label": "键位速查"
+      }
+    ]
+  },
+  "onboarding_flow": {
+    "blocking": false,
+    "mode": "story_woven_prologue",
+    "estimated_duration_sec": 30,
+    "skippable": true,
+    "skip_hint": "按 [SPACE] 跳过引导直接进入第一波",
+    "settings_toggle": "设置面板提供 enablePrologue 开关，可随时关闭本引导",
+    "wave_scope": "冷开场 5.6 秒（可跳过）后进入 5 节实景引导，全部在真实隔离环场景内完成；第 5 节部署哨戒机枪后无缝转入 WAVE 01。",
+    "auto_fade_sec": 20,
+    "guided_beats": [
+      {
+        "id": "beat_wake_move",
+        "order": 1,
+        "title": "提前苏醒 · 离开休眠舱",
+        "keys": [
+          "WASD",
+          "SHIFT"
+        ],
+        "taught_action": "全向移动与冲刺",
+        "world_anchor": [
+          -1.8,
+          0,
+          10.2
+        ],
+        "marker_label": "走出休眠舱 · 冲向前方琥珀信标",
+        "narrative_hook": {
+          "speaker": "环务 // RINGWARDEN-7",
+          "faction_color": "#FFB23A",
+          "line": "唤醒程序完成。毒雾还没漫到这里——先离开休眠舱阵列，跟着琥珀信标走。"
+        },
+        "completion_payoff": "信标熄灭 + 面罩 HUD 自检扫描一次 + 雷达启动音"
+      },
+      {
+        "id": "beat_tracker_ping",
+        "order": 2,
+        "title": "运动追踪雷达 · 听，它在动",
+        "keys": [
+          "Q"
+        ],
+        "taught_action": "释放追踪脉冲扫描",
+        "world_anchor": [
+          0,
+          0,
+          9
+        ],
+        "marker_label": "按 [Q] 启动追踪脉冲扫描",
+        "narrative_hook": {
+          "speaker": "环务 // RINGWARDEN-7",
+          "faction_color": "#FFB23A",
+          "line": "通风管里有东西在爬。按 [Q] 扫描——在你的雷达上，它们藏不住。"
+        },
+        "completion_payoff": "扇形雷达扫出一串青绿光点，3 只幼体自通风管扑下"
+      },
+      {
+        "id": "beat_pulse_first_blood",
+        "order": 3,
+        "title": "脉冲步枪 · 精准首杀",
+        "keys": [
+          "LMB",
+          "RMB"
+        ],
+        "taught_action": "主武器连射与右键精确瞄准",
+        "world_anchor": [
+          2.6,
+          0,
+          6.6
+        ],
+        "marker_label": "左键开火 · 右键瞄准击倒幼体",
+        "narrative_hook": {
+          "speaker": "环务 // RINGWARDEN-7",
+          "faction_color": "#FFB23A",
+          "line": "幼体怕脉冲。它们背上的神经节是弱点——右键瞄准，点射。"
+        },
+        "completion_payoff": "命中白叉 + 击杀赤红确认 + 首杀音效"
+      },
+      {
+        "id": "beat_thermal_switch",
+        "order": 4,
+        "title": "热能霰弹炮 · 焚烧幼体群",
+        "keys": [
+          "2",
+          "LMB"
+        ],
+        "taught_action": "按 [2] 切换热能喷火霰弹炮并清群",
+        "world_anchor": [
+          -2.8,
+          0,
+          7.4
+        ],
+        "marker_label": "按 [2] 切换热能霰弹炮 · 一炮烧掉整群",
+        "tactical_slowmo_sec": 0.8,
+        "narrative_hook": {
+          "speaker": "环务 // RINGWARDEN-7",
+          "faction_color": "#FFB23A",
+          "line": "它们成群了。切二号槽——热能霰弹会点燃它们，巢核的生物质护膜也怕这个。"
+        },
+        "completion_payoff": "火舌喷出 + 幼体群被点燃溶解 + 慢动作解除恢复全速"
+      },
+      {
+        "id": "beat_sentry_deploy",
+        "order": 5,
+        "title": "哨戒机枪 · 守住侧翼",
+        "keys": [
+          "E"
+        ],
+        "taught_action": "按 [E] 快捷部署自动哨戒机枪",
+        "world_anchor": [
+          1.4,
+          0,
+          9.6
+        ],
+        "marker_label": "按 [E] 部署哨戒机枪 · 正式开战",
+        "narrative_hook": {
+          "speaker": "环务 // RINGWARDEN-7",
+          "faction_color": "#FFB23A",
+          "line": "你只有一个人，哨戒机枪是你的第二个。把它放在你的盲区——第一波，来了。"
+        },
+        "completion_payoff": "哨戒机枪展开锁定并开火 + 雷达进入战斗模式 + 无缝切入 WAVE 01"
+      }
+    ]
+  },
+  "objective_and_spatial_guidance": {
+    "persistent_tracker": {
+      "placement": "左上角",
+      "content": "当前波次目标 + 剩余敌人 / 巢核护膜与核心状态 + 三处气闸解锁进度 + 生物电荷进度条",
+      "states": [
+        "进行中",
+        "巢核暴露",
+        "气闸解锁",
+        "母皇战",
+        "撤离"
+      ],
+      "compact_mode": "战斗激烈时自动收为一行等宽短句，中心 30% 零遮挡"
+    },
+    "spatial_waypoint": {
+      "type": "3D 世界投影标记 + 屏幕边缘方向标",
+      "anchors": [
+        "三处巢核",
+        "当前最近威胁",
+        "哨戒机枪",
+        "掉落补给",
+        "逃生舱"
+      ],
+      "avoid_center_30": true,
+      "anti_overlap": "多弱点标记采用左 / 右 / 核心三向扇形错位（resolveWeakpointScreenSlot），母皇双酸囊与胸口核心标签永不重叠",
+      "ground_beacon_rule": "任何 3D 地面光环 / 信标必须水平烘焙并仅绕 rotation.y 自转，minY >= groundY + 0.05，严禁穿地",
+      "offscreen_behavior": "目标在视野外时标记贴边显示方向箭头与距离（m）"
+    },
+    "contextual_prompts": [
+      {
+        "id": "low_ammo",
+        "trigger": "弹匣 <= 20%",
+        "text": "按 [R] 换弹",
+        "key": "R"
+      },
+      {
+        "id": "sentry_under_attack",
+        "trigger": "哨戒机枪被酸液腐蚀或被撞毁",
+        "text": "按 [E] 回收哨戒 · 重新布防",
+        "key": "E"
+      },
+      {
+        "id": "nest_core_shielded",
+        "trigger": "对巢核护膜使用脉冲步枪伤害衰减",
+        "text": "按 [2] 用热能霰弹剥开生物质护膜",
+        "key": "2"
+      },
+      {
+        "id": "mod_draft",
+        "trigger": "巢核被摧毁后弹出 3 选 1 战术模组",
+        "text": "按 [1] / [2] / [3] 选择改装",
+        "key": "1-3"
+      },
+      {
+        "id": "boss_weakpoint",
+        "trigger": "母皇酸囊暴露",
+        "text": "集火发光酸囊 · [Q] 扫描可锁定弱点",
+        "key": "Q"
+      },
+      {
+        "id": "escape_pod",
+        "trigger": "母皇死亡演出结束",
+        "text": "进入南侧逃生舱 · 弹射撤离",
+        "key": null
+      }
+    ],
+    "boss_combat_hints": {
+      "placement": "顶中 Boss 血条下方一行等宽短提示，中心 30% 之外",
+      "hints": [
+        "酸囊鼓胀发光 = 酸液扇喷前摇 1.0s：躲进 2.2m 休眠舱掩体",
+        "镰肢高举 = 近身横扫前摇 0.9s：后撤或蹲入 1.1m 半掩体",
+        "直立 + 落点光环 = 酸液重弹 1.15s：移位离开青绿预警圈",
+        "后肢蓄力 + 直线预警带 = 破舱冲撞 1.2s：侧向冲刺或上二层检修廊",
+        "双侧酸囊全毁 → 胸甲崩开：集火胸口核心（2.4x 伤害）"
+      ],
+      "weakpoint_labels": "左酸囊 / 右酸囊 / 胸口核心 三枚标记采用三向扇形错位，靠近中心 30% 时自动上移避让"
+    }
+  }
+}

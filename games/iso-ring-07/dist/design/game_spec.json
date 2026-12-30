@@ -1,0 +1,983 @@
+{
+  "schema": "action-fps-pipeline/game-spec/v2",
+  "project_slug": "3a-fps-boss-2d-hud-12272347",
+  "title": "隔离环七号 // ISO-RING 07",
+  "subtitle": "DEEP-SPACE BIO-CONTAINMENT BREACH",
+  "genre": "sci_fi_bio_horror_action_fps_arena_defense",
+  "perspective": {
+    "primary": "first_person",
+    "secondary_toggle": null,
+    "default_mode": "first_person",
+    "rationale": "全程锁定高精度第一人称：完整挂载 player_arms 双臂视模（每把武装独立握持配置）、解析阻尼后坐、中心 30% 净空准星与扇形运动追踪雷达；不提供第三人称切换，把预算全部投入近距压迫感与 3A 金属/生物质感。"
+  },
+  "core_fantasy": "你是失联深空科考船里唯一醒着的人。环形生物隔离舱的中央培养主塔正在向外吐出冷青毒雾，三处气闸被寄生巢核封死，通风管与高架钢肋上挂满了会扑下来的东西——用一把高频脉冲步枪、一门热能喷火霰弹炮和一台可部署的自动哨戒机枪，在琥珀警灯与星云冷光交织的湿滑钛钢甲板上守住环形阵地，打爆巢核，再把破塔而出的异形母皇连同它的双侧酸囊与胸口核心一起送回塔里，最后冲进逃生舱。",
+  "target_platform": {
+    "resolution": "1920x1080",
+    "target_fps": 60,
+    "p95_frame_budget_ms": 33.33,
+    "input": [
+      "keyboard_mouse_pointer_lock"
+    ]
+  },
+  "movement_and_controls": {
+    "base_walk_speed_mps": 6.2,
+    "sprint_speed_mps": 9,
+    "crouch_speed_mps": 3.6,
+    "jump_velocity_mps": 6.6,
+    "gravity_mps2": 18.5,
+    "step_height_m": 0.45,
+    "capsule_radius_m": 0.42,
+    "capsule_height_m": 1.75,
+    "eye_height_m": 1.6,
+    "crouch_eye_height_m": 1.05,
+    "max_climbable_slope_deg": 35,
+    "universal_actions": [
+      {
+        "id": "skill_tracker_ping",
+        "name": "追踪脉冲扫描（运动追踪雷达主动扫描）",
+        "key": "KeyQ",
+        "cooldown_sec": 12,
+        "effect": "向四周释放 22m 半径的扇形追踪脉冲：穿透舱壁与检修廊显形所有寄生体 5s、在雷达上锁定巢核与 Boss 弱点，并使被扫到的幼体短暂硬直 0.4s。"
+      },
+      {
+        "id": "skill_sentry_quick",
+        "name": "哨戒机枪快捷部署 / 回收",
+        "key": "KeyE",
+        "cooldown_sec": 1.5,
+        "effect": "无需切换槽位，直接把哨戒机枪抛射部署到准星落点（12m 内平整甲板）；场上已有哨戒时按 [E] 回收最近一台并返还 60% 弹药。"
+      },
+      {
+        "id": "skill_stock_bash",
+        "name": "枪托冲撞（通用近身反制，非匕首槽位）",
+        "key": "KeyF",
+        "cooldown_sec": 2.5,
+        "effect": "任何持枪状态下用当前武器枪托/护木猛击：2.4m 扇形判定，伤害 45，击退 2.6m 并打断幼体扑击与破舱兽冲锋起手。"
+      },
+      {
+        "id": "action_sprint_jump_crouch",
+        "name": "冲刺 / 跳跃 / 蹲伏",
+        "key": "ShiftLeft+Space+KeyC",
+        "cooldown_sec": 0,
+        "effect": "Shift 冲刺（消耗体力条 4.5s 续航），Space 跳跃（可跃上 1.1m 半掩体），C 蹲伏进入 1.1m 掩体后射击位并降低被扑击命中率。"
+      }
+    ]
+  },
+  "loadout_archetype": "阵地防守型 × 工业特种重装：高频脉冲主武器 + 热能喷火霰弹重炮 + 可部署自动哨戒机枪 + 追踪脉冲/枪托冲撞（无匕首槽位）",
+  "weapons": [
+    {
+      "id": "wpn_pulse_rifle",
+      "slot": 1,
+      "name": "HX-7 高频脉冲突击步枪",
+      "code": "HX-7",
+      "category": "primary_automatic_pulse_rifle",
+      "role": "中近距全能主力：高频脉冲连射，腰射压制幼体群，ADS 收束散布点射猎手喉囊与 Boss 酸囊；脉冲弹对生物甲壳有额外穿透。",
+      "gripMode": "two_handed",
+      "viewmodel_grip_profile": {
+        "gripMode": "two_handed",
+        "hideLeftArm": false,
+        "hipOffset": [
+          0.24,
+          -0.22,
+          -0.46
+        ],
+        "adsOffset": [
+          0,
+          -0.145,
+          -0.34
+        ],
+        "armPoseR": {
+          "position": [
+            0,
+            -0.02,
+            0.14
+          ],
+          "rotationDeg": [
+            -4,
+            2,
+            0
+          ],
+          "socket": "socket_grip_r"
+        },
+        "armPoseL": {
+          "position": [
+            -0.04,
+            -0.01,
+            -0.17
+          ],
+          "rotationDeg": [
+            8,
+            22,
+            -14
+          ],
+          "socket": "socket_grip_l"
+        }
+      },
+      "fire_mode": "full_auto_pulse_burst",
+      "damage_body": 26,
+      "crit_multiplier": 1.8,
+      "carapace_penetration_mult": 1.25,
+      "fire_rate_rpm": 620,
+      "magazine_size": 36,
+      "reserve_ammo": 288,
+      "reload_sec": 1.7,
+      "projectile_speed_mps": 140,
+      "effective_range_m": [
+        3,
+        34
+      ],
+      "signature_mechanic": "每第 12 发为『谐振脉冲弹』：命中同一目标时引爆其体内生物电，造成 1.6x 伤害并附带 0.5s 神经硬直（对 Boss 弱点同样生效）。",
+      "recoil_profile": {
+        "pitch_kick_deg": 0.9,
+        "yaw_jitter_deg": 0.4,
+        "z_kickback_m": 0.036,
+        "spring_stiffness": 240,
+        "spring_damping": 22,
+        "camera_shake_trauma": 0.13
+      },
+      "muzzle_flash_profile": {
+        "core_hex": "#E9FBFF",
+        "outer_hex": "#39E6D8",
+        "point_light_intensity": 4,
+        "spark_burst_count": 12,
+        "tracer_hex": "#5CF2E6"
+      },
+      "upgrade_tiers": [
+        {
+          "tier": 1,
+          "label": "MK-I 标准脉冲",
+          "damage_mult": 1,
+          "rpm_mult": 1,
+          "mag_bonus": 0
+        },
+        {
+          "tier": 2,
+          "label": "MK-II 高频谐振",
+          "damage_mult": 1.18,
+          "rpm_mult": 1.08,
+          "mag_bonus": 8
+        },
+        {
+          "tier": 3,
+          "label": "MK-III 过载线圈",
+          "damage_mult": 1.38,
+          "rpm_mult": 1.15,
+          "mag_bonus": 14
+        }
+      ]
+    },
+    {
+      "id": "wpn_thermal_scatter",
+      "slot": 2,
+      "name": "TF-12 热能喷火霰弹炮",
+      "code": "TF-12",
+      "category": "heavy_incendiary_scatter_cannon",
+      "role": "近距清群与焚毁生物质：一次泵动喷射 8 枚热能弹丸并带出短促火舌，点燃目标造成持续灼烧；专治幼体群、巢核生物质与酸液猎手（灼烧时无法喷酸）。",
+      "gripMode": "two_handed",
+      "viewmodel_grip_profile": {
+        "gripMode": "two_handed",
+        "hideLeftArm": false,
+        "hipOffset": [
+          0.26,
+          -0.25,
+          -0.45
+        ],
+        "adsOffset": [
+          0,
+          -0.155,
+          -0.36
+        ],
+        "armPoseR": {
+          "position": [
+            0.01,
+            -0.03,
+            0.16
+          ],
+          "rotationDeg": [
+            -6,
+            0,
+            2
+          ],
+          "socket": "socket_grip_r"
+        },
+        "armPoseL": {
+          "position": [
+            -0.05,
+            -0.03,
+            -0.14
+          ],
+          "rotationDeg": [
+            12,
+            28,
+            -18
+          ],
+          "socket": "socket_grip_l"
+        }
+      },
+      "fire_mode": "pump_incendiary_pellets",
+      "pellets_per_shot": 8,
+      "damage_body": 15,
+      "burn_dps": 6,
+      "burn_duration_sec": 3,
+      "crit_multiplier": 1.45,
+      "fire_rate_rpm": 86,
+      "magazine_size": 6,
+      "reserve_ammo": 48,
+      "reload_sec": 2.2,
+      "projectile_speed_mps": 95,
+      "effective_range_m": [
+        1.5,
+        16
+      ],
+      "signature_mechanic": "2.5s 内连续第 3 发升级为『熔芯弹』：1.6x 伤害并产生 2.4m 火焰冲击，点燃范围内全部寄生体；熔芯弹命中巢核可直接剥开外层生物质。",
+      "recoil_profile": {
+        "pitch_kick_deg": 3.6,
+        "yaw_jitter_deg": 1.1,
+        "z_kickback_m": 0.088,
+        "spring_stiffness": 175,
+        "spring_damping": 18,
+        "camera_shake_trauma": 0.38
+      },
+      "muzzle_flash_profile": {
+        "core_hex": "#FFF3C4",
+        "outer_hex": "#FF7A1F",
+        "point_light_intensity": 7.2,
+        "spark_burst_count": 30,
+        "tracer_hex": "#FF9A3C"
+      },
+      "upgrade_tiers": [
+        {
+          "tier": 1,
+          "label": "MK-I 热能霰弹",
+          "damage_mult": 1,
+          "pellet_bonus": 0,
+          "mag_bonus": 0
+        },
+        {
+          "tier": 2,
+          "label": "MK-II 宽幅火舌",
+          "damage_mult": 1.2,
+          "pellet_bonus": 2,
+          "mag_bonus": 2
+        },
+        {
+          "tier": 3,
+          "label": "MK-III 熔流核心",
+          "damage_mult": 1.4,
+          "pellet_bonus": 4,
+          "mag_bonus": 4
+        }
+      ]
+    },
+    {
+      "id": "gadget_sentry_turret",
+      "slot": 3,
+      "name": "S-3 自动哨戒机枪部署器",
+      "code": "S-3",
+      "category": "deployable_auto_sentry",
+      "role": "阵地防守核心：部署后自动索敌的扇形扫描机枪，为玩家守住侧翼与背后；可被重壳破舱兽撞毁、被酸液腐蚀，需要回收补给与重新布防。",
+      "gripMode": "one_handed",
+      "viewmodel_grip_profile": {
+        "gripMode": "one_handed",
+        "hideLeftArm": true,
+        "hipOffset": [
+          0.27,
+          -0.23,
+          -0.4
+        ],
+        "adsOffset": [
+          0.06,
+          -0.16,
+          -0.34
+        ],
+        "armPoseR": {
+          "position": [
+            0,
+            -0.02,
+            0.12
+          ],
+          "rotationDeg": [
+            -2,
+            -3,
+            0
+          ],
+          "socket": "socket_grip_r"
+        },
+        "armPoseL": {
+          "position": [
+            -0.48,
+            -0.46,
+            0.18
+          ],
+          "rotationDeg": [
+            0,
+            0,
+            0
+          ],
+          "socket": "hidden_tucked"
+        }
+      },
+      "fire_mode": "deploy_turret_at_crosshair",
+      "deploy_range_m": 12,
+      "deploy_time_sec": 1.2,
+      "max_active_sentries": 2,
+      "sentry_stats": {
+        "hp": 180,
+        "damage_per_shot": 12,
+        "fire_rate_rpm": 480,
+        "acquire_radius_m": 16,
+        "scan_arc_deg": 120,
+        "ammo_capacity": 220,
+        "turn_rate_deg_per_sec": 160,
+        "acid_corrosion_dps": 14
+      },
+      "signature_mechanic": "哨戒机枪与玩家雷达同频：被 [Q] 追踪脉冲扫到的目标会优先成为哨戒索敌对象，形成『扫描—锁定—压制』闭环；哨戒击杀同样积累生物电荷。",
+      "recoil_profile": {
+        "pitch_kick_deg": 1.2,
+        "yaw_jitter_deg": 0.2,
+        "z_kickback_m": 0.02,
+        "spring_stiffness": 210,
+        "spring_damping": 24,
+        "camera_shake_trauma": 0.05
+      },
+      "muzzle_flash_profile": {
+        "core_hex": "#FFF7D6",
+        "outer_hex": "#FFB23A",
+        "point_light_intensity": 2.6,
+        "spark_burst_count": 8,
+        "tracer_hex": "#FFC857"
+      },
+      "upgrade_tiers": [
+        {
+          "tier": 1,
+          "label": "MK-I 单管哨戒",
+          "damage_mult": 1,
+          "max_sentries": 2,
+          "ammo_mult": 1
+        },
+        {
+          "tier": 2,
+          "label": "MK-II 双联装",
+          "damage_mult": 1.25,
+          "max_sentries": 2,
+          "ammo_mult": 1.4
+        },
+        {
+          "tier": 3,
+          "label": "MK-III 三机联网",
+          "damage_mult": 1.5,
+          "max_sentries": 3,
+          "ammo_mult": 1.8
+        }
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_parasite_larva",
+      "name": "寄生幼体",
+      "role": "swarm_leaper",
+      "rig_mode": "organic_short_b",
+      "silhouette": "约 1.2m 长无眼六足幼体：前倾扁平头冠、背部一串发光青绿神经节、尾部悬垂半透明酸囊；成群自通风管与高架钢肋扑下",
+      "hp_standard": 46,
+      "speed_mps": 7.2,
+      "spawn_sources": [
+        "通风管口",
+        "高架钢肋",
+        "培养塔裂口"
+      ],
+      "attack": {
+        "weapon": "leap_pounce",
+        "damage_per_hit": 12,
+        "cooldown_sec": 1.6,
+        "preferred_range_m": [
+          2,
+          9
+        ],
+        "telegraph_sec": 0.45,
+        "telegraph_visual": "身体后缩弓背 + 背部神经节由青转亮白 + 短促嘶鸣"
+      },
+      "weakpoints": [
+        {
+          "id": "dorsal_ganglion",
+          "socket": "socket_head",
+          "damage_multiplier": 2.2
+        }
+      ],
+      "destructible_parts": [
+        {
+          "id": "tail_acid_sac",
+          "socket": "socket_tail_sac",
+          "hp": 30,
+          "on_destroy": "尾部酸囊爆裂：幼体失去跳跃能力、落地后 1.2s 内被自身酸液灼伤并溅射 1.5m 酸雾",
+          "counterplay": "点射尾部酸囊可一次性清理扑击中的幼体群"
+        }
+      ],
+      "procedural_animation": {
+        "locomotion": "六足贴地疾行 + 脊柱波动",
+        "leap": "蓄力弓背 0.45s 后弹射扑击",
+        "hit_react": "神经节闪烁 + 侧翻硬直 0.3s",
+        "death_fx": "酸囊破裂 + 躯体抽搐溶解"
+      },
+      "score_value": 40,
+      "drops": {
+        "ammo_chance": 0.35,
+        "health_chance": 0.2,
+        "bio_charge": 12
+      }
+    },
+    {
+      "id": "enemy_acid_stalker",
+      "name": "攀壁酸液猎手",
+      "role": "wall_climbing_ranged_spitter",
+      "rig_mode": "organic_short_b",
+      "silhouette": "约 2.1m 高四足攀壁体：修长反关节后肢、喉部鼓胀的荧光酸囊、尾端三根吸附触须；常倒挂在钢肋与检修廊下缘",
+      "hp_standard": 140,
+      "speed_mps": 5.4,
+      "spawn_sources": [
+        "高架钢肋",
+        "二层检修廊下缘",
+        "弧形舱壁高处"
+      ],
+      "attack": {
+        "weapon": "acid_arc_spit",
+        "damage_per_shot": 22,
+        "cooldown_sec": 2.6,
+        "preferred_range_m": [
+          8,
+          20
+        ],
+        "telegraph_sec": 0.7,
+        "telegraph_visual": "喉部酸囊膨胀发光 + 头部后仰 + 抛物线落点青绿预警圈",
+        "puddle": {
+          "duration_sec": 3,
+          "dps": 8,
+          "radius_m": 1.8
+        }
+      },
+      "weakpoints": [
+        {
+          "id": "throat_sac",
+          "socket": "socket_throat_sac",
+          "damage_multiplier": 2,
+          "on_destroy": "喉囊击破后永久失去喷酸能力并转为近身爪击"
+        }
+      ],
+      "destructible_parts": [
+        {
+          "id": "throat_sac",
+          "socket": "socket_throat_sac",
+          "hp": 70,
+          "on_destroy": "酸液倒灌：猎手自身被腐蚀 1.5s 硬直、落地并丧失远程攻击，掉落酸液样本",
+          "counterplay": "热能霰弹点燃同样会使其 3s 内无法喷酸"
+        },
+        {
+          "id": "adhesive_tendrils",
+          "socket": "socket_tail_tip",
+          "hp": 40,
+          "on_destroy": "失去攀壁能力，只能在甲板上爬行",
+          "counterplay": "切断触须可把高台威胁拉回地面"
+        }
+      ],
+      "procedural_animation": {
+        "locomotion": "四足反关节攀爬 + 贴壁倒挂",
+        "aim_stance": "后肢锁死舱壁 + 喉囊鼓胀蓄力",
+        "hit_react": "脱离墙面摆荡 + 酸液溅射",
+        "death_fx": "喉囊爆裂 + 躯体沿舱壁滑落"
+      },
+      "score_value": 90,
+      "drops": {
+        "ammo_chance": 0.5,
+        "health_chance": 0.35,
+        "bio_charge": 26
+      }
+    },
+    {
+      "id": "enemy_shell_breaker",
+      "name": "重壳破舱兽",
+      "role": "armored_heavy_charger",
+      "rig_mode": "organic_short_b",
+      "silhouette": "约 3.6m 长重甲突击体：层叠钛化前壳覆盖头胸、四根粗壮承重肢、背部一排散热呼吸孔、尾部骨锤；撞碎休眠舱掩体推进",
+      "hp_standard": 420,
+      "front_shell_hp": 260,
+      "front_shell_damage_reduction": 0.8,
+      "speed_mps": 3.6,
+      "spawn_sources": [
+        "破损舱壁裂口",
+        "被封死的气闸门"
+      ],
+      "attack": {
+        "weapon": "hull_breaker_charge",
+        "damage_per_hit": 34,
+        "cooldown_sec": 4.2,
+        "preferred_range_m": [
+          4,
+          14
+        ],
+        "telegraph_sec": 1,
+        "telegraph_visual": "前肢刨地 + 前壳缝隙透出琥珀热光 + 地面直线冲锋预警带",
+        "secondary": {
+          "id": "tail_hammer_sweep",
+          "damage": 26,
+          "telegraph_sec": 0.8,
+          "radius_m": 3.4
+        }
+      },
+      "weakpoints": [
+        {
+          "id": "dorsal_spiracles",
+          "socket": "socket_dorsal_spiracles",
+          "damage_multiplier": 2.2,
+          "exposed_condition": "仅在背后或高台俯射时暴露"
+        }
+      ],
+      "destructible_parts": [
+        {
+          "id": "front_shell",
+          "socket": "socket_shell_front",
+          "hp": 260,
+          "on_destroy": "前壳崩裂飞散：正面减伤消失、头部裸露（1.6x 伤害）并触发 1.6s 跪地硬直",
+          "counterplay": "先用哨戒机枪与脉冲步枪削壳，或绕背射击呼吸孔"
+        },
+        {
+          "id": "tail_hammer",
+          "socket": "socket_tail_hammer",
+          "hp": 120,
+          "on_destroy": "尾锤断裂：失去横扫攻击、转身速度 -35%",
+          "counterplay": "断尾后可在其身后安全输出"
+        }
+      ],
+      "procedural_animation": {
+        "locomotion": "四足沉重踏步 + 壳甲抖动",
+        "charge": "1.0s 刨地蓄力后直线冲撞，可撞毁 1.1m 半掩体",
+        "hit_react": "壳甲火星弹开（未破壳时）+ 头部甩动",
+        "death_fx": "壳甲逐片崩落 + 体内酸液喷涌"
+      },
+      "score_value": 180,
+      "drops": {
+        "ammo_chance": 0.75,
+        "health_chance": 0.6,
+        "bio_charge": 55
+      }
+    },
+    {
+      "id": "boss_matriarch",
+      "name": "异形母皇 // THE MATRIARCH",
+      "role": "multi_phase_arena_boss",
+      "is_boss": true,
+      "rig_mode": "organic_hero_full",
+      "silhouette": "约 4.8m 高、6.2m 长的破塔母体：上半身自培养主塔裂口探出，镰状前肢、胸腔中央裸露的脉动核心、左右两侧各一只鼓胀的荧光酸囊、尾部三段骨刃",
+      "hp_standard": 3200,
+      "speed_mps": 3.2,
+      "locomotion_and_tracking": {
+        "continuous_yaw_tracking": true,
+        "turn_rate_deg_per_sec": 95,
+        "movement_modes": [
+          "绕塔爬行",
+          "攀上二层检修廊",
+          "扑击落地",
+          "退回塔身裂口"
+        ],
+        "reposition_nodes": [
+          [
+            0,
+            0,
+            8.6
+          ],
+          [
+            0,
+            0,
+            -8.6
+          ],
+          [
+            8.55,
+            3.6,
+            12.2
+          ],
+          [
+            -8.55,
+            3.6,
+            -12.2
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "note": "实时朝向追踪玩家（yaw = atan2(-dx,-dz)），严禁 lookAt 或固定朝向；每 6–9s 主动换位，不做站桩木桩。锚点避开东西跨桥正下方（桥底净高 3.15m 低于母皇身高）与内环掩体簇；高层锚点位于二层检修廊内缘，母皇躯体向场内悬挑、尾部缠绕廊体；[0,0,0] 为退回塔身裂口的隐蔽位"
+      },
+      "weakpoints": [
+        {
+          "id": "acid_sac_left",
+          "name": "左侧酸囊",
+          "socket": "socket_weakpoint_l",
+          "hp": 380,
+          "damage_multiplier": 2.1,
+          "on_destroy": "酸囊爆裂喷溅：1.4s 破甲硬直 + 永久禁用『酸液扇喷』+ 掉落护甲补给"
+        },
+        {
+          "id": "acid_sac_right",
+          "name": "右侧酸囊",
+          "socket": "socket_weakpoint_r",
+          "hp": 380,
+          "damage_multiplier": 2.1,
+          "on_destroy": "酸囊爆裂：1.4s 破甲硬直 + 酸液重弹抛射数量减半 + 掉落弹药补给"
+        },
+        {
+          "id": "chest_core",
+          "name": "胸口核心",
+          "socket": "socket_weakpoint_core",
+          "hp": 520,
+          "damage_multiplier": 2.4,
+          "exposed_condition": "攻击前摇蓄能时自动张开胸甲暴露，或双侧酸囊全毁后永久裸露",
+          "on_destroy": "核心熔毁：直接打掉 Boss 25% 剩余总血量并进入终局过载"
+        }
+      ],
+      "telegraphed_attacks": [
+        {
+          "id": "acid_fan_spray",
+          "name": "酸液扇喷",
+          "telegraph_sec": 1,
+          "telegraph_cues": "双侧酸囊鼓胀发光 + 头部后仰 + 地面 100° 扇形青绿预警区",
+          "damage": 30,
+          "counterplay": "躲入 2.2m 休眠舱掩体后，或射爆对应酸囊强行打断"
+        },
+        {
+          "id": "sickle_sweep",
+          "name": "镰肢横扫",
+          "telegraph_sec": 0.9,
+          "telegraph_cues": "前肢高举 + 尾部骨刃摩擦火花 + 近身圆环预警",
+          "damage": 32,
+          "radius_m": 5.2,
+          "counterplay": "后撤或蹲入 1.1m 半掩体，趁收招 1.2s 硬直集火胸口核心"
+        },
+        {
+          "id": "acid_mortar_salvo",
+          "name": "酸液重弹抛射",
+          "telegraph_sec": 1.15,
+          "telegraph_cues": "母皇直立 + 酸囊收缩 + 3 枚高亮抛物线落点倒计时光环",
+          "damage": 26,
+          "counterplay": "移位规避落点光环，在直立瞬间集火酸囊"
+        },
+        {
+          "id": "hull_breaker_charge",
+          "name": "破舱冲撞",
+          "telegraph_sec": 1.2,
+          "telegraph_cues": "后肢蓄力下蹲 + 前肢镰刃张开 + 地面直线冲锋预警带",
+          "damage": 36,
+          "counterplay": "侧向冲刺脱离预警带，或在二层检修廊上躲避；撞墙后 1.5s 眩晕"
+        }
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "hp_threshold_ratio": 1,
+          "name": "P1 // 破塔而出",
+          "transition_animation": "自培养主塔裂口撞碎钢箍探出上半身，2.2s 咆哮 + 冷青毒雾喷发",
+          "behavior": "绕塔爬行与近距镰肢横扫为主，交替使用酸液扇喷；每 12s 召唤 3 只幼体自通风管扑下。"
+        },
+        {
+          "phase": 2,
+          "hp_threshold_ratio": 0.65,
+          "name": "P2 // 攀廊猎杀",
+          "transition_animation": "1.2s 震退咆哮 + 尾部骨刃展开 + 爬上二层检修廊",
+          "behavior": "移速 +20%，解锁破舱冲撞与酸液重弹抛射，频繁占据二层检修廊俯射并切断玩家退路；每 16s 召唤 1 只攀壁酸液猎手。"
+        },
+        {
+          "phase": 3,
+          "hp_threshold_ratio": 0.3,
+          "name": "P3 // 核心过载",
+          "transition_animation": "1.1s 胸甲崩开 + 核心高频发光 + 全场琥珀警灯转赤红",
+          "behavior": "胸口核心常驻暴露（2.4x 暴击），组合技压制并周期性喷发毒雾脉冲（需躲入掩体或上高台）；击破核心后触发多段解体。"
+        }
+      ],
+      "death_sequence": {
+        "duration_sec": 2.6,
+        "stages": [
+          "0.0s–0.8s：胸口核心过载白青爆闪，母皇仰身嘶鸣，双侧酸囊连环爆裂喷溅",
+          "0.8s–1.6s：前肢镰刃与尾刃逐段崩飞 + fbm 湍流火球与黑烟 + 慢动作震屏顿帧",
+          "1.6s–2.6s：躯体坍塌回培养主塔裂口，塔内冷青毒雾转为澄澈，逃生舱舱门解锁亮起"
+        ]
+      },
+      "score_value": 1200
+    }
+  ],
+  "boss": {
+    "boss_id": "boss_matriarch",
+    "detail_ref": "enemies[3]（位移节点 / 弱点 / 前摇攻击 / 阶段 / 死亡演出的明细表）",
+    "anti_static_guarantee": "全程实时朝向追踪（yaw = atan2(-dx,-dz)，turn_rate 95°/s），每 6–9s 主动换位并交替地面 / 高台锚点；禁止固定朝向、禁止原地站桩、禁止 lookAt 直接吸附",
+    "phase_transition_rules": [
+      {
+        "phase": 1,
+        "trigger": "北气闸巢核被摧毁 → 破塔演出（4.2s，可跳过）",
+        "invulnerable_sec": 4.2,
+        "note": "演出期间母皇免疫伤害且不攻击；演出结束、名牌收起后才进入 P1"
+      },
+      {
+        "phase": 2,
+        "trigger": "总血量 ≤ 65%",
+        "transition_sec": 1.2,
+        "invulnerable_sec": 1.2,
+        "note": "震退咆哮 + 尾部骨刃展开 + 攀上二层检修廊；过渡期间玩家伤害 -100%，过渡结束 0.6s 内不接攻击"
+      },
+      {
+        "phase": 3,
+        "trigger": "总血量 ≤ 30% 或双侧酸囊全毁",
+        "transition_sec": 1.1,
+        "invulnerable_sec": 1.1,
+        "note": "胸甲崩开、胸口核心常驻暴露、全场琥珀警灯转赤红；过渡期间伤害 -100%"
+      }
+    ],
+    "interrupt_and_stagger_rules": [
+      "酸液扇喷前摇期间击破对应酸囊 → 立即打断本次攻击并触发 1.4s 破甲硬直（硬直期间不出任何攻击）",
+      "破舱冲撞前摇期间被 [F] 枪托冲撞命中，或前摇内对应酸囊 / 核心累计受到 120 伤害 → 打断冲锋并侧翻硬直 1.0s",
+      "胸口核心暴露期间累计伤害达到总血量 25% → 触发 1.6s 过载跪地（核心暴击窗口，弱点倍率额外 +0.3）",
+      "硬直与阶段过渡结束后至少 0.6s 才会接下一次攻击前摇，保证玩家有稳定输出窗口"
+    ],
+    "telegraph_floor_sec": 0.9,
+    "telegraph_contract": "任何攻击在出手前必须有 ≥ 0.9s 的可读前摇（身体姿态 + 发光部位 + 地面预警区三件套），前摇期间玩家可打断或规避",
+    "death_sequence_min_sec": 2.6,
+    "death_sequence_contract": "死亡必须是 ≥ 1.8s 的多段解体演出（核心过载 → 酸囊连环爆裂 → 镰刃尾刃崩飞 → 躯体坍塌回塔身裂口），期间 0.35x 慢动作 + 震屏，结束后才解锁逃生舱",
+    "arena_and_victory": "破塔演出开始时三处气闸保持解锁、逃生舱锁定；母皇死亡演出结束后逃生舱解锁，玩家进入舱位即触发弹射撤离与 2.4s 实机尾声",
+    "camera_and_hud": "顶中 Boss 三段血条 + 双酸囊 / 胸口核心三枚指示灯（中心 30% 之外）；破塔名牌停留 2.2s 并同步标定三处弱点；弱点标记采用左 / 右 / 核心三向扇形错位"
+  },
+  "objectives_and_structures": {
+    "nest_cores": [
+      {
+        "id": "nest_core_west",
+        "position": [
+          -16.6,
+          0,
+          0
+        ],
+        "hp": 520,
+        "guards": [
+          "enemy_parasite_larva",
+          "enemy_acid_stalker"
+        ],
+        "blocks": "西气闸",
+        "on_destroy": "西气闸解锁 + 3 选 1 战术模组 + 生物电荷 +90"
+      },
+      {
+        "id": "nest_core_east",
+        "position": [
+          16.6,
+          0,
+          0
+        ],
+        "hp": 520,
+        "guards": [
+          "enemy_acid_stalker",
+          "enemy_shell_breaker"
+        ],
+        "blocks": "东气闸",
+        "on_destroy": "东气闸解锁 + 3 选 1 战术模组 + 生物电荷 +90"
+      },
+      {
+        "id": "nest_core_north",
+        "position": [
+          0,
+          0,
+          -16.6
+        ],
+        "hp": 520,
+        "guards": [
+          "enemy_parasite_larva",
+          "enemy_acid_stalker",
+          "enemy_shell_breaker"
+        ],
+        "blocks": "北气闸",
+        "on_destroy": "北气闸解锁 + 3 选 1 战术模组 + 生物电荷 +90 + 母皇破塔"
+      }
+    ],
+    "nest_core_mechanic": "巢核外覆生物质护膜（脉冲步枪伤害 -50%），需先用热能喷火霰弹点燃或熔芯弹剥开护膜，再集火内部脉动核心；被点燃的巢核会持续掉血。",
+    "escape_pod": {
+      "id": "escape_pod_bay",
+      "position": [
+        0,
+        0,
+        17.9
+      ],
+      "unlock_condition": "异形母皇死亡演出结束",
+      "victory_trigger": "玩家进入逃生舱舱位即触发弹射撤离（无需额外按键），播放 2.4s 实机尾声后切胜利结算"
+    }
+  },
+  "waves_and_match_loop": {
+    "match_structure": "4 波环形阵地防守（每波以摧毁一处寄生巢核收尾）+ 母皇破塔决战 + 逃生舱撤离",
+    "waves": [
+      {
+        "wave": 1,
+        "title": "WAVE 01 // 通风管异响",
+        "objective": "清理自通风管扑下的寄生幼体，熟悉移动、追踪雷达与脉冲步枪",
+        "target_kills": 8,
+        "concurrent_enemy_cap": 4,
+        "composition": {
+          "enemy_parasite_larva": 8
+        },
+        "between_wave_upgrade": true
+      },
+      {
+        "wave": 2,
+        "title": "WAVE 02 // 西闸封锁",
+        "objective": "摧毁西气闸前的寄生巢核（先用热能霰弹剥开生物质护膜）",
+        "nest_core_id": "nest_core_west",
+        "concurrent_enemy_cap": 5,
+        "composition": {
+          "enemy_parasite_larva": 4,
+          "enemy_acid_stalker": 2
+        },
+        "between_wave_upgrade": true
+      },
+      {
+        "wave": 3,
+        "title": "WAVE 03 // 东闸重壳",
+        "objective": "摧毁东气闸巢核，并用哨戒机枪拖住重壳破舱兽",
+        "nest_core_id": "nest_core_east",
+        "concurrent_enemy_cap": 6,
+        "composition": {
+          "enemy_parasite_larva": 3,
+          "enemy_acid_stalker": 3,
+          "enemy_shell_breaker": 1
+        },
+        "between_wave_upgrade": true
+      },
+      {
+        "wave": 4,
+        "title": "WAVE 04 // 三闸合围",
+        "objective": "摧毁北气闸巢核，触发母皇破塔",
+        "nest_core_id": "nest_core_north",
+        "concurrent_enemy_cap": 7,
+        "composition": {
+          "enemy_parasite_larva": 4,
+          "enemy_acid_stalker": 3,
+          "enemy_shell_breaker": 2
+        },
+        "between_wave_upgrade": true
+      },
+      {
+        "wave": 5,
+        "title": "FINAL // 母皇破塔",
+        "objective": "打爆双侧酸囊与胸口核心，击杀异形母皇",
+        "boss_id": "boss_matriarch",
+        "support_spawns": {
+          "enemy_parasite_larva": 3,
+          "enemy_acid_stalker": 1
+        },
+        "victory_on_boss_defeat": true
+      }
+    ],
+    "victory_condition": "击杀异形母皇后进入逃生舱弹射撤离，播放 2.4 秒实机尾声后进入胜利结算（可按 [SPACE] 立即结算）。",
+    "defeat_condition": "玩家生命值归零且护甲耗尽；可在当前波次起点重试（保留已获得的战术模组）"
+  },
+  "progression": {
+    "system_name": "隔离环应急改装协议 // EMERGENCY REFIT",
+    "between_wave_mod_draft": {
+      "trigger": "每摧毁 1 处寄生巢核或完成第 1 波后，弹出非侵入式 3 选 1 战术模组卡（按 1/2/3 或点击秒选；提供 8s 子弹时间保护窗，不冻结操作）",
+      "pool": [
+        {
+          "id": "mod_resonant_coil",
+          "name": "谐振线圈",
+          "effect": "脉冲步枪射速 +15%，谐振脉冲弹触发间隔由 12 发缩短为 9 发"
+        },
+        {
+          "id": "mod_thermite_core",
+          "name": "铝热弹芯",
+          "effect": "热能霰弹灼烧伤害 +40%，熔芯弹爆炸半径 +0.8m"
+        },
+        {
+          "id": "mod_sentry_link",
+          "name": "哨戒联网",
+          "effect": "哨戒机枪上限 +1，索敌半径 +4m，弹药容量 +40%"
+        },
+        {
+          "id": "mod_capacitor_vest",
+          "name": "电容护甲",
+          "effect": "最大护甲 +35，护甲脱战回充延迟 -0.8s"
+        },
+        {
+          "id": "mod_bio_siphon",
+          "name": "生物虹吸",
+          "effect": "每次击杀立刻回复 16 生命并回收 20% 当前弹匣"
+        },
+        {
+          "id": "mod_tracker_array",
+          "name": "追踪阵列",
+          "effect": "[Q] 追踪脉冲冷却 -35%，显形时间 +2s，被扫到敌人受到伤害 +12%"
+        }
+      ]
+    },
+    "bio_charge_weapon_tier": {
+      "currency": "生物电荷（击杀、击破弱点、摧毁巢核与哨戒击杀均实时获取）",
+      "thresholds": [
+        150,
+        320
+      ],
+      "auto_upgrade": "电荷达到 150 / 320 时自动为当前手持武装升阶至 MK-II / MK-III（弹匣、伤害、射速与 HUD 阶位徽章实时变化），并播放改装完成的琥珀闪光提示"
+    },
+    "in_match_feedback": "所有升级效果实时体现在枪械手感（后坐/射速/弹匣）、伤害数值与 HUD 阶位徽章、哨戒数量指示上"
+  },
+  "difficulty": {
+    "default_tier": "standard",
+    "player_max_hp": 120,
+    "player_max_armor": 80,
+    "armor_regen_delay_sec": 3.2,
+    "armor_regen_rate_per_sec": 24,
+    "post_hit_grace_sec": 0.35,
+    "tiers": [
+      {
+        "id": "recruit",
+        "label": "入门 // RECRUIT",
+        "enemy_damage_mult": 0.65,
+        "enemy_hp_mult": 0.85,
+        "supply_drop_mult": 1.35,
+        "description": "敌伤降低 35%，补给充沛，适合初次接触深空题材的玩家。"
+      },
+      {
+        "id": "standard",
+        "label": "标准 // STANDARD",
+        "is_default": true,
+        "enemy_damage_mult": 1,
+        "enemy_hp_mult": 1,
+        "supply_drop_mult": 1,
+        "description": "推荐默认：凭走位、掩体与护甲回复即可完整通关至击杀母皇。"
+      },
+      {
+        "id": "veteran",
+        "label": "老兵 // VETERAN",
+        "enemy_damage_mult": 1.35,
+        "enemy_hp_mult": 1.2,
+        "supply_drop_mult": 0.85,
+        "description": "敌伤 +35%、巢核与母皇更耐打，考验哨戒布防与弱点爆发。"
+      }
+    ]
+  },
+  "hud_and_feedback_contract": {
+    "motion_tracker_radar": {
+      "shape": "扇形（复古科幻运动追踪雷达）",
+      "placement": "左下象限，扇面朝上对应玩家朝向，半径 190px（1080p）",
+      "range_m": 24,
+      "sweep_period_sec": 1.6,
+      "blips": "幼体=青绿小点、猎手=琥珀三角、破舱兽=琥珀方块、巢核=脉动环、母皇=赤红大斑",
+      "center_clear_pct": 30
+    },
+    "crosshair": {
+      "dynamic_spread": true,
+      "hitmarker_white": "body_hit",
+      "hitmarker_gold_double": "crit_or_weakpoint",
+      "hitmarker_crimson_x": "kill_confirm",
+      "reload_arc": true,
+      "center_30pct_occlusion": 0
+    },
+    "damage_feedback": {
+      "directional_hit_arc": true,
+      "acid_exposure_edge_tint_hex": "#7CFF5A",
+      "low_hp_heartbeat_pulse_threshold": 0.35,
+      "rgb_chroma_kick_on_heavy_hit": true
+    },
+    "boss_bar": {
+      "placement": "顶中",
+      "segments": "总血量 + 双侧酸囊 + 胸口核心三枚弱点指示灯",
+      "phase_markers": true
+    }
+  }
+}

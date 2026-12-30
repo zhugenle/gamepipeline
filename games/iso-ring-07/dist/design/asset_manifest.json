@@ -1,0 +1,1148 @@
+{
+  "schema": "action-fps-pipeline/asset-manifest/v2",
+  "project_slug": "3a-fps-boss-2d-hud-12272347",
+  "budget_3d_cny": 80,
+  "tokenhub_hunyuan_enabled": true,
+  "sourcing_strategy": "4 点 3D 选源铁律：① 严禁复用本地 vaults/models-3d 或历史项目 3D 资产（vault-cli pull --kind 3d 已硬禁用，vaults/models-3d/sources.json 仅作 15 站清单）；② 提高辅助道具 / 装饰性物品 / 氛围建筑 / 环境基础配件与 4K PBR 的联网免费下载比例（external_vault，附搜索关键词，S02A 出完 L1 后联网实锤核验并写入 concept_manifest.json#sourcing_resolution）；③ 提高 Blender 概念图驱动程序化建模权重，承接 collision.glb 与高定制 / 下载不到的舱体结构与掩体；④ 混元 3D 严格聚焦主要重复敌人、母皇、中央主地标、主要复杂武器、第一人称手臂与生物类，共 10 件。",
+  "sourcing_resolution_note": "S02A 在 L1 定调后必须执行 L1→L2 联网探源：确认可下载且贴合 L1 调性的 external_vault 资产登记真实 source_url 与许可；下不到 / 风格不合 / 高定制的自动转入 blender_procedural 并纳入 L2 高精蓝图。严禁修改本 S01 清单。",
+  "pbr_library_plan": [
+    {
+      "id": "pbr_titanium_brushed_4k",
+      "source": "ambientcg",
+      "url": "https://ambientcg.com",
+      "license": "CC0-1.0",
+      "usage": "弧形钛钢舱壁、二层检修廊与钢肋"
+    },
+    {
+      "id": "pbr_metal_plate_wet_4k",
+      "source": "polyhaven",
+      "url": "https://polyhaven.com",
+      "license": "CC0-1.0",
+      "usage": "湿滑甲板钢板（配合运行时湿润遮罩）"
+    },
+    {
+      "id": "pbr_gunmetal_painted_4k",
+      "source": "ambientcg",
+      "url": "https://ambientcg.com",
+      "license": "CC0-1.0",
+      "usage": "休眠舱与培养罐枪铁外壳"
+    },
+    {
+      "id": "pbr_rubber_gasket_4k",
+      "source": "ambientcg",
+      "url": "https://ambientcg.com",
+      "license": "CC0-1.0",
+      "usage": "密封橡胶、防滑垫与软管"
+    },
+    {
+      "id": "pbr_copper_pipe_oxidized_4k",
+      "source": "polyhaven",
+      "url": "https://polyhaven.com",
+      "license": "CC0-1.0",
+      "usage": "冷凝管束与阀组暖色金属点缀"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "landmark_culture_spire",
+      "name": "中央破损生物培养主塔",
+      "category": "hero_landmark",
+      "output_path": "assets/models/arch/landmark_culture_spire.glb",
+      "pipeline_track": "hunyuan_suite",
+      "hunyuan_plan": "hy-3d-3.6 多视图高精直出（主地标唯一造型，顶部断裂 + 菌毯缠绕）",
+      "dimensions_m": [
+        6.4,
+        11.6,
+        6.4
+      ],
+      "tri_budget": [
+        30000,
+        60000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "rig_mode": "none",
+      "sockets": [
+        "socket_fog_vent",
+        "socket_boss_breach",
+        "socket_biomass_collar"
+      ],
+      "concept_views": [
+        "front",
+        "left",
+        "back",
+        "top"
+      ],
+      "notes": "全场唯一主地标：圆柱形钛钢培养塔，11.6m 处断裂，断裂面缠绕发光寄生菌毯与崩断钢箍，塔身保留检修爬梯与观察窗；母皇自 socket_boss_breach 破塔而出。"
+    },
+    {
+      "asset_id": "boss_matriarch",
+      "name": "异形母皇 // THE MATRIARCH",
+      "category": "hero_boss",
+      "output_path": "assets/models/hero/boss_matriarch.glb",
+      "pipeline_track": "hunyuan_suite",
+      "hunyuan_plan": "organic_hero_full 全链：hy-3d-3.6（白模）→ hy-3d-polygen-mesh-3.0 → hy-3d-uv-4.0 → hy-3d-texture-3.6 → hy-3d-rigging → hy-3d-motion",
+      "dimensions_m": [
+        4.6,
+        4.8,
+        6.2
+      ],
+      "tri_budget": [
+        40000,
+        80000
+      ],
+      "material_quota_tag": "organic_specular",
+      "rig_mode": "organic_hero_full",
+      "sockets": [
+        "socket_weakpoint_l",
+        "socket_weakpoint_r",
+        "socket_weakpoint_core",
+        "socket_sickle_l",
+        "socket_sickle_r",
+        "socket_tail_blade",
+        "socket_spit_origin"
+      ],
+      "concept_views": [
+        "front",
+        "left",
+        "back",
+        "top"
+      ],
+      "notes": "多阶段 Boss：上半身自培养塔探出，镰状前肢、双侧荧光酸囊与胸口核心必须为独立骨骼挂点（可打爆 / 可裸露）；A-Pose 绘制，酸囊与核心作为可破坏刚体挂件。"
+    },
+    {
+      "asset_id": "enemy_parasite_larva",
+      "name": "寄生幼体",
+      "category": "hero_enemy",
+      "output_path": "assets/models/hero/enemy_parasite_larva.glb",
+      "pipeline_track": "hunyuan_suite",
+      "hunyuan_plan": "organic_short_b 方案 B：hy-3d-3.6（直出 PBR）→ hy-3d-rigging",
+      "dimensions_m": [
+        0.9,
+        0.7,
+        1.2
+      ],
+      "tri_budget": [
+        8000,
+        16000
+      ],
+      "material_quota_tag": "organic_specular",
+      "rig_mode": "organic_short_b",
+      "sockets": [
+        "socket_head",
+        "socket_tail_sac"
+      ],
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ],
+      "notes": "数量最多的重复敌人：六足无眼幼体，背部发光神经节与尾部可打爆酸囊；需支持扑击与落地抽搐动画。"
+    },
+    {
+      "asset_id": "enemy_acid_stalker",
+      "name": "攀壁酸液猎手",
+      "category": "hero_enemy",
+      "output_path": "assets/models/hero/enemy_acid_stalker.glb",
+      "pipeline_track": "hunyuan_suite",
+      "hunyuan_plan": "organic_short_b 方案 B：hy-3d-3.6（直出 PBR）→ hy-3d-rigging",
+      "dimensions_m": [
+        1.4,
+        2.1,
+        2.4
+      ],
+      "tri_budget": [
+        12000,
+        22000
+      ],
+      "material_quota_tag": "organic_specular",
+      "rig_mode": "organic_short_b",
+      "sockets": [
+        "socket_throat_sac",
+        "socket_tail_tip",
+        "socket_spit_origin"
+      ],
+      "concept_views": [
+        "front",
+        "left",
+        "back"
+      ],
+      "notes": "四足反关节攀壁体：喉部荧光酸囊（可击破）与尾端三根吸附触须（可切断）；需支持贴壁倒挂与蓄力喷酸动画。"
+    },
+    {
+      "asset_id": "enemy_shell_breaker",
+      "name": "重壳破舱兽",
+      "category": "hero_enemy",
+      "output_path": "assets/models/hero/enemy_shell_breaker.glb",
+      "pipeline_track": "hunyuan_suite",
+      "hunyuan_plan": "organic_short_b 方案 B：hy-3d-3.6（直出 PBR）→ hy-3d-rigging",
+      "dimensions_m": [
+        2.6,
+        2.4,
+        3.6
+      ],
+      "tri_budget": [
+        18000,
+        32000
+      ],
+      "material_quota_tag": "organic_specular",
+      "rig_mode": "organic_short_b",
+      "sockets": [
+        "socket_shell_front",
+        "socket_dorsal_spiracles",
+        "socket_tail_hammer"
+      ],
+      "concept_views": [
+        "front",
+        "left",
+        "back",
+        "top"
+      ],
+      "notes": "重甲突击体：层叠钛化前壳（可崩裂）、背部散热呼吸孔弱点与尾部骨锤（可打断）；需支持冲撞与尾扫动画。"
+    },
+    {
+      "asset_id": "nest_core",
+      "name": "寄生巢核（气闸封锁体）",
+      "category": "organic_objective_structure",
+      "output_path": "assets/models/hero/nest_core.glb",
+      "pipeline_track": "hunyuan_suite",
+      "hunyuan_plan": "hy-3d-3.6 多视图直出（有机生物结构，重复 3 处）",
+      "dimensions_m": [
+        2.2,
+        2.6,
+        2.2
+      ],
+      "tri_budget": [
+        12000,
+        22000
+      ],
+      "material_quota_tag": "organic_specular",
+      "rig_mode": "rigid_parts",
+      "sockets": [
+        "socket_core_pulse",
+        "socket_biomass_shield"
+      ],
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ],
+      "notes": "寄生生物质封死气闸的巢核：外层生物质护膜 + 内部脉动核心 + 放射状营养须；part_* 层级拆分为护膜 / 核心 / 触须三段，支持点燃剥膜与核心熔毁。"
+    },
+    {
+      "asset_id": "wpn_pulse_rifle",
+      "name": "HX-7 高频脉冲突击步枪",
+      "category": "hero_weapon",
+      "output_path": "assets/models/hero/wpn_pulse_rifle.glb",
+      "pipeline_track": "hunyuan_suite",
+      "hunyuan_plan": "hy-3d-3.6 多视图高精（主武器硬表面，枪口严格朝 -Z）",
+      "dimensions_m": [
+        0.14,
+        0.3,
+        0.86
+      ],
+      "tri_budget": [
+        18000,
+        32000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "rig_mode": "none",
+      "sockets": [
+        "socket_muzzle",
+        "socket_eject",
+        "socket_optic",
+        "socket_grip_r",
+        "socket_grip_l"
+      ],
+      "concept_views": [
+        "left",
+        "right",
+        "top"
+      ],
+      "notes": "主武器：拉丝钛合金机匣、冷青脉冲线圈护木、反射式瞄具与枪口制退器；双手握持，枪口严格朝 -Z。"
+    },
+    {
+      "asset_id": "wpn_thermal_scatter",
+      "name": "TF-12 热能喷火霰弹炮",
+      "category": "hero_weapon",
+      "output_path": "assets/models/hero/wpn_thermal_scatter.glb",
+      "pipeline_track": "hunyuan_suite",
+      "hunyuan_plan": "hy-3d-3.6 多视图高精（重型武器硬表面，枪口严格朝 -Z）",
+      "dimensions_m": [
+        0.22,
+        0.34,
+        0.92
+      ],
+      "tri_budget": [
+        18000,
+        34000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "rig_mode": "none",
+      "sockets": [
+        "socket_muzzle",
+        "socket_eject",
+        "socket_optic",
+        "socket_grip_r",
+        "socket_grip_l",
+        "socket_heat_vent"
+      ],
+      "concept_views": [
+        "left",
+        "right",
+        "top"
+      ],
+      "notes": "重武器：粗壮双轨炮管、橙金加热线圈、滚筒弹鼓与泵动护木；双手握持，枪口严格朝 -Z。"
+    },
+    {
+      "asset_id": "player_arms",
+      "name": "末班值更员第一人称战术装甲双臂",
+      "category": "hero_viewmodel",
+      "output_path": "assets/models/hero/player_arms.glb",
+      "pipeline_track": "hunyuan_suite",
+      "hunyuan_plan": "hy-3d-3.6 多视图直出（视模手臂，纵深必须 >= 0.65m）",
+      "dimensions_m": [
+        0.7,
+        0.28,
+        0.74
+      ],
+      "tri_budget": [
+        14000,
+        24000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "rig_mode": "none",
+      "sockets": [
+        "socket_hand_r",
+        "socket_hand_l",
+        "socket_wrist_display"
+      ],
+      "concept_views": [
+        "top",
+        "front",
+        "left"
+      ],
+      "notes": "分节钛灰防护服前臂 + 琥珀腕部遥测表 + 防滑战术手套；建模至上臂 / 肩部（总纵深 0.74m >= 0.65m、后向延伸 >= 0.50m），左右手独立层级确保单手武装可干净收起左手零穿模。"
+    },
+    {
+      "asset_id": "gadget_sentry_turret",
+      "name": "S-3 自动哨戒机枪（含手持部署器）",
+      "category": "hero_weapon",
+      "output_path": "assets/models/hero/gadget_sentry_turret.glb",
+      "pipeline_track": "hunyuan_suite",
+      "hunyuan_plan": "hy-3d-3.6 多视图直出（可部署装置，part_* 层级：旋转枪头 + 三脚架 + 弹箱）",
+      "dimensions_m": [
+        0.9,
+        1.15,
+        0.9
+      ],
+      "tri_budget": [
+        14000,
+        26000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "rig_mode": "rigid_parts",
+      "sockets": [
+        "socket_muzzle",
+        "socket_head_yaw",
+        "socket_ammo_box",
+        "socket_leg_anchor"
+      ],
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ],
+      "notes": "可部署哨戒机枪：三脚架 + 扇形扫描转塔 + 琥珀弹链箱；part_* 层级支持展开 / 回收 / 独立转向动画，枪口严格朝 -Z。"
+    },
+    {
+      "asset_id": "collision_bay",
+      "name": "隔离环 7 号舱米制实体碰撞白盒",
+      "category": "collision",
+      "output_path": "assets/models/collision.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        40,
+        12.5,
+        40
+      ],
+      "tri_budget": [
+        600,
+        2400
+      ],
+      "material_quota_tag": "collision_invisible",
+      "sockets": [],
+      "concept_views": [
+        "plan_cutaway"
+      ],
+      "notes": "严格对齐 level_layout.json：圆形舱壁（--perimeter ring）、1.0m 塔基平台、3.6m 二层检修廊环与跨桥、6.0m 北侧观察平台、9 条斜坡、24 组掩体、8 根钢肋与主塔 / 逃生舱地标。"
+    },
+    {
+      "asset_id": "arch_ring_bulkhead_segment",
+      "name": "弧形钛钢舱壁模块（15° 弧段，含舷窗 / 管束 / 标牌变体）",
+      "category": "architecture",
+      "output_path": "assets/models/arch/arch_ring_bulkhead_segment.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        5.2,
+        12.5,
+        1.2
+      ],
+      "tri_budget": [
+        3500,
+        8000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [
+        "socket_porthole",
+        "socket_sign_plate",
+        "socket_wall_lamp"
+      ],
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "notes": "三级结构：主弧形钛钢板 + 加强肋与检修爬梯 + 铆钉压条与线缆槽；提供 4 种变体（区号喷漆 / 舷窗段 / 管束段 / 气闸段）打破平铺感。"
+    },
+    {
+      "asset_id": "arch_catwalk_segment",
+      "name": "二层金属检修廊段（含 1.1m 护栏）",
+      "category": "architecture",
+      "output_path": "assets/models/arch/arch_catwalk_segment.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        8.8,
+        1.1,
+        3.4
+      ],
+      "tri_budget": [
+        3500,
+        8000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [
+        "socket_rail_lamp",
+        "socket_support"
+      ],
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "notes": "防滑钢格栅桥面 + 工字钢主梁 + 1.1m 镂空护栏与警示灯条；10 段拼成 3.6m 高环形检修廊。"
+    },
+    {
+      "asset_id": "arch_steel_rib_truss",
+      "name": "高架钢肋立柱（通高承重肋）",
+      "category": "architecture",
+      "output_path": "assets/models/arch/arch_steel_rib_truss.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        1,
+        12.5,
+        1
+      ],
+      "tri_budget": [
+        2500,
+        6000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [
+        "socket_perch",
+        "socket_lamp"
+      ],
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "notes": "主工字肋 + 倒角腹杆 + 螺栓节点板与顶部斜拉件；8 根环布支撑检修廊与顶棚，顶部为攀壁猎手栖息点。"
+    },
+    {
+      "asset_id": "arch_airlock_door",
+      "name": "被生物质封死的气闸门（门框 + 警示灯）",
+      "category": "architecture",
+      "output_path": "assets/models/arch/arch_airlock_door.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        5.6,
+        4.8,
+        1
+      ],
+      "tri_budget": [
+        4000,
+        9000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [
+        "socket_alarm_lamp",
+        "socket_biomass_seal"
+      ],
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "notes": "重型气闸门框 + 三色警示灯 + 被寄生生物质封死的门缝；3 处气闸共用，巢核摧毁后生物质封条消失、指示灯转绿。"
+    },
+    {
+      "asset_id": "arch_vent_duct_stack",
+      "name": "通风管立柱与排风口（幼体出生点）",
+      "category": "architecture",
+      "output_path": "assets/models/arch/arch_vent_duct_stack.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        1.6,
+        4.2,
+        1.6
+      ],
+      "tri_budget": [
+        3000,
+        7000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [
+        "socket_vent_mouth"
+      ],
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "notes": "竖向矩形风管 + 破损格栅口 + 冷凝水滴与菌毯痕迹；幼体自格栅口扑出。"
+    },
+    {
+      "asset_id": "arch_escape_pod",
+      "name": "南侧逃生舱舱体（胜利触发点）",
+      "category": "architecture",
+      "output_path": "assets/models/arch/arch_escape_pod.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        4.4,
+        3.4,
+        2.6
+      ],
+      "tri_budget": [
+        8000,
+        16000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [
+        "socket_pod_door",
+        "socket_thruster",
+        "socket_console"
+      ],
+      "concept_views": [
+        "front",
+        "left",
+        "top"
+      ],
+      "notes": "专用剧情 / 尾声道具：舱门朝 -Z、弹射推进器与舱内座椅；母皇死亡后舱门解锁亮起，玩家进入即触发撤离演出。"
+    },
+    {
+      "asset_id": "arch_ceiling_ring_truss",
+      "name": "顶棚环形桁架与应急灯带模块",
+      "category": "architecture",
+      "output_path": "assets/models/arch/arch_ceiling_ring_truss.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        8,
+        1.6,
+        2.4
+      ],
+      "tri_budget": [
+        3000,
+        7000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [
+        "socket_emergency_lamp"
+      ],
+      "concept_views": [
+        "arch_kit_sheet"
+      ],
+      "notes": "顶部环形主桁架 + 冷白应急灯带 + 悬垂线缆束；环布于 12.5m 净高顶棚，承接主光与毒雾体积光。"
+    },
+    {
+      "asset_id": "prop_cryo_pod",
+      "name": "休眠舱掩体（2.2m 全掩体）",
+      "category": "prop_cover",
+      "output_path": "assets/models/props/prop_cryo_pod.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        2.4,
+        2.2,
+        1.1
+      ],
+      "tri_budget": [
+        4000,
+        9000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [
+        "socket_pod_lid",
+        "socket_life_lamp"
+      ],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "斜置休眠舱阵列单元：枪铁外壳 + 冷凝玻璃舱盖 + 蓝色生命指示灯；既是最重要的全掩体，也是玩家苏醒舱与 41 名同伴的叙事载体。"
+    },
+    {
+      "asset_id": "prop_bio_tank_half",
+      "name": "生物培养罐半掩体（1.1m 蹲射掩体）",
+      "category": "prop_cover",
+      "output_path": "assets/models/props/prop_bio_tank_half.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        2.4,
+        1.1,
+        1.1
+      ],
+      "tri_budget": [
+        3000,
+        7000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [
+        "socket_tank_glass",
+        "socket_valve"
+      ],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "横向双联培养罐：金属底座 + 破裂玻璃 + 残余青绿培养液；1.1m 高供蹲射，也是被破舱兽撞毁的主要目标。"
+    },
+    {
+      "asset_id": "prop_nest_biomass_overgrowth",
+      "name": "寄生生物质增生（菌毯 / 触须 / 酸囊簇）",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_nest_biomass_overgrowth.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        4,
+        1.2,
+        3
+      ],
+      "tri_budget": [
+        3500,
+        8000
+      ],
+      "material_quota_tag": "organic_specular",
+      "sockets": [
+        "socket_glow_node"
+      ],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "覆盖甲板与舱壁的湿润菌毯增生：黏液高光 + 发光脉络 + 小型酸囊；用于打破金属重复感并强化生物入侵叙事。"
+    },
+    {
+      "asset_id": "prop_amber_warning_beacon",
+      "name": "琥珀旋转警灯",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_amber_warning_beacon.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        0.45,
+        0.6,
+        0.45
+      ],
+      "tri_budget": [
+        1200,
+        3000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [
+        "socket_beacon_light"
+      ],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "旋转琥珀警灯：金属灯座 + 棱镜灯罩；为局部 PointLight 提供真实光源载体，母皇 P3 阶段转赤红。"
+    },
+    {
+      "asset_id": "prop_floor_drain_grate",
+      "name": "地面排水格栅与防滑压条（实例化微细节）",
+      "category": "prop_micro_instanced",
+      "output_path": "assets/models/props/prop_floor_drain_grate.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        2.4,
+        0.08,
+        0.8
+      ],
+      "tri_budget": [
+        500,
+        1500
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "按真实 1:1 比例通过 InstancedMesh 沿甲板接缝与斜坡边缘布设，打破大面积空地且严禁等比放大。"
+    },
+    {
+      "asset_id": "prop_cable_conduit_run",
+      "name": "线缆管束与桥架（实例化微细节）",
+      "category": "prop_micro_instanced",
+      "output_path": "assets/models/props/prop_cable_conduit_run.glb",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        4,
+        0.35,
+        0.6
+      ],
+      "tri_budget": [
+        700,
+        2000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "沿舱壁与检修廊下缘布设的铜 / 橡胶线缆管束，真实比例实例化。"
+    },
+    {
+      "asset_id": "prop_supply_crate",
+      "name": "工业补给箱",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_supply_crate.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "sketchfab",
+        "blendswap"
+      ],
+      "search_keywords": [
+        "sci-fi supply crate",
+        "industrial cargo crate",
+        "military ammunition box"
+      ],
+      "dimensions_m": [
+        1.35,
+        0.92,
+        0.95
+      ],
+      "tri_budget": [
+        1400,
+        3800
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "辅助道具：优先从 15 个免费 3D 站联网下载后经 Blender 精修统一 4K PBR 烤漆金属质感；B 级低模必须倒角 + 4K PBR 升级。"
+    },
+    {
+      "asset_id": "prop_gas_cylinder_rack",
+      "name": "气瓶架与高压气罐组",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_gas_cylinder_rack.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "ambientcg",
+        "sketchfab"
+      ],
+      "search_keywords": [
+        "gas cylinder rack",
+        "industrial gas bottles",
+        "sci-fi oxygen tank"
+      ],
+      "dimensions_m": [
+        1.2,
+        1.6,
+        0.6
+      ],
+      "tri_budget": [
+        1500,
+        4000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "环境基础配件：强化隔离舱的工业气体储备感。"
+    },
+    {
+      "asset_id": "prop_tool_cart",
+      "name": "维修工具车",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_tool_cart.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "sketchfab",
+        "blendswap"
+      ],
+      "search_keywords": [
+        "workshop tool cart",
+        "mechanic tool trolley",
+        "industrial tool cabinet"
+      ],
+      "dimensions_m": [
+        1.1,
+        1.05,
+        0.6
+      ],
+      "tri_budget": [
+        1500,
+        4000
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "辅助道具：检修廊与外环维护道上的维修作业痕迹。"
+    },
+    {
+      "asset_id": "prop_sealed_drum",
+      "name": "密封化学桶",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_sealed_drum.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "ambientcg",
+        "sketchfab"
+      ],
+      "search_keywords": [
+        "sealed chemical drum",
+        "hazard barrel",
+        "industrial drum container"
+      ],
+      "dimensions_m": [
+        0.6,
+        0.9,
+        0.6
+      ],
+      "tri_budget": [
+        900,
+        2600
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "装饰性物品：泄漏事故后的化学样本容器，可与菌毯增生混布。"
+    },
+    {
+      "asset_id": "prop_cable_reel",
+      "name": "线缆盘",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_cable_reel.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "sketchfab",
+        "blendswap"
+      ],
+      "search_keywords": [
+        "cable reel spool",
+        "industrial wire drum",
+        "cable spool"
+      ],
+      "dimensions_m": [
+        1,
+        1,
+        0.7
+      ],
+      "tri_budget": [
+        1200,
+        3200
+      ],
+      "material_quota_tag": "dielectric_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "环境基础配件：外环维护道上的布线作业道具。"
+    },
+    {
+      "asset_id": "prop_pipe_valve_cluster",
+      "name": "管阀组与压力表",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_pipe_valve_cluster.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "ambientcg",
+        "sketchfab"
+      ],
+      "search_keywords": [
+        "pipe valve cluster",
+        "industrial valves manifold",
+        "pressure gauge pipes"
+      ],
+      "dimensions_m": [
+        1.8,
+        1.4,
+        0.7
+      ],
+      "tri_budget": [
+        1800,
+        4500
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "氛围建筑配件：贴弧形舱壁布设，强化冷凝管路系统。"
+    },
+    {
+      "asset_id": "prop_explosion_proof_lamp",
+      "name": "防爆壁灯",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_explosion_proof_lamp.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "sketchfab",
+        "blendswap"
+      ],
+      "search_keywords": [
+        "explosion proof wall lamp",
+        "industrial bulkhead light",
+        "caged wall lamp"
+      ],
+      "dimensions_m": [
+        0.35,
+        0.5,
+        0.3
+      ],
+      "tri_budget": [
+        800,
+        2200
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [
+        "socket_lamp_bulb"
+      ],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "环境基础配件：舱壁琥珀 / 冷白补光的实体灯具载体。"
+    },
+    {
+      "asset_id": "prop_metal_locker",
+      "name": "船员储物柜",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_metal_locker.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "sketchfab",
+        "blendswap"
+      ],
+      "search_keywords": [
+        "metal locker",
+        "crew storage cabinet",
+        "industrial locker"
+      ],
+      "dimensions_m": [
+        0.9,
+        1.9,
+        0.5
+      ],
+      "tri_budget": [
+        1200,
+        3200
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "装饰性物品：外环维护道与逃生舱舱位旁的生活痕迹。"
+    },
+    {
+      "asset_id": "prop_fire_extinguisher",
+      "name": "灭火器",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_fire_extinguisher.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "sketchfab",
+        "blendswap"
+      ],
+      "search_keywords": [
+        "fire extinguisher",
+        "industrial extinguisher wall mount"
+      ],
+      "dimensions_m": [
+        0.25,
+        0.6,
+        0.25
+      ],
+      "tri_budget": [
+        600,
+        1800
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "装饰性物品：舱壁挂点，与警示标牌成组。"
+    },
+    {
+      "asset_id": "prop_tarp_cargo_bundle",
+      "name": "防水布货包",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_tarp_cargo_bundle.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "sketchfab",
+        "blendswap"
+      ],
+      "search_keywords": [
+        "tarp covered cargo",
+        "tarpaulin bundle",
+        "strapped cargo pallet"
+      ],
+      "dimensions_m": [
+        1.6,
+        1,
+        1.2
+      ],
+      "tri_budget": [
+        1200,
+        3200
+      ],
+      "material_quota_tag": "dielectric_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "辅助道具：提供非金属材质对比，打破全金属单调感。"
+    },
+    {
+      "asset_id": "prop_hand_truck",
+      "name": "手推车",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_hand_truck.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "sketchfab",
+        "blendswap"
+      ],
+      "search_keywords": [
+        "hand truck dolly",
+        "industrial trolley",
+        "cargo hand cart"
+      ],
+      "dimensions_m": [
+        0.6,
+        1.2,
+        0.5
+      ],
+      "tri_budget": [
+        900,
+        2600
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "装饰性物品：撤离路线的仓促痕迹。"
+    },
+    {
+      "asset_id": "prop_medical_case",
+      "name": "医疗箱",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_medical_case.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "sketchfab",
+        "blendswap"
+      ],
+      "search_keywords": [
+        "medical case",
+        "first aid box",
+        "emergency medical kit"
+      ],
+      "dimensions_m": [
+        0.6,
+        0.4,
+        0.45
+      ],
+      "tri_budget": [
+        700,
+        2000
+      ],
+      "material_quota_tag": "dielectric_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "辅助道具：可作为掉落补给的实体道具外观。"
+    },
+    {
+      "asset_id": "prop_hazard_sign_plate",
+      "name": "警示标牌与撤离箭头牌",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_hazard_sign_plate.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "ambientcg",
+        "sketchfab"
+      ],
+      "search_keywords": [
+        "hazard warning sign plate",
+        "industrial safety sign",
+        "evacuation arrow sign"
+      ],
+      "dimensions_m": [
+        0.9,
+        0.6,
+        0.05
+      ],
+      "tri_budget": [
+        300,
+        900
+      ],
+      "material_quota_tag": "dielectric_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "环境叙事道具：承载「请勿靠近培养塔」「样本泄漏即封闸」与撤离箭头喷漆。"
+    },
+    {
+      "asset_id": "prop_wall_pipe_run",
+      "name": "舱壁管线束",
+      "category": "prop_dressing",
+      "output_path": "assets/models/props/prop_wall_pipe_run.glb",
+      "pipeline_track": "external_vault",
+      "source_candidates": [
+        "polyhaven",
+        "ambientcg",
+        "sketchfab"
+      ],
+      "search_keywords": [
+        "wall pipe run",
+        "industrial piping bundle",
+        "conduit pipes wall"
+      ],
+      "dimensions_m": [
+        4,
+        0.5,
+        0.4
+      ],
+      "tri_budget": [
+        1200,
+        3200
+      ],
+      "material_quota_tag": "metallic_specular",
+      "sockets": [],
+      "concept_views": [
+        "prop_cluster_sheet"
+      ],
+      "notes": "氛围建筑配件：沿弧形舱壁横向铺设为冷凝 / 冷却管路。"
+    }
+  ]
+}

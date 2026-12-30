@@ -1,0 +1,81 @@
+{
+  "schema": "action-fps-pipeline/native-render-preset/v1",
+  "renderer": "three-native",
+  "mode": "native",
+  "sdkMode": "knowledge",
+  "publicStack": [
+    "three@0.187.0",
+    "postprocessing@6.39.6",
+    "n8ao@2.1.2"
+  ],
+  "scale": 1,
+  "toneMapping": "ACESFilmic",
+  "exposure": 1.15,
+  "environmentIntensity": 1.65,
+  "shadows": {
+    "enabled": true,
+    "type": "PCFSoftShadowMap",
+    "mapSize": 2048
+  },
+  "post": {
+    "ao": {
+      "enabled": true,
+      "halfRes": true,
+      "aoRadius": 1.2,
+      "intensity": 2,
+      "aoSamples": 16,
+      "denoiseSamples": 4,
+      "denoiseRadius": 12,
+      "distanceFalloff": 1,
+      "screenSpaceRadius": false,
+      "gammaCorrection": false,
+      "color": "#05090c"
+    },
+    "bloom": {
+      "enabled": true,
+      "intensity": 0.55,
+      "luminanceThreshold": 1,
+      "luminanceSmoothing": 0.28,
+      "mipmapBlur": true,
+      "radius": 0.7,
+      "levels": 6
+    },
+    "vignette": {
+      "enabled": true,
+      "offset": 0.28,
+      "darkness": 0.55
+    },
+    "smaa": {
+      "enabled": true,
+      "preset": "HIGH"
+    },
+    "grain": {
+      "enabled": true,
+      "amount": 0.018
+    }
+  },
+  "grade": {
+    "grain": {
+      "enabled": true,
+      "amount": 0.018
+    },
+    "contrast": 1.06,
+    "warmth": -0.06
+  },
+  "fog": {
+    "enabled": true,
+    "type": "FogExp2",
+    "color": "#28525b",
+    "density": 0.022
+  },
+  "atmosphere": {
+    "background": "#04070a",
+    "miasmaColor": "#2fd9cc",
+    "miasmaDensity": 0.85
+  },
+  "bevel": {
+    "enabled": true,
+    "radius": 0.025,
+    "segments": 2
+  }
+}

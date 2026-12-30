@@ -1,0 +1,73 @@
+{
+  "schema": "action-fps-pipeline/ui-assets-manifest/v1",
+  "updatedAt": "2026-12-28T05:23:43.255Z",
+  "title_treatment": {
+    "mode": "svg_vector",
+    "source": "inline_svg",
+    "component": "workspace/src/ui/hud_controller.js :: .fps-title-wordmark",
+    "concept_reference": "concept/ui_main_menu_concept.png",
+    "note": "Precision inline SVG wordmark (CJK + Latin tspans + amber hairline rules). No raster cutout, no runtime CDN font."
+  },
+  "fonts": [
+    {
+      "family": "Barlow Condensed",
+      "role": "display",
+      "source": "google-fonts",
+      "source_url": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap",
+      "license": "OFL-1.1",
+      "css_file": "workspace/src/ui/assets/fonts.css",
+      "files": [
+        "workspace/src/ui/assets/fonts/barlow_condensed_01.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_02.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_03.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_04.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_05.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_06.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_07.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_08.woff2",
+        "workspace/src/ui/assets/fonts/barlow_condensed_09.woff2"
+      ],
+      "fetchedAt": "2026-12-28T05:23:20.463Z"
+    },
+    {
+      "family": "Barlow",
+      "role": "body",
+      "source": "google-fonts",
+      "source_url": "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap",
+      "license": "OFL-1.1",
+      "css_file": "workspace/src/ui/assets/fonts.css",
+      "files": [
+        "workspace/src/ui/assets/fonts/barlow_01.woff2",
+        "workspace/src/ui/assets/fonts/barlow_02.woff2",
+        "workspace/src/ui/assets/fonts/barlow_03.woff2",
+        "workspace/src/ui/assets/fonts/barlow_04.woff2",
+        "workspace/src/ui/assets/fonts/barlow_05.woff2",
+        "workspace/src/ui/assets/fonts/barlow_06.woff2",
+        "workspace/src/ui/assets/fonts/barlow_07.woff2",
+        "workspace/src/ui/assets/fonts/barlow_08.woff2",
+        "workspace/src/ui/assets/fonts/barlow_09.woff2",
+        "workspace/src/ui/assets/fonts/barlow_10.woff2",
+        "workspace/src/ui/assets/fonts/barlow_11.woff2",
+        "workspace/src/ui/assets/fonts/barlow_12.woff2"
+      ],
+      "fetchedAt": "2026-12-28T05:23:34.661Z"
+    },
+    {
+      "family": "JetBrains Mono",
+      "role": "mono",
+      "source": "google-fonts",
+      "source_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap",
+      "license": "OFL-1.1",
+      "css_file": "workspace/src/ui/assets/fonts.css",
+      "files": [
+        "workspace/src/ui/assets/fonts/jetbrains_mono_01.woff2",
+        "workspace/src/ui/assets/fonts/jetbrains_mono_02.woff2",
+        "workspace/src/ui/assets/fonts/jetbrains_mono_03.woff2",
+        "workspace/src/ui/assets/fonts/jetbrains_mono_04.woff2",
+        "workspace/src/ui/assets/fonts/jetbrains_mono_05.woff2",
+        "workspace/src/ui/assets/fonts/jetbrains_mono_06.woff2"
+      ],
+      "fetchedAt": "2026-12-28T05:23:43.254Z"
+    }
+  ]
+}
