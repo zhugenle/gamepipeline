@@ -1,0 +1,614 @@
+{
+  "schema": "action-fps-pipeline/art-bible/v1",
+  "project_slug": "turbine-hall-defense",
+  "art_direction_pillars": [
+    "潮湿工业暗影：所有表面都必须读出「湿」与「油」——高光碎裂、反射被水膜切碎，绝不允许大面积干爽哑光",
+    "钠灯暖黄对冷青阴影：主光为暖黄钠灯（#ffb347），阴影与远景为冷青灰（#16242a），冷暖比约 65:35",
+    "巨构压迫：人物 1.8m 对涡轮机匣 6.4m 直径、吊车横梁 44m 跨度，构图必须让玩家感到被钢铁包围",
+    "光即武器：激光、焊花、电弧、蒸汽泄压阀是画面里唯一的高饱和 HDR 元素，必须在浓雾中形成体积光柱",
+    "写实军工质感：PBR 金属 + 剥落漆面 + 锈蚀 + 油污，禁止塑料感纯色与卡通描边"
+  ],
+  "world_anchor_dna": {
+    "enclosure_grammar": "地下封闭涡轮大厅：四面 16m 高混凝土墙板 + 钢肋，顶部钢桁架与双桥式吊车，地面为花纹钢板与湿滑油污混凝土交替；无窗、无天空、不得出现任何露天场景",
+    "hero_landmark_form": "中央卧式涡轮发电机组：18.8m 长、6.4m 直径的卧式机匣，顶部竖立蒸汽排气立管，西端外露转子叶轮；每张图必须是同一台机组、同一几何形态",
+    "scale_and_bans": "第一人称视角比例尺 1.8m 人高；严禁出现人类路人、雕像、异题材废墟、彩色水晶、霓虹招牌、任何紫色/粉色发光体",
+    "palette_and_craft": "60% 煤烟黑与冷青灰、30% 钠灯暖黄与锈蚀铜橙、10% 焊枪橙白与激光青；材质必须锐利高对比（PBR 金属倒角高光 + 湿面反射），禁止柔和涂抹感"
+  },
+  "color_script": {
+    "rule": "60-30-10",
+    "primary_60": {
+      "role": "环境基调：煤烟黑 + 冷青灰（湿混凝土、油污、蒸汽阴影、远景墙体）",
+      "hex": [
+        "#0d1417",
+        "#16242a",
+        "#22343b",
+        "#2f4a52"
+      ]
+    },
+    "secondary_30": {
+      "role": "金属与架构对比：钠灯暖黄映照下的锈蚀铜橙、剥落漆面钢、镀锌管",
+      "hex": [
+        "#7a4a22",
+        "#b0712c",
+        "#d99a3a",
+        "#8c8f8a"
+      ]
+    },
+    "accent_10": {
+      "role": "HDR 战斗引导发光色：焊枪橙白、穿雾激光青、闸门警示红",
+      "hex": [
+        "#ffb347",
+        "#ff6a1f",
+        "#7ff3ff",
+        "#ff3b2f"
+      ]
+    }
+  },
+  "material_quota_plan": {
+    "specularRatio": 0.85,
+    "metallicRatio": 0.63,
+    "compliance_note": "地面必须以花纹钢板 + 钢格栅为主（≥55% 地面面积），混凝土仅限墙体与基座；所有金属件粗糙度 ≤0.45 并叠加 B02 湿面与 F01 粗糙度扰动，确保实测反射 ≥70%、金属 ≥40%（S04 audit-render 复核）",
+    "slots": [
+      {
+        "slot_id": "steel_deck_plate_oily",
+        "name": "花纹钢板（油污/水膜）",
+        "roughness": 0.32,
+        "metalness": 0.9,
+        "estimated_area_share": 0.22,
+        "is_specular": true,
+        "is_metallic": true,
+        "notes": "大厅地面主材，B02 湿面 + F05 SSR"
+      },
+      {
+        "slot_id": "wet_oily_concrete",
+        "name": "湿滑油污混凝土",
+        "roughness": 0.28,
+        "metalness": 0,
+        "estimated_area_share": 0.2,
+        "is_specular": true,
+        "is_metallic": false,
+        "notes": "地面次材与平台基座，油膜彩虹反射"
+      },
+      {
+        "slot_id": "turbine_casing_painted_steel",
+        "name": "涡轮机匣（剥落漆面铸钢）",
+        "roughness": 0.38,
+        "metalness": 0.75,
+        "estimated_area_share": 0.12,
+        "is_specular": true,
+        "is_metallic": true,
+        "notes": "主地标，F02 边缘磨损 + F06 倒角"
+      },
+      {
+        "slot_id": "pipework_galvanized_rust",
+        "name": "镀锌/锈蚀管道",
+        "roughness": 0.42,
+        "metalness": 0.85,
+        "estimated_area_share": 0.12,
+        "is_specular": true,
+        "is_metallic": true,
+        "notes": "墙面与管廊，F01 粗糙度扰动"
+      },
+      {
+        "slot_id": "catwalk_grating_steel",
+        "name": "走道格栅与栏杆",
+        "roughness": 0.35,
+        "metalness": 0.9,
+        "estimated_area_share": 0.09,
+        "is_specular": true,
+        "is_metallic": true,
+        "notes": "平台/走道/斜坡"
+      },
+      {
+        "slot_id": "machine_armor_painted_metal",
+        "name": "安保机械装甲（金属漆）",
+        "roughness": 0.3,
+        "metalness": 0.65,
+        "estimated_area_share": 0.08,
+        "is_specular": true,
+        "is_metallic": true,
+        "notes": "敌方机体与武器，边缘露金属"
+      },
+      {
+        "slot_id": "structural_concrete_wall",
+        "name": "潮湿结构混凝土（墙/基座）",
+        "roughness": 0.72,
+        "metalness": 0,
+        "estimated_area_share": 0.12,
+        "is_specular": false,
+        "is_metallic": false,
+        "notes": "外围墙体与基座，仅作暗部背景"
+      },
+      {
+        "slot_id": "rubber_cable_insulation",
+        "name": "橡胶电缆与绝缘层",
+        "roughness": 0.78,
+        "metalness": 0,
+        "estimated_area_share": 0.03,
+        "is_specular": false,
+        "is_metallic": false,
+        "notes": "线缆、软管"
+      },
+      {
+        "slot_id": "emissive_lamp_glass",
+        "name": "钠灯玻璃与发光体",
+        "roughness": 0.15,
+        "metalness": 0,
+        "estimated_area_share": 0.02,
+        "is_specular": true,
+        "is_metallic": false,
+        "notes": "H03 辉光主要来源，线性亮度 >1.5"
+      }
+    ]
+  },
+  "lookdev_plan": {
+    "mode": "C",
+    "quality": "high",
+    "scale": 1,
+    "comparisonOnly": false,
+    "sky_period": "underground_interior_dark",
+    "weather_preset": "steam_fog_and_coolant_leak_curtain",
+    "mandatory_effects_enabled_23": [
+      "A01",
+      "B02",
+      "C01",
+      "C03",
+      "C04",
+      "D02",
+      "D04",
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "F01",
+      "F02",
+      "F05",
+      "F06",
+      "G02",
+      "G03",
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H05"
+    ],
+    "optional_effects_selected": [
+      {
+        "code": "B01",
+        "path": "weather.rain",
+        "reason": "冷却水泄漏水幕：自顶部破裂管束与格栅垂落，密度 0.72，仅限泄漏口下方，但每个黄金机位画面内至少一道可见"
+      },
+      {
+        "code": "B03",
+        "path": "weather.ripple",
+        "reason": "滴水与泄漏在油水洼面打出涟漪，配合 B02 湿面形成动态反射"
+      },
+      {
+        "code": "B10",
+        "path": "weather.embers",
+        "reason": "焊接火星与金属火星缓慢上升，强化「火星炸裂」题材"
+      },
+      {
+        "code": "C02",
+        "path": "medium.shaft",
+        "reason": "钠灯与顶部格栅透下的丁达尔光束，穿透蒸汽形成体积光柱"
+      },
+      {
+        "code": "C05",
+        "path": "lens.heat",
+        "reason": "涡轮排气立管与蒸汽泄压阀处的热浪折射"
+      },
+      {
+        "code": "G04",
+        "path": "optics.streak",
+        "reason": "钠灯与激光的横向电影炫光，强化潮湿空气中的光晕"
+      },
+      {
+        "code": "G05",
+        "path": "optics.dirt",
+        "reason": "镜头污渍：蒸汽凝结水珠与油雾附着"
+      }
+    ],
+    "optional_effects_disabled": [
+      {
+        "code": "A02",
+        "reason": "地下封闭空间无直射日光（太阳与日照保持关闭）"
+      },
+      {
+        "code": "A03",
+        "reason": "无天空可见"
+      },
+      {
+        "code": "A04",
+        "reason": "无天空可见"
+      },
+      {
+        "code": "D01",
+        "reason": "无云层"
+      },
+      {
+        "code": "D03",
+        "reason": "无阴天漫射"
+      },
+      {
+        "code": "B04",
+        "reason": "非降雪题材"
+      },
+      {
+        "code": "B05",
+        "reason": "非积雪题材"
+      },
+      {
+        "code": "B06",
+        "reason": "非沙尘题材"
+      },
+      {
+        "code": "B07",
+        "reason": "地下无远景闪电"
+      },
+      {
+        "code": "B09",
+        "reason": "灰烬由 B10 火星替代"
+      },
+      {
+        "code": "B11",
+        "reason": "无水体"
+      },
+      {
+        "code": "B12",
+        "reason": "无气泡"
+      },
+      {
+        "code": "F03",
+        "reason": "无水面焦散"
+      },
+      {
+        "code": "F04",
+        "reason": "表面覆盖仅支持苔/尘/雪，本作用油污贴花替代"
+      },
+      {
+        "code": "G01",
+        "reason": "景深仅在 S05 主菜单展示机位可选，局内默认关闭以保 P95"
+      }
+    ],
+    "ibl": {
+      "type": "procedural_half_float_pmrem",
+      "intensity": 2.4,
+      "note": "自建高动态室内环境贴图（HalfFloatType + PMREM）：顶部冷青光带线性亮度 8–20，地平线暖黄反弹带 3–7，防止高金属暗部死黑",
+      "local_probe_strength": 0.55
+    },
+    "fog": {
+      "density": 0.024,
+      "near": 6,
+      "height": 6,
+      "falloff": 0.1,
+      "color": "#243338",
+      "scatter": 0.22,
+      "note": "浓雾为题材核心气象，密度必须 ≥0.02；falloff 保持 0.08–0.12 避免雾墙"
+    },
+    "grain": {
+      "amount": 0.022,
+      "note": "硬上限 ≤0.03"
+    },
+    "exposure": {
+      "ev": -0.25,
+      "mapping": "filmic"
+    },
+    "bloom": {
+      "strength": 0.42,
+      "threshold": 1.15,
+      "radius": 0.8
+    },
+    "wet_surface": {
+      "moisture": 0.85,
+      "coverage": 0.62,
+      "roughness": 0.05,
+      "note": "wetMap.surface 的 A 通道必须非均匀，detail 使用独立 256 噪声纹理"
+    },
+    "lighting_hierarchy": "主光=顶部钠灯暖黄（涡轮与控制平台最亮）> 战斗通道冷青引导灯 > 外围墙体暗部；严禁背景外墙比主地标更亮",
+    "emitters": [
+      {
+        "id": "em_sodium_array_north",
+        "name": "钠灯高天棚阵列（涡轮上方）",
+        "type": "point_light_cluster",
+        "color": "#ffb347",
+        "gain": 1,
+        "position_m": [
+          0,
+          13.5,
+          -12
+        ],
+        "radius_m": 16
+      },
+      {
+        "id": "em_sodium_array_south",
+        "name": "钠灯高天棚阵列（控制平台上方）",
+        "type": "point_light_cluster",
+        "color": "#ffbe5c",
+        "gain": 0.9,
+        "position_m": [
+          0,
+          13.5,
+          8
+        ],
+        "radius_m": 14
+      },
+      {
+        "id": "em_cold_worklight_west",
+        "name": "西侧管廊冷青检修灯带",
+        "type": "point_light_strip",
+        "color": "#7fe9ff",
+        "gain": 0.55,
+        "position_m": [
+          -17.5,
+          6.5,
+          -4
+        ],
+        "radius_m": 10
+      },
+      {
+        "id": "em_gate_warning_beacon",
+        "name": "北闸门红色旋转警示灯",
+        "type": "point_light_rotating",
+        "color": "#ff4a2e",
+        "gain": 0.7,
+        "position_m": [
+          0,
+          6.5,
+          -24
+        ],
+        "radius_m": 9
+      }
+    ],
+    "local_lights_plan": [
+      "英雄补光（1–2 盏）：涡轮机匣与控制平台核心区，强度 200–380，范围 18–26m",
+      "战斗通道引导（6–10 盏）：三条路线与坡道，冷青/暖黄交替，强度 45–115，范围 10–14m",
+      "实用暖光（4–8 盏）：钠灯灯具、警示灯、控制台辉光，强度 20–50，范围 8–12m"
+    ],
+    "constant_visible_light_rule": "所有战斗/VFX 点光保持 visible=true，仅调制 intensity，避免 NUM_POINT_LIGHTS 变化触发着色器重编译"
+  },
+  "vfx_plan": {
+    "library": "@prism/vfx",
+    "catalog_query": "node pipeline/libraries/vfx/vfx-cli.mjs stats | search | info",
+    "import_policy": "仅按需静态导入 @prism/vfx/core 与 @prism/vfx/effects/<CODE>，禁止导入根 @prism/vfx 或 effects 桶",
+    "selected_effects": [
+      {
+        "action": "primary_fire",
+        "codes": [
+          "GUN01",
+          "GUN02",
+          "GUN04",
+          "GUN50"
+        ],
+        "note": "主武器电弧铆钉枪：多瓣枪口焰 + 曳光 + 炽热铆钉抛壳 + 潮湿枪口雾"
+      },
+      {
+        "action": "secondary_fire",
+        "codes": [
+          "GUN27",
+          "GUN24",
+          "BEM01",
+          "BEM02"
+        ],
+        "note": "磁轨卡宾：蓄能聚能 + 穿甲光束 + 穿透浓雾的持续引导激光"
+      },
+      {
+        "action": "hit_and_crit",
+        "codes": [
+          "IMP01",
+          "IMP02",
+          "IMP06",
+          "IMP10",
+          "GUN21"
+        ],
+        "note": "分材质命中火花、碎片飞散、弹孔焦痕贴花、金属火星瀑布、跳弹"
+      },
+      {
+        "action": "melee_or_skill",
+        "codes": [
+          "MEL01",
+          "TRL17",
+          "BEM12",
+          "STR06",
+          "SHK04",
+          "SCN04"
+        ],
+        "note": "弯曲刀光、等离子割炬、蒸汽泄压脉冲、音爆冷凝云锥、多轴技能预警圈"
+      },
+      {
+        "action": "explosion_or_heavy_impact",
+        "codes": [
+          "EXP02",
+          "EXP05",
+          "EXP07",
+          "SHK01",
+          "SHK03"
+        ],
+        "note": "油罐爆燃黑烟、破片钢珠、钢水飞溅、环形折射冲击波、贴地尘浪"
+      },
+      {
+        "action": "movement_dash_or_slide",
+        "codes": [
+          "ENV01",
+          "ENV03",
+          "AUR06",
+          "TRL01"
+        ],
+        "note": "滑铲尘浪、积水涟漪、冲刺残影、运动丝带拖尾"
+      },
+      {
+        "action": "player_damaged",
+        "codes": [
+          "FBK01",
+          "FBK02",
+          "FBK03",
+          "FBK04",
+          "FBK05"
+        ],
+        "note": "顿帧、受击闪白、镜头震动后坐、WebGL2 折射模糊色散、速度线与低血心跳"
+      },
+      {
+        "action": "enemy_signature",
+        "codes": [
+          "STR01",
+          "STR18",
+          "STR17",
+          "JET03",
+          "JET04",
+          "AUR01",
+          "AUR02",
+          "AUR09",
+          "AUR10",
+          "SCN01",
+          "SCN02",
+          "SCN05"
+        ],
+        "note": "焊蜂喷火与焊花、推进器喷流、哨兵护盾受击与崩解、机械熔毁溶解、充能电弧、扫描波、蒸汽场"
+      },
+      {
+        "action": "environment",
+        "codes": [
+          "STR06",
+          "STR11",
+          "STR12",
+          "EXH10",
+          "IMP12"
+        ],
+        "note": "管道泄压蒸汽、爆管水柱、水刀雾化、涡轮泄压阀火舌、碳陶红热"
+      }
+    ],
+    "note": "以上编号均由 vfx-cli.mjs 动态查表得到，S06 实施时须再次 search 复核，不得写死数量"
+  },
+  "ui_style_bible": {
+    "mode": "bespoke",
+    "stylization_law": "盖住游戏标题，仅凭 UI 与组件板就必须能认出这是「地下涡轮大厅值守」题材：铆接钢板框体 + 钠灯琥珀 + 压力表/液位管读数 + 阀门手轮控件 + 钢印铭文",
+    "diegetic_craft_vocabulary": {
+      "frame_metallurgy": "2D 矢量「铆接钢板」框体：4–6px 拉丝钢渐变描边 + 四角铆钉圆点 + 切角（45° 斜切）+ 底部黄黑警示斜纹带；面板底为油黑半透（rgba(10,14,16,0.78)）+ 1px 内描边高光；严禁通用 1px 线框与蓝黑毛玻璃",
+      "diegetic_vessels": "核心数值的物理容器：①生命=液位管（竖直玻璃管+液面刻度+气泡）②护甲=压力表盘（半圆指针表+安全区绿/警戒区琥珀/危险区红）③弹药=弹链格（逐格消耗的铆钉弹壳）④技能冷却=阀门手轮（旋转开合角度表示剩余冷却）⑤核心完整度=涡轮转速表（扇形转速+红区）⑥Boss 血条=双联蒸汽压差计",
+      "tactile_controls": "按钮=冲压钢板按键（按下态内凹+高光位移）；滑块=阀门手轮滑轨（旋转手轮+刻度轨）；开关=闸刀开关（拨杆+铜触点）；弹窗=检修舱门（两侧铰链+密封条+把手）；结算=钢印封印（圆形钢印+日期编号+压痕）",
+      "typography": "标题=窄体工业模板字（DIN 1451 / Bebas 风格，全大写，字距 +6%）；正文=等宽技术字（JetBrains Mono / IBM Plex Mono）；微缩铭文=0.7em 钢印小字（如 TH-07 · 值守日志 · 4.2 MPa），全部用 CSS letter-spacing + text-transform 实现，禁止依赖稀缺字体文件",
+      "original_icons": "8 枚题材原创矢量图标（内联 SVG，单色/双色）：①涡轮转子（八叶）②压力阀手轮 ③焊枪喷嘴 ④防爆盾 ⑤机械犬爪 ⑥吊车吊钩 ⑦蒸汽泄压 ⑧冷却液滴；统一 2px 线宽 + 24px 网格 + 琥珀主色"
+    },
+    "palette_tokens": {
+      "--ui-oil-black": "#0a0e10",
+      "--ui-steel-dark": "#16242a",
+      "--ui-steel-mid": "#2f4a52",
+      "--ui-steel-edge": "#8c8f8a",
+      "--ui-sodium-amber": "#ffb347",
+      "--ui-sodium-deep": "#d99a3a",
+      "--ui-rust": "#b0712c",
+      "--ui-laser-cyan": "#7ff3ff",
+      "--ui-alarm-red": "#ff3b2f",
+      "--ui-text-primary": "#f2ead8",
+      "--ui-text-muted": "#9aa7a6"
+    },
+    "main_menu_direction": "左侧 26% 为「值守控制台」纵向导航（钢板框 + 铆钉角 + 钢印铭文），右侧 74% 为真 3D 舞台：主武器/副武器/近战在涡轮机组前展示切换，Boss 剪影在远景压阵；底部为难度三档闸刀开关与 DEPLOY 冲压钢板大按钮（最小 280×60px）；顶部为钢印标题与版本铭文",
+    "gameplay_hud_direction": "四象限布局，中心 30% 完全净空：左上=任务/波次钢印牌；右上=击杀与警报流水；左下=生命液位管+护甲压力表；右下=弹药弹链格+武器铭牌；底部中央=技能阀门手轮×2；顶部中央=涡轮转速式 Boss 血条与罗盘条；准星为 4 态光学准星（待机/射击/命中/暴击）",
+    "components_sheet_direction": "纯中性灰 #808080 底、2D 矢量可由 HTML/CSS+SVG 1:1 还原的 9 模块高密图集：①按钮 5 态矩阵+长按条 ②键位提示 ③战术 Toast 与 HUD 条 ④4 态闸刀开关 ⑤阀门手轮滑块与步进器 ⑥暂停舱门弹窗与确认框 ⑦结算钢印档案卡（S/A/B/C 评级）⑧导航标签与下拉 ⑨8 枚原创矢量图标 + 4 态准星 + 色板 token",
+    "redlines": [
+      "全部组件必须是 2D 矢量（CSS 渐变 + 内联 SVG），严禁 3D 写实铸铁浮雕、3D 渲染图标或照片贴图",
+      "严禁裸露原生 checkbox/radio/range/select，必须用闸刀开关/阀门手轮等定制 DOM/SVG 控件",
+      "严禁使用 Unicode 字符充当图标",
+      "中心 30% 瞄准视野在 720p 与 1080p 下零遮挡",
+      "所有颜色走 :root --ui-* token，脏检查避免无谓重绘"
+    ],
+    "ui_layout_spec_draft": {
+      "ui_mode": "bespoke",
+      "main_menu": {
+        "navWidthPct": [
+          24,
+          30
+        ],
+        "weaponStripHeightPct": [
+          16,
+          22
+        ],
+        "ctaMinPx": [
+          280,
+          60
+        ],
+        "stage3dHero": {
+          "weaponShowcase": true,
+          "bossLooming": true,
+          "cameraRef": "concept/ui_main_menu_concept.png"
+        },
+        "requiredControls": [
+          "difficulty",
+          "weapon_slots",
+          "deploy",
+          "settings"
+        ]
+      },
+      "gameplay_hud": {
+        "centerClearPct": 30,
+        "edgeBarMaxHeightPct": 12,
+        "quadrants": [
+          "top_compass_boss",
+          "top_left_mission",
+          "top_right_killfeed",
+          "bottom_left_vitals",
+          "bottom_center_skills",
+          "bottom_right_ammo"
+        ]
+      },
+      "components_sheet": {
+        "path": "concept/ui_components_sheet.png",
+        "modules": [
+          "button_states_tabs",
+          "custom_slider_toggle_stepper",
+          "pause_confirm_modal",
+          "result_archive_card",
+          "toast_and_status_bars",
+          "vector_icons_reticles",
+          "design_tokens"
+        ]
+      },
+      "loading_screen": {
+        "opaqueSplash": true,
+        "backdropRef": "concept/master_keyframe.png",
+        "showProgressBar": true
+      },
+      "model_reference_links": {
+        "mainMenuModels": [
+          "weapon_primary",
+          "weapon_secondary",
+          "weapon_melee",
+          "enemy_boss_warden"
+        ],
+        "gameplayModels": [
+          "weapon_primary",
+          "enemy_boss_warden"
+        ]
+      }
+    },
+    "s02_deliverables": [
+      "concept/ui_components_sheet.png",
+      "concept/ui_main_menu_concept.png",
+      "concept/ui_gameplay_hud_concept.png"
+    ]
+  },
+  "audio_direction": {
+    "weapon_layers": "四层叠音（瞬态机械 + 低频冲击 + 中频主体 + 空间尾音），主副武器音色必须一眼可分（电弧铆钉=金属敲击+电弧嘶鸣；磁轨卡宾=蓄能嗡鸣+尖锐爆鸣）",
+    "spatial": "敌方火力、焊蜂推进器、猎犬脚步接入 HRTF 3D PannerNode；蒸汽泄漏为固定世界空间循环声源",
+    "bgm_states": [
+      "探索值守",
+      "警戒",
+      "高燃交火",
+      "Boss 战",
+      "胜负尾声"
+    ],
+    "ambience": "管道滴水、蒸汽嘶鸣、远处金属应力呻吟、钠灯镇流器嗡声",
+    "sourcing": "先 sfx-cli.mjs pull 内置 CC0 库，再从 14 个免版权站点补齐，最后才考虑生成式 API"
+  },
+  "s01_self_check": {
+    "color_script_60_30_10": true,
+    "specular_ratio_planned": 0.85,
+    "metallic_ratio_planned": 0.63,
+    "lookdev_mode": "C",
+    "mandatory_effects_23_locked": true,
+    "ui_mode": "bespoke",
+    "ui_kits_dependency": "none",
+    "vfx_codes_dynamic_verified": true
+  }
+}

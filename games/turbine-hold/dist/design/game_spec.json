@@ -1,0 +1,415 @@
+{
+  "schema": "action-fps-pipeline/game-spec/v1",
+  "project_slug": "turbine-hall-defense",
+  "title_cn": "深井涡轮",
+  "title_en": "TURBINE HOLD",
+  "fps_subgenre": "阵地防守型第一人称动作射击（Wave Defense FPS · 高架平台坚守）",
+  "high_concept": "地下巨型涡轮大厅的夜班值守员：你要在一座被蒸汽、滴水与油污浸透的工业深渊里，独自守住南端高架控制平台与控制核心，阻击被篡改指令的设施安保机械——焊枪喷火的悬浮维修机在吊车钢梁间穿行，爬壁机械猎犬沿通风管与墙面突袭，举盾重装哨兵沿走道稳步压进，直到涡轮监工亲自登场。",
+  "setting": {
+    "location": "地下 240 米深井式涡轮发电大厅（编号 TH-07），四面混凝土围合，顶部 16 米钢桁架与双桥式吊车",
+    "time_of_day": "地下封闭空间，无昼夜；值守夜班，钠灯主照明 + 冷青检修灯 + 红色警示灯",
+    "atmosphere": "管道滴水、蒸汽弥漫、暖黄钠灯映照湿滑油污地面、浓雾中可见激光与金属火星",
+    "hero_landmark": "中央卧式涡轮发电机组（18.8m 长机匣 + 外露转子叶轮 + 排气立管），是全场最亮、最高的视觉锚点",
+    "player_position": "南端高架控制平台（标高 +4.5m），可沿三条坡道下到大厅地面，但离开平台会让控制核心暴露"
+  },
+  "player_fantasy": "孤身一人、以工业级改装武器守住最后一道防线：居高临下的火力优势、随时可能被包抄的窒息感、以及把失控机械一台台打爆的爽快感。",
+  "pacing_profile": {
+    "target_playthrough_min": 12,
+    "combat_tempo": "前 2 波侦察与骚扰（低密度、熟悉路线），第 3–4 波三路同时压上（高密度、必须利用掩体与技能），第 5 波 Boss 战三阶段持续高压；每波之间 12 秒补给窗口",
+    "verticality_emphasis": "玩家在 +4.5m 平台俯射地面与走道；猎犬沿 +3.0m 管廊与墙面突进；焊蜂在 +11.6~13.8m 吊车钢梁间穿行；哨兵沿 +3.6m 走道压进",
+    "scale_illusion": "人物身高 1.8m，涡轮机匣直径 6.4m、吊车横梁跨度 44m，用巨构对比放大压迫感"
+  },
+  "movement_actions": [
+    {
+      "id": "walk",
+      "label": "移动 / 奔跑",
+      "speed_mps": 5.4,
+      "notes": "平台与地面全地形可走，胶囊体角色控制器 + collision.glb 防穿墙"
+    },
+    {
+      "id": "sprint",
+      "label": "冲刺",
+      "speed_mps": 7.4,
+      "duration_sec": 0,
+      "notes": "无冷却，消耗冲刺体力条（3.5 秒回满）"
+    },
+    {
+      "id": "slide",
+      "label": "滑铲",
+      "initial_speed_mps": 9.5,
+      "duration_sec": 0.65,
+      "notes": "冲刺中按蹲触发，可穿过 1.1m 半掩体下方，落地带水花与油污拖痕"
+    },
+    {
+      "id": "dodge",
+      "label": "闪避侧移",
+      "impulse_mps": 8.5,
+      "duration_sec": 0.28,
+      "cooldown_sec": 1.4,
+      "notes": "方向键 + 闪避键，短暂无敌帧 0.18s，用于规避焊蜂俯冲与哨兵盾反"
+    },
+    {
+      "id": "jump",
+      "label": "跳跃 / 攀爬",
+      "jump_velocity_mps": 5.6,
+      "notes": "可跃上 1.1m 半掩体与 1.2m 检修平台"
+    },
+    {
+      "id": "crouch",
+      "label": "蹲伏",
+      "speed_mps": 2.6,
+      "notes": "完全藏在 1.1m 半掩体后，减小受击判定"
+    },
+    {
+      "id": "ads",
+      "label": "开镜瞄准（ADS）",
+      "fov_zoom_deg": 42,
+      "notes": "主武器 0.18s 切入，副武器 0.26s 切入并点亮激光引导束"
+    },
+    {
+      "id": "reload",
+      "label": "换弹",
+      "duration_sec": 2.1,
+      "notes": "主武器 2.1s / 副武器 2.6s；近战挥砍后 1.5s 内换弹加速 30%"
+    },
+    {
+      "id": "melee",
+      "label": "近战挥砍",
+      "duration_sec": 0.42,
+      "cooldown_sec": 0.75,
+      "notes": "切换出等离子割炬短刀，命中机械关节造成 0.8s 瘫痪"
+    },
+    {
+      "id": "skill_steam_pulse",
+      "label": "技能 · 泄压蒸汽脉冲",
+      "radius_m": 9,
+      "cooldown_sec": 16,
+      "duration_sec": 0.9,
+      "notes": "开启平台蒸汽阀释放环形高压蒸汽：击退 6m 内敌人、致盲 3s、清除焊蜂火焰；冷却中阀门手轮锁死"
+    },
+    {
+      "id": "skill_weld_charge",
+      "label": "技能 · 磁吸焊爆雷",
+      "radius_m": 6.5,
+      "cooldown_sec": 22,
+      "notes": "吸附在地面/墙面/机体上，1.6s 后引爆；对护盾造成 2 倍伤害并可炸断走道栏杆"
+    }
+  ],
+  "weapons": [
+    {
+      "id": "weapon_primary",
+      "name_cn": "MK-7「镇流」电弧铆钉步枪",
+      "name_en": "MK-7 Ballast Arc-Rivet Rifle",
+      "slot": "primary",
+      "kind": "全自动步枪",
+      "role": "中距离持续压制，应对焊蜂与猎犬集群",
+      "rpm": 660,
+      "damage": 24,
+      "headshot_weakpoint_multiplier": 2,
+      "mag_size": 36,
+      "reserve_ammo": 216,
+      "reload_sec": 2.1,
+      "effective_range_m": 38,
+      "special_mechanic": "每第 12 发为「过热铆钉」：电弧过载，伤害 ×1.8 并可击穿哨兵正面护盾（护盾后伤害 60%）；连续 3 次命中弱点触发 0.6s 熔断硬直",
+      "visual_signature": "外露铜线圈与辉光电容、枪口蓝白电弧闪光、抛壳为炽热铆钉、连续射击后枪管与线圈逐渐发红"
+    },
+    {
+      "id": "weapon_secondary",
+      "name_cn": "LP-9「穿雾」激光校准磁轨卡宾",
+      "name_en": "LP-9 Fog-Cutter Laser-Sighted Rail Carbine",
+      "slot": "secondary",
+      "kind": "半自动磁轨卡宾",
+      "role": "远距离精确打击与破盾，专打哨兵冷却核心与焊蜂燃料罐",
+      "rpm": 90,
+      "damage": 145,
+      "headshot_weakpoint_multiplier": 2.5,
+      "mag_size": 6,
+      "reserve_ammo": 36,
+      "reload_sec": 2.6,
+      "effective_range_m": 70,
+      "special_mechanic": "扣住扳机 0.35s 蓄力后发射穿甲轨弹；全程投射一道穿透浓雾的青白引导激光（可被玩家当作瞄准线，也是本作招牌视觉）；对护盾伤害 ×2，可一击打断焊蜂推进器",
+      "visual_signature": "长枪管带散热鳍片、枪身侧面激光发射器、蓄力时电容环依次点亮、命中产生汽化白雾与熔融穿孔"
+    },
+    {
+      "id": "weapon_melee",
+      "name_cn": "「熔裁」等离子割炬短刀",
+      "name_en": "Melt-Cut Plasma Torch Blade",
+      "slot": "melee",
+      "kind": "近战",
+      "role": "贴身反制与处决，瘫痪机械关节",
+      "damage": 120,
+      "duration_sec": 0.42,
+      "cooldown_sec": 0.75,
+      "special_mechanic": "命中机械关节造成 0.8s 瘫痪；对生命低于 25% 的猎犬与焊蜂触发处决；挥砍后 1.5s 内主武器换弹速度 +30%",
+      "visual_signature": "橙白等离子刃口、挥砍留下弯曲刀光与金属火星瀑布、刀身随温度由橙转白"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_drone_welder",
+      "name_cn": "「焊蜂」悬浮维修机",
+      "name_en": "Welder Hover Drone",
+      "tier": "ranged_support",
+      "hp": 90,
+      "speed_mps": 9.5,
+      "silhouette": "直径约 1.1m 的扁圆机体 + 双涵道反推推进器 + 单臂焊枪喷嘴 + 背部橙色燃料罐，尾部拖曳焊花",
+      "weakpoint": {
+        "region": "背部燃料罐与推进器涵道",
+        "multiplier": 2.5
+      },
+      "attack": {
+        "primary": "焊枪喷火（6m 锥形，32 DPS，持续 1.8s）",
+        "secondary": "俯冲冲撞（18 伤害，命中后自损 20%）"
+      },
+      "behaviors": [
+        "吊车钢梁间穿行绕后",
+        "编队俯冲压制",
+        "优先攻击离开掩体的玩家",
+        "被致盲后失控撞击钢梁"
+      ],
+      "asset_ref": "enemy_drone_welder"
+    },
+    {
+      "id": "enemy_hound_crawler",
+      "name_cn": "「管猎」爬壁机械猎犬",
+      "name_en": "Duct-Crawler Hound",
+      "tier": "swarm",
+      "hp": 70,
+      "speed_mps": 11,
+      "silhouette": "1.36m 长四足机械犬，背部竖立散热鳍，爪部带磁吸爬壁垫，头部单眼红色扫描光",
+      "weakpoint": {
+        "region": "背部散热鳍",
+        "multiplier": 2
+      },
+      "attack": {
+        "primary": "扑咬（22 伤害，0.35s 前摇）",
+        "secondary": "连续撕裂（贴身 3 段共 30 伤害）"
+      },
+      "behaviors": [
+        "沿通风管与墙面高速突袭",
+        "成对包抄玩家侧翼",
+        "跃上 1.1m 半掩体",
+        "被击断散热鳍后减速 50%"
+      ],
+      "asset_ref": "enemy_hound_crawler"
+    },
+    {
+      "id": "enemy_sentinel_shield",
+      "name_cn": "「闸卫」举盾重装哨兵机甲",
+      "name_en": "Bulwark Shield Sentinel",
+      "tier": "elite",
+      "hp": 420,
+      "speed_mps": 2.6,
+      "silhouette": "2.46m 高双足机甲，左臂 1.6m 高弧形防爆盾，右臂镇暴铆钉炮，背部外露冷却核心",
+      "weakpoint": {
+        "region": "背部冷却核心 / 盾缝（盾被击碎后暴露）",
+        "multiplier": 3
+      },
+      "attack": {
+        "primary": "镇暴铆钉炮点射（3 连发 × 14 伤害）",
+        "secondary": "盾击（45 伤害，击退 3m）"
+      },
+      "behaviors": [
+        "沿东侧走道稳步压进",
+        "举盾推进（正面减伤 85%）",
+        "为身后友军提供掩护",
+        "护盾被击碎后进入 4s 过热硬直"
+      ],
+      "asset_ref": "enemy_sentinel_shield"
+    },
+    {
+      "id": "enemy_boss_warden",
+      "name_cn": "「涡轮监工」重装指挥机甲",
+      "name_en": "Turbine Warden",
+      "tier": "boss",
+      "hp": 3200,
+      "speed_mps": 2.2,
+      "silhouette": "4.6m 高重型机甲，躯干嵌有外露涡轮核心，双肩蒸汽泄压阀，双联铆钉重炮，左臂重型护盾",
+      "weakpoint": {
+        "region": "胸腔涡轮核心（阶段切换与过热时暴露）",
+        "multiplier": 2.5
+      },
+      "attack": {
+        "primary": "双联铆钉重炮（5 连发 × 22 伤害）",
+        "secondary": "蒸汽过载喷发（全场遮蔽 + 12 DPS）",
+        "tertiary": "激光扫射（旋转光束，40 伤害）"
+      },
+      "behaviors": [
+        "沿中央斜坡压上控制平台",
+        "阶段切换时释放蒸汽并召唤增援",
+        "过热时核心暴露 6s",
+        "濒死时冲撞控制核心"
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "hp_range": "100%–66%",
+          "pattern": "盾阵推进：左臂重型护盾 + 右臂铆钉重炮点射，沿中央斜坡稳步压上；每 20s 呼叫 2 架焊蜂"
+        },
+        {
+          "phase": 2,
+          "hp_range": "66%–33%",
+          "pattern": "蒸汽过载：双肩泄压阀喷发全场蒸汽（遮蔽视线并灼烧），同时召唤 3 架焊蜂 + 3 只猎犬；护盾出现裂痕"
+        },
+        {
+          "phase": 3,
+          "hp_range": "33%–0%",
+          "pattern": "核心暴露：护盾崩解，涡轮核心持续过热，激光扫射 + 冲撞，弱点全开；每 15s 泄压一次"
+        }
+      ],
+      "asset_ref": "enemy_boss_warden"
+    }
+  ],
+  "match_loop": {
+    "mode": "波次防守 + Boss 收尾",
+    "core_objective": "守住控制平台上的控制核心（完整度 100%）并存活到全部波次结束",
+    "stages": [
+      {
+        "wave": 1,
+        "objective": "侦察试探：4 架焊蜂 + 2 只猎犬，熟悉三条路线与激光引导",
+        "enemies": {
+          "drone_welder": 4,
+          "hound_crawler": 2
+        }
+      },
+      {
+        "wave": 2,
+        "objective": "猎群突袭：6 只猎犬自西侧管廊与墙面突进，3 架焊蜂高空骚扰",
+        "enemies": {
+          "drone_welder": 3,
+          "hound_crawler": 6
+        }
+      },
+      {
+        "wave": 3,
+        "objective": "盾阵压进：2 台哨兵沿东侧走道推进，4 架焊蜂 + 3 只猎犬协同",
+        "enemies": {
+          "drone_welder": 4,
+          "hound_crawler": 3,
+          "sentinel_shield": 2
+        }
+      },
+      {
+        "wave": 4,
+        "objective": "混编高压：三路同时压上，3 台哨兵 + 6 只猎犬 + 5 架焊蜂",
+        "enemies": {
+          "drone_welder": 5,
+          "hound_crawler": 6,
+          "sentinel_shield": 3
+        }
+      },
+      {
+        "wave": 5,
+        "objective": "Boss 战：涡轮监工登场，三阶段推进，期间周期性增援",
+        "enemies": {
+          "boss_warden": 1,
+          "drone_welder": 4,
+          "hound_crawler": 4
+        }
+      }
+    ],
+    "intermission": "每波之间 12 秒补给窗口：弹药箱空投至平台、阀门修复控制核心 +15%、技能冷却清零",
+    "win_condition": "击毁第 5 波的涡轮监工并清空残余敌人，控制核心完整度 > 0",
+    "lose_condition": "玩家生命归零，或控制核心完整度降至 0（敌人突破平台后会持续攻击核心）"
+  },
+  "difficulty": [
+    {
+      "id": "standard",
+      "label": "标准值守",
+      "enemy_hp_scale": 1,
+      "enemy_damage_scale": 1,
+      "core_hp": 1000
+    },
+    {
+      "id": "overpressure",
+      "label": "高压工况",
+      "enemy_hp_scale": 1.25,
+      "enemy_damage_scale": 1.3,
+      "core_hp": 800
+    },
+    {
+      "id": "meltdown",
+      "label": "堆芯熔毁",
+      "enemy_hp_scale": 1.5,
+      "enemy_damage_scale": 1.6,
+      "core_hp": 600
+    }
+  ],
+  "hud_data_contract": {
+    "update_api": "hud.updateHud(frame)",
+    "note": "S05 冻结前端后，S08 只读注入以下字段，禁止改写 src/ui/*",
+    "frame_fields": [
+      "hp",
+      "armor",
+      "stamina",
+      "weapon_id",
+      "ammo_in_mag",
+      "ammo_reserve",
+      "reload_progress",
+      "skill_steam_cd",
+      "skill_charge_cd",
+      "core_integrity",
+      "wave_index",
+      "wave_total",
+      "enemies_remaining",
+      "boss_hp",
+      "boss_phase",
+      "boss_name",
+      "compass_yaw",
+      "hit_marker",
+      "damage_dir",
+      "crosshair_spread",
+      "low_hp",
+      "intermission_sec"
+    ]
+  },
+  "sfx_event_map": [
+    "weapon_primary_fire",
+    "weapon_primary_overheat",
+    "weapon_secondary_charge",
+    "weapon_secondary_fire",
+    "weapon_melee_swing",
+    "weapon_melee_hit",
+    "reload_start",
+    "reload_end",
+    "dry_fire",
+    "impact_metal",
+    "impact_concrete",
+    "impact_water",
+    "impact_shield",
+    "crit_weakpoint",
+    "kill_confirm",
+    "drone_torch",
+    "drone_thruster",
+    "hound_growl",
+    "hound_pounce",
+    "sentinel_step",
+    "sentinel_cannon",
+    "boss_roar",
+    "boss_steam_burst",
+    "boss_laser",
+    "steam_leak_loop",
+    "water_drip_loop",
+    "skill_steam_pulse",
+    "skill_charge_arm",
+    "skill_charge_explode",
+    "core_alarm",
+    "wave_start",
+    "wave_clear",
+    "ui_click",
+    "ui_hover"
+  ],
+  "performance_target": {
+    "resolution": "1920x1080",
+    "frame_budget_p95_ms": 33.33,
+    "budget_tier": "base",
+    "render_mode": "C"
+  },
+  "s01_self_check": {
+    "weapons_count": 3,
+    "enemies_count": 4,
+    "melee_included": true,
+    "boss_included": true,
+    "note": "2 把枪 + 1 把近战刀；3 类常规敌人 + 1 名三阶段 Boss"
+  }
+}

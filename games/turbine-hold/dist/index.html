@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Action-FPS · 3A Runtime Core</title>
+  <script>
+    window.__FPS_ASSET_BASE__ = '.';
+  </script>
+  <script type="importmap">
+{
+  "imports": {
+    "three": "../../../vendor/three/build/three.module.js",
+    "three/addons/": "../../../vendor/three/examples/jsm/",
+    "@prism/lookdev": "./workspace/node_modules/@prism/lookdev/index.js",
+    "@prism/vfx": "./workspace/node_modules/@prism/vfx/index.js",
+    "@prism/vfx/core": "./workspace/node_modules/@prism/vfx/libraries/vfx-core/index.js",
+    "@prism/vfx/effects": "./workspace/node_modules/@prism/vfx/effects.js",
+    "@prism/vfx/vfx-catalog.json": "./workspace/node_modules/@prism/vfx/vfx-catalog.json",
+    "@prism/vfx/effects/GUN01": "./workspace/node_modules/@prism/vfx/libraries/effects/01-firearm-muzzle/gun01-muzzle-flash/index.js",
+    "@prism/vfx/effects/GUN02": "./workspace/node_modules/@prism/vfx/libraries/effects/01-firearm-muzzle/gun02-ballistic-tracer/index.js",
+    "@prism/vfx/effects/GUN04": "./workspace/node_modules/@prism/vfx/libraries/effects/01-firearm-muzzle/gun04-shell-casing-eject/index.js",
+    "@prism/vfx/effects/BEM02": "./workspace/node_modules/@prism/vfx/libraries/effects/03-beams-lasers-arcs/bem02-piercing-railgun-beam/index.js",
+    "@prism/vfx/effects/BEM12": "./workspace/node_modules/@prism/vfx/libraries/effects/03-beams-lasers-arcs/bem12-plasma-cutter-torch/index.js",
+    "@prism/vfx/effects/EXP02": "./workspace/node_modules/@prism/vfx/libraries/effects/04-explosions-bursts/exp02-fuel-tank-fireball/index.js",
+    "@prism/vfx/effects/SHK01": "./workspace/node_modules/@prism/vfx/libraries/effects/05-shockwaves-ripples/shk01-air-refraction-wave/index.js",
+    "@prism/vfx/effects/SHK03": "./workspace/node_modules/@prism/vfx/libraries/effects/05-shockwaves-ripples/shk03-ground-dust-ripple/index.js",
+    "@prism/vfx/effects/JET03": "./workspace/node_modules/@prism/vfx/libraries/effects/07-thrusters-jets/jet03-mecha-jetpack-hover/index.js",
+    "@prism/vfx/effects/STR01": "./workspace/node_modules/@prism/vfx/libraries/effects/08-elemental-streams/str01-flamethrower-stream/index.js",
+    "@prism/vfx/effects/STR06": "./workspace/node_modules/@prism/vfx/libraries/effects/08-elemental-streams/str06-industrial-steam-vent/index.js",
+    "@prism/vfx/effects/STR18": "./workspace/node_modules/@prism/vfx/libraries/effects/08-elemental-streams/str18-welding-spark-waterfall/index.js",
+    "@prism/vfx/effects/TRL17": "./workspace/node_modules/@prism/vfx/libraries/effects/09-motion-trails/trl17-blade-afterglow-trail/index.js",
+    "@prism/vfx/effects/MEL01": "./workspace/node_modules/@prism/vfx/libraries/effects/10-melee-slashes/mel01-swept-melee-slash/index.js",
+    "@prism/vfx/effects/AUR01": "./workspace/node_modules/@prism/vfx/libraries/effects/11-shields-portals-auras/aur01-hex-shield-ripple/index.js",
+    "@prism/vfx/effects/AUR02": "./workspace/node_modules/@prism/vfx/libraries/effects/11-shields-portals-auras/aur02-hex-shield-shatter/index.js",
+    "@prism/vfx/effects/AUR09": "./workspace/node_modules/@prism/vfx/libraries/effects/11-shields-portals-auras/aur09-edge-burn-dissolve/index.js",
+    "@prism/vfx/effects/SCN04": "./workspace/node_modules/@prism/vfx/libraries/effects/12-scans-fields-telegraphs/scn04-domain-aoe-telegraph/index.js",
+    "@prism/vfx/effects/IMP01": "./workspace/node_modules/@prism/vfx/libraries/effects/13-impacts-debris-decals/imp01-multisurface-sparks/index.js",
+    "@prism/vfx/effects/IMP02": "./workspace/node_modules/@prism/vfx/libraries/effects/13-impacts-debris-decals/imp02-polyhedral-debris-burst/index.js",
+    "@prism/vfx/effects/IMP06": "./workspace/node_modules/@prism/vfx/libraries/effects/13-impacts-debris-decals/imp06-surface-impact-decals/index.js",
+    "@prism/vfx/effects/ENV01": "./workspace/node_modules/@prism/vfx/libraries/effects/14-ground-env-response/env01-aircraft-ground-downwash/index.js",
+    "@prism/vfx/effects/ENV03": "./workspace/node_modules/@prism/vfx/libraries/effects/14-ground-env-response/env03-puddle-water-ripples/index.js",
+    "@prism/vfx/effects/FBK01": "./workspace/node_modules/@prism/vfx/libraries/effects/15-screen-tactile-feedback/fbk01-tactile-hitstop/index.js",
+    "@prism/vfx/effects/FBK04": "./workspace/node_modules/@prism/vfx/libraries/effects/15-screen-tactile-feedback/fbk04-screen-refract-chroma/index.js",
+    "@prism/vfx/effects/FBK05": "./workspace/node_modules/@prism/vfx/libraries/effects/15-screen-tactile-feedback/fbk05-speed-needles-damage-hud/index.js",
+    "@prism/vfx/recipes": "./workspace/node_modules/@prism/vfx/libraries/effects/recipes/index.js"
+  }
+}
+</script>
+    <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #070a0e;
+      user-select: none;
+    }
+    #stage, #combat-screen-fx, #ui-root {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #stage {
+      z-index: 1;
+      display: block;
+    }
+    #combat-screen-fx {
+      z-index: 2;
+      pointer-events: none;
+    }
+    #ui-root {
+      z-index: 3;
+      pointer-events: none;
+    }
+    #ui-root > * {
+      pointer-events: auto;
+    }
+
+    /* 3A Loading Screen Contract：自 HTML 第 0 帧起 100% 不透明，零空 3D 天空穿帮 */
+    #fps-boot-splash {
+      --u: min(100vw / 1920, 100vh / 1080);
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background-color: #070a0e;
+      color: #f2ead8;
+      font-family: 'Bahnschrift', 'DIN Condensed', 'Arial Narrow', 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+      transition: opacity 0.35s ease;
+    }
+    #fps-boot-splash.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .fps-boot-bg {
+      position: absolute;
+      inset: calc(var(--u) * -48);
+      background: #070a0e url('./concept/master_keyframe.png') center / cover no-repeat;
+      filter: blur(calc(var(--u) * 7)) saturate(0.92) brightness(0.58);
+    }
+    .fps-boot-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 72% 64% at 50% 46%, rgba(8, 12, 14, 0.22) 0%, rgba(7, 10, 14, 0.74) 58%, rgba(4, 6, 8, 0.97) 100%),
+        linear-gradient(90deg, rgba(4, 6, 8, 0.82) 0%, rgba(4, 6, 8, 0) 34%, rgba(4, 6, 8, 0) 66%, rgba(4, 6, 8, 0.82) 100%);
+    }
+    .fps-boot-frame {
+      position: absolute;
+      inset: calc(var(--u) * 44);
+      border: 1px solid rgba(140, 143, 138, 0.28);
+      pointer-events: none;
+    }
+    .fps-boot-corner {
+      position: absolute;
+      width: calc(var(--u) * 46);
+      height: calc(var(--u) * 46);
+      border: calc(var(--u) * 3) solid rgba(255, 179, 71, 0.9);
+    }
+    .fps-boot-corner.tl { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+    .fps-boot-corner.tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+    .fps-boot-corner.bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+    .fps-boot-corner.br { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+    .fps-boot-body {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -52%);
+      width: calc(var(--u) * 940);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .fps-boot-kicker {
+      font-family: 'Consolas', ui-monospace, monospace;
+      font-size: calc(var(--u) * 14);
+      letter-spacing: 0.32em;
+      color: #9aa7a6;
+      text-transform: uppercase;
+    }
+    .fps-boot-title {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--u) * 18);
+      margin-top: calc(var(--u) * 18);
+    }
+    .fps-boot-en {
+      font-size: calc(var(--u) * 124);
+      font-weight: 800;
+      font-stretch: 82%;
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+      color: #f6f1e4;
+      text-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 30) rgba(0, 0, 0, 0.8);
+    }
+    .fps-boot-rotor {
+      display: grid;
+      place-items: center;
+      color: #ffb347;
+      filter: drop-shadow(0 0 calc(var(--u) * 18) rgba(255, 179, 71, 0.35));
+    }
+    .fps-boot-rotor svg {
+      width: calc(var(--u) * 96);
+      height: calc(var(--u) * 96);
+    }
+    .fps-boot-sub {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--u) * 18);
+      width: 100%;
+      margin-top: calc(var(--u) * 6);
+    }
+    .fps-boot-cn {
+      font-size: calc(var(--u) * 46);
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: #d99a3a;
+    }
+    .fps-boot-rule {
+      flex: 1;
+      height: calc(var(--u) * 2);
+      background: linear-gradient(90deg, rgba(217, 154, 58, 0.85), rgba(217, 154, 58, 0.1));
+    }
+    .fps-boot-tag {
+      font-family: 'Consolas', ui-monospace, monospace;
+      font-size: calc(var(--u) * 14);
+      letter-spacing: 0.18em;
+      color: #9aa7a6;
+    }
+    .fps-boot-bar {
+      width: 100%;
+      margin-top: calc(var(--u) * 46);
+    }
+    .fps-boot-rail {
+      position: relative;
+      height: calc(var(--u) * 12);
+      background: rgba(10, 14, 16, 0.92);
+      border: 1px solid rgba(140, 143, 138, 0.5);
+      overflow: hidden;
+    }
+    .fps-boot-rail::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(90deg, rgba(10, 14, 16, 0.9) 0 calc(var(--u) * 2), rgba(10, 14, 16, 0) calc(var(--u) * 2) calc(var(--u) * 47));
+    }
+    .fps-boot-fill {
+      height: 100%;
+      width: 6%;
+      background: linear-gradient(90deg, #b0712c, #ffb347);
+      transition: width 0.25s ease;
+    }
+    .fps-boot-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: calc(var(--u) * 12);
+      font-family: 'Consolas', ui-monospace, monospace;
+      font-size: calc(var(--u) * 14);
+      letter-spacing: 0.22em;
+      color: #f2ead8;
+      text-transform: uppercase;
+    }
+    .fps-boot-pct {
+      font-size: calc(var(--u) * 22);
+      font-weight: 700;
+      color: #ffb347;
+      font-variant-numeric: tabular-nums;
+    }
+    .fps-boot-foot {
+      position: absolute;
+      left: calc(var(--u) * 76);
+      right: calc(var(--u) * 76);
+      bottom: calc(var(--u) * 66);
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Consolas', ui-monospace, monospace;
+      font-size: calc(var(--u) * 12);
+      letter-spacing: 0.2em;
+      color: #9aa7a6;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" aria-label="3D FPS viewport"></canvas>
+  <canvas id="combat-screen-fx" aria-hidden="true"></canvas>
+  <div id="ui-root"></div>
+    <div id="fps-boot-splash" role="status" aria-live="polite">
+    <div class="fps-boot-bg"></div>
+    <div class="fps-boot-scrim"></div>
+    <div class="fps-boot-frame" aria-hidden="true">
+      <span class="fps-boot-corner tl"></span>
+      <span class="fps-boot-corner tr"></span>
+      <span class="fps-boot-corner bl"></span>
+      <span class="fps-boot-corner br"></span>
+    </div>
+    <div class="fps-boot-body">
+      <div class="fps-boot-kicker">HALL TH-07 · TURBINE HALL · CONTAINMENT PROTOCOL</div>
+      <div class="fps-boot-title">
+        <span class="fps-boot-en">TURBINE</span>
+        <span class="fps-boot-rotor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><g fill="currentColor"><path d="M12 9.3C10.5 7.5 10.7 5.4 12 3.4C13.3 5.4 13.5 7.5 12 9.3Z"/><path transform="rotate(45 12 12)" d="M12 9.3C10.5 7.5 10.7 5.4 12 3.4C13.3 5.4 13.5 7.5 12 9.3Z"/><path transform="rotate(90 12 12)" d="M12 9.3C10.5 7.5 10.7 5.4 12 3.4C13.3 5.4 13.5 7.5 12 9.3Z"/><path transform="rotate(135 12 12)" d="M12 9.3C10.5 7.5 10.7 5.4 12 3.4C13.3 5.4 13.5 7.5 12 9.3Z"/><path transform="rotate(180 12 12)" d="M12 9.3C10.5 7.5 10.7 5.4 12 3.4C13.3 5.4 13.5 7.5 12 9.3Z"/><path transform="rotate(225 12 12)" d="M12 9.3C10.5 7.5 10.7 5.4 12 3.4C13.3 5.4 13.5 7.5 12 9.3Z"/><path transform="rotate(270 12 12)" d="M12 9.3C10.5 7.5 10.7 5.4 12 3.4C13.3 5.4 13.5 7.5 12 9.3Z"/><path transform="rotate(315 12 12)" d="M12 9.3C10.5 7.5 10.7 5.4 12 3.4C13.3 5.4 13.5 7.5 12 9.3Z"/></g></svg></span>
+      </div>
+      <div class="fps-boot-sub">
+        <span class="fps-boot-cn">HOLD</span>
+        <span class="fps-boot-rule"></span>
+        <span class="fps-boot-tag">深井涡轮 · 44m × 52m × 16m · ZERO SKY</span>
+      </div>
+      <div class="fps-boot-bar">
+        <div class="fps-boot-rail"><div class="fps-boot-fill" data-boot-progress style="width: 6%"></div></div>
+      </div>
+      <div class="fps-boot-meta">
+        <span class="fps-boot-stage" data-boot-stage>LOADING ASSETS · HALL TH-07</span>
+        <span class="fps-boot-pct" data-boot-pct>06%</span>
+      </div>
+    </div>
+    <div class="fps-boot-foot">
+      <span>TH-07 · 值守日志 · 4.2 MPa</span>
+      <span>LOOKDEV MODE C · 1920×1080</span>
+    </div>
+  </div>
+  <script type="module" src="./workspace/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,2083 @@
+{
+  "schema": "action-fps-pipeline/level-layout/v1",
+  "project_slug": "turbine-hall-defense",
+  "units": "meters",
+  "coordinate_system": "Y 向上；+X 为东；-Z 为北（敌方来袭方向）；+Z 为南（玩家控制平台）；bounds = [minX, minZ, maxX, maxZ]",
+  "bounds": [
+    -22,
+    -26,
+    22,
+    26
+  ],
+  "floor": 0,
+  "ceiling_height_m": 16,
+  "max_open_span_m": 9.1,
+  "architecture_module": {
+    "grid_m": 4,
+    "story_height_m": 3.6,
+    "overhead_ceiling_height_m": 16,
+    "wall_height_m": 16,
+    "perimeter": "box",
+    "anti_box_structure_rule": "四面墙体必须按 4m 模数混搭：混凝土墙板 + 钢肋 + 检修门洞 + 管束支架 + 通风管 + 警示标牌，每 2–3 个开间插入一个异形打断（闸门门洞、排气立管、储罐、爬梯）；顶棚为钢桁架 + 双桥式吊车 + 钠灯阵列，严禁四面平铺同一墙板"
+  },
+  "player_spawn": {
+    "position": [
+      0,
+      4.5,
+      19.5
+    ],
+    "facing": [
+      0,
+      0,
+      -1
+    ],
+    "description": "控制平台中央偏北，正对涡轮机组与北闸门，脚下是中央斜坡缺口"
+  },
+  "routes": [
+    {
+      "id": "route_center_main",
+      "name": "中央主通道",
+      "tactical_role": "哨兵与猎犬的主进攻线：自北闸门绕涡轮东侧，经检修平台与中央斜坡压上控制平台；玩家可沿此线前压补给",
+      "waypoints": [
+        [
+          0,
+          0,
+          -24.5
+        ],
+        [
+          4,
+          0,
+          -19
+        ],
+        [
+          12,
+          0,
+          -10
+        ],
+        [
+          11,
+          0,
+          -1
+        ],
+        [
+          10.5,
+          0,
+          4.5
+        ],
+        [
+          7,
+          1.2,
+          4.5
+        ],
+        [
+          0,
+          1.2,
+          8
+        ],
+        [
+          0,
+          4.5,
+          16
+        ],
+        [
+          0,
+          4.5,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "route_west_gallery",
+      "name": "西侧管廊线",
+      "tactical_role": "猎犬主路线：自西墙检修口沿通风管与管廊平台高速突进，经西南坡道切入控制平台西端",
+      "waypoints": [
+        [
+          -21,
+          0,
+          -14
+        ],
+        [
+          -19,
+          0,
+          -20
+        ],
+        [
+          -17.5,
+          0,
+          -24
+        ],
+        [
+          -17.5,
+          3,
+          -18
+        ],
+        [
+          -17.5,
+          3,
+          0
+        ],
+        [
+          -17.5,
+          3,
+          19
+        ],
+        [
+          -10,
+          4.5,
+          19
+        ],
+        [
+          -6,
+          4.5,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "route_east_walkway",
+      "name": "东侧走道线",
+      "tactical_role": "哨兵主路线：自东侧装卸口上坡，沿 +3.6m 走道稳步压进，经东南坡道抵达控制平台东端",
+      "waypoints": [
+        [
+          15.5,
+          0,
+          -25
+        ],
+        [
+          15.5,
+          3.6,
+          -16
+        ],
+        [
+          15.5,
+          3.6,
+          0
+        ],
+        [
+          15.5,
+          3.6,
+          19
+        ],
+        [
+          10,
+          4.5,
+          19
+        ],
+        [
+          6,
+          4.5,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "route_crane_air",
+      "name": "吊车钢梁高空航道",
+      "tactical_role": "焊蜂专属空中路线：在两座桥式吊车横梁与顶棚桁架间穿行，绕到控制平台上方俯冲",
+      "waypoints": [
+        [
+          0,
+          12.5,
+          -12
+        ],
+        [
+          -10,
+          12.2,
+          -6
+        ],
+        [
+          0,
+          11.8,
+          2
+        ],
+        [
+          10,
+          12.2,
+          6
+        ],
+        [
+          0,
+          9,
+          15
+        ]
+      ]
+    }
+  ],
+  "platforms": [
+    {
+      "id": "plat_control_deck",
+      "y": 4.5,
+      "elevation_y_m": 4.5,
+      "thickness_m": 0.5,
+      "bounds": [
+        -10,
+        16,
+        10,
+        26
+      ],
+      "description": "南端高架控制平台（玩家主阵地，标高 +4.5m，含控制核心与护栏矮墙）"
+    },
+    {
+      "id": "plat_east_walkway",
+      "y": 3.6,
+      "elevation_y_m": 3.6,
+      "thickness_m": 0.4,
+      "bounds": [
+        13,
+        -16,
+        18,
+        20
+      ],
+      "description": "东侧走道（哨兵压进主路线，标高 +3.6m）"
+    },
+    {
+      "id": "plat_west_gallery",
+      "y": 3,
+      "elevation_y_m": 3,
+      "thickness_m": 0.4,
+      "bounds": [
+        -20,
+        -18,
+        -15,
+        20
+      ],
+      "description": "西侧管廊平台（猎犬突袭路线，标高 +3.0m）"
+    },
+    {
+      "id": "plat_service_deck",
+      "y": 1.2,
+      "elevation_y_m": 1.2,
+      "thickness_m": 0.4,
+      "bounds": [
+        -7,
+        0,
+        7,
+        9
+      ],
+      "description": "涡轮前检修平台（中路缓冲带，标高 +1.2m）"
+    }
+  ],
+  "ramps": [
+    {
+      "id": "ramp_center_to_control",
+      "start": [
+        0,
+        1.2,
+        9
+      ],
+      "end": [
+        0,
+        4.5,
+        16
+      ],
+      "width_m": 4,
+      "description": "检修平台 → 控制平台中央斜坡（中路主进攻线）"
+    },
+    {
+      "id": "ramp_floor_to_service_w",
+      "start": [
+        -10.5,
+        0,
+        4.5
+      ],
+      "end": [
+        -7,
+        1.2,
+        4.5
+      ],
+      "width_m": 3,
+      "description": "地面 → 检修平台（西侧）"
+    },
+    {
+      "id": "ramp_floor_to_service_e",
+      "start": [
+        10.5,
+        0,
+        4.5
+      ],
+      "end": [
+        7,
+        1.2,
+        4.5
+      ],
+      "width_m": 3,
+      "description": "地面 → 检修平台（东侧）"
+    },
+    {
+      "id": "ramp_floor_to_east_walkway",
+      "start": [
+        15.5,
+        0,
+        -24
+      ],
+      "end": [
+        15.5,
+        3.6,
+        -16
+      ],
+      "width_m": 4,
+      "description": "东侧装卸口 → 东侧走道"
+    },
+    {
+      "id": "ramp_floor_to_west_gallery",
+      "start": [
+        -17.5,
+        0,
+        -24
+      ],
+      "end": [
+        -17.5,
+        3,
+        -18
+      ],
+      "width_m": 4,
+      "description": "西侧检修口 → 西侧管廊"
+    },
+    {
+      "id": "ramp_east_walkway_to_control",
+      "start": [
+        13,
+        3.6,
+        19
+      ],
+      "end": [
+        10,
+        4.5,
+        19
+      ],
+      "width_m": 3,
+      "description": "东侧走道 → 控制平台东端"
+    },
+    {
+      "id": "ramp_west_gallery_to_control",
+      "start": [
+        -15,
+        3,
+        19
+      ],
+      "end": [
+        -10,
+        4.5,
+        19
+      ],
+      "width_m": 3,
+      "description": "西侧管廊 → 控制平台西端"
+    }
+  ],
+  "cover_clusters": [
+    {
+      "id": "C1_north_gate_apron",
+      "center": [
+        0,
+        0,
+        -20
+      ],
+      "composition": "1 台配电柜全掩体 + 6 组钢制料箱半掩体，围绕闸门形成错位火力口袋；每组料箱旁配斜置管件、警示灯与地面导流槽",
+      "items": [
+        {
+          "id": "C1_north_gate_apron_1",
+          "cover_type": "full_2.2m",
+          "position": [
+            0,
+            0,
+            -21.5
+          ],
+          "size": [
+            2.2,
+            2.2,
+            1.2
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_switchgear_cabinet_full"
+        },
+        {
+          "id": "C1_north_gate_apron_2",
+          "cover_type": "half_1.1m",
+          "position": [
+            -6,
+            0,
+            -18
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C1_north_gate_apron_3",
+          "cover_type": "half_1.1m",
+          "position": [
+            6,
+            0,
+            -18
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C1_north_gate_apron_4",
+          "cover_type": "half_1.1m",
+          "position": [
+            -11,
+            0,
+            -23
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C1_north_gate_apron_5",
+          "cover_type": "half_1.1m",
+          "position": [
+            11,
+            0,
+            -23
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C1_north_gate_apron_6",
+          "cover_type": "half_1.1m",
+          "position": [
+            -8,
+            0,
+            -12.5
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C1_north_gate_apron_7",
+          "cover_type": "half_1.1m",
+          "position": [
+            8,
+            0,
+            -12.5
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        }
+      ],
+      "half_cover_1_1m": [
+        [
+          -6,
+          0,
+          -18
+        ],
+        [
+          6,
+          0,
+          -18
+        ],
+        [
+          -11,
+          0,
+          -23
+        ],
+        [
+          11,
+          0,
+          -23
+        ],
+        [
+          -8,
+          0,
+          -12.5
+        ],
+        [
+          8,
+          0,
+          -12.5
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          0,
+          0,
+          -21.5
+        ]
+      ]
+    },
+    {
+      "id": "C2_turbine_west_flank",
+      "center": [
+        -18,
+        0,
+        -6
+      ],
+      "composition": "管廊下方的狭窄侧翼：3 组半掩体 + 1 台配电柜，卡住猎犬从西侧包抄的落点",
+      "items": [
+        {
+          "id": "C2_turbine_west_flank_1",
+          "cover_type": "half_1.1m",
+          "position": [
+            -17.5,
+            0,
+            -6
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C2_turbine_west_flank_2",
+          "cover_type": "full_2.2m",
+          "position": [
+            -19.5,
+            0,
+            -12
+          ],
+          "size": [
+            2.2,
+            2.2,
+            1.2
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_switchgear_cabinet_full"
+        },
+        {
+          "id": "C2_turbine_west_flank_3",
+          "cover_type": "half_1.1m",
+          "position": [
+            -18.5,
+            0,
+            -1
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C2_turbine_west_flank_4",
+          "cover_type": "half_1.1m",
+          "position": [
+            -18.8,
+            0,
+            -8.5
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C2_turbine_west_flank_5",
+          "cover_type": "half_1.1m",
+          "position": [
+            -13.5,
+            0,
+            -11.5
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        }
+      ],
+      "half_cover_1_1m": [
+        [
+          -17.5,
+          0,
+          -6
+        ],
+        [
+          -18.5,
+          0,
+          -1
+        ],
+        [
+          -18.8,
+          0,
+          -8.5
+        ],
+        [
+          -13.5,
+          0,
+          -11.5
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          -19.5,
+          0,
+          -12
+        ]
+      ]
+    },
+    {
+      "id": "C3_turbine_east_flank",
+      "center": [
+        16,
+        0,
+        -6
+      ],
+      "composition": "东侧走道下方：1 台配电柜 + 5 组料箱，形成哨兵上坡前的缓冲带",
+      "items": [
+        {
+          "id": "C3_turbine_east_flank_1",
+          "cover_type": "full_2.2m",
+          "position": [
+            12,
+            0,
+            -6
+          ],
+          "size": [
+            2.2,
+            2.2,
+            1.2
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_switchgear_cabinet_full"
+        },
+        {
+          "id": "C3_turbine_east_flank_2",
+          "cover_type": "half_1.1m",
+          "position": [
+            15.5,
+            0,
+            -13.5
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C3_turbine_east_flank_3",
+          "cover_type": "half_1.1m",
+          "position": [
+            19.2,
+            0,
+            -10
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C3_turbine_east_flank_4",
+          "cover_type": "half_1.1m",
+          "position": [
+            18.5,
+            0,
+            -1
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C3_turbine_east_flank_5",
+          "cover_type": "half_1.1m",
+          "position": [
+            19,
+            0,
+            -5
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C3_turbine_east_flank_6",
+          "cover_type": "half_1.1m",
+          "position": [
+            14.5,
+            0,
+            -1.5
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        }
+      ],
+      "half_cover_1_1m": [
+        [
+          15.5,
+          0,
+          -13.5
+        ],
+        [
+          19.2,
+          0,
+          -10
+        ],
+        [
+          18.5,
+          0,
+          -1
+        ],
+        [
+          19,
+          0,
+          -5
+        ],
+        [
+          14.5,
+          0,
+          -1.5
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          12,
+          0,
+          -6
+        ]
+      ]
+    },
+    {
+      "id": "C4_service_deck",
+      "center": [
+        0,
+        1.2,
+        4.5
+      ],
+      "composition": "检修平台上的中央控制柜 + 左右料箱，是中路压上斜坡前的最后掩体",
+      "items": [
+        {
+          "id": "C4_service_deck_1",
+          "cover_type": "full_2.2m",
+          "position": [
+            0,
+            1.2,
+            3
+          ],
+          "size": [
+            2.2,
+            2.2,
+            1.2
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_switchgear_cabinet_full"
+        },
+        {
+          "id": "C4_service_deck_2",
+          "cover_type": "half_1.1m",
+          "position": [
+            -4.5,
+            1.2,
+            6.5
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C4_service_deck_3",
+          "cover_type": "half_1.1m",
+          "position": [
+            4.5,
+            1.2,
+            6.5
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        }
+      ],
+      "half_cover_1_1m": [
+        [
+          -4.5,
+          1.2,
+          6.5
+        ],
+        [
+          4.5,
+          1.2,
+          6.5
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          0,
+          1.2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "C5_mid_field",
+      "center": [
+        0,
+        0,
+        11
+      ],
+      "composition": "平台与检修台之间的中场：左右各 2 组掩体 + 走道下方 4 组，阻断南北向直线视野",
+      "items": [
+        {
+          "id": "C5_mid_field_1",
+          "cover_type": "half_1.1m",
+          "position": [
+            -11,
+            0,
+            3
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C5_mid_field_2",
+          "cover_type": "half_1.1m",
+          "position": [
+            11,
+            0,
+            3
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C5_mid_field_3",
+          "cover_type": "full_2.2m",
+          "position": [
+            -11,
+            0,
+            10
+          ],
+          "size": [
+            2.2,
+            2.2,
+            1.2
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_switchgear_cabinet_full"
+        },
+        {
+          "id": "C5_mid_field_4",
+          "cover_type": "full_2.2m",
+          "position": [
+            11,
+            0,
+            10
+          ],
+          "size": [
+            2.2,
+            2.2,
+            1.2
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_switchgear_cabinet_full"
+        },
+        {
+          "id": "C5_mid_field_5",
+          "cover_type": "half_1.1m",
+          "position": [
+            -18.5,
+            0,
+            6
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C5_mid_field_6",
+          "cover_type": "half_1.1m",
+          "position": [
+            18.5,
+            0,
+            6
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C5_mid_field_7",
+          "cover_type": "half_1.1m",
+          "position": [
+            -6,
+            0,
+            12.5
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C5_mid_field_8",
+          "cover_type": "half_1.1m",
+          "position": [
+            6,
+            0,
+            12.5
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C5_mid_field_9",
+          "cover_type": "half_1.1m",
+          "position": [
+            -15,
+            0,
+            13
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C5_mid_field_10",
+          "cover_type": "half_1.1m",
+          "position": [
+            15,
+            0,
+            13
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        }
+      ],
+      "half_cover_1_1m": [
+        [
+          -11,
+          0,
+          3
+        ],
+        [
+          11,
+          0,
+          3
+        ],
+        [
+          -18.5,
+          0,
+          6
+        ],
+        [
+          18.5,
+          0,
+          6
+        ],
+        [
+          -6,
+          0,
+          12.5
+        ],
+        [
+          6,
+          0,
+          12.5
+        ],
+        [
+          -15,
+          0,
+          13
+        ],
+        [
+          15,
+          0,
+          13
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          -11,
+          0,
+          10
+        ],
+        [
+          11,
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "C6_under_control_deck",
+      "center": [
+        0,
+        0,
+        21
+      ],
+      "composition": "控制平台下方：立柱之间的料箱与配电柜，遮蔽平台下方的暗部空地",
+      "items": [
+        {
+          "id": "C6_under_control_deck_1",
+          "cover_type": "half_1.1m",
+          "position": [
+            -5,
+            0,
+            19
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C6_under_control_deck_2",
+          "cover_type": "half_1.1m",
+          "position": [
+            5,
+            0,
+            19
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C6_under_control_deck_3",
+          "cover_type": "full_2.2m",
+          "position": [
+            0,
+            0,
+            23
+          ],
+          "size": [
+            2.2,
+            2.2,
+            1.2
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_switchgear_cabinet_full"
+        },
+        {
+          "id": "C6_under_control_deck_4",
+          "cover_type": "half_1.1m",
+          "position": [
+            -13,
+            0,
+            22
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C6_under_control_deck_5",
+          "cover_type": "half_1.1m",
+          "position": [
+            13,
+            0,
+            22
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        }
+      ],
+      "half_cover_1_1m": [
+        [
+          -5,
+          0,
+          19
+        ],
+        [
+          5,
+          0,
+          19
+        ],
+        [
+          -13,
+          0,
+          22
+        ],
+        [
+          13,
+          0,
+          22
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          0,
+          0,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "C7_control_deck_parapet",
+      "center": [
+        0,
+        4.5,
+        17
+      ],
+      "composition": "玩家侧：北缘 4 段 1.1m 护栏矮墙（中央留 5.6m 斜坡缺口）+ 2 组平台掩体",
+      "items": [
+        {
+          "id": "C7_control_deck_parapet_1",
+          "cover_type": "half_1.1m",
+          "position": [
+            -7.5,
+            4.5,
+            16.7
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C7_control_deck_parapet_2",
+          "cover_type": "half_1.1m",
+          "position": [
+            -4,
+            4.5,
+            16.7
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C7_control_deck_parapet_3",
+          "cover_type": "half_1.1m",
+          "position": [
+            4,
+            4.5,
+            16.7
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C7_control_deck_parapet_4",
+          "cover_type": "half_1.1m",
+          "position": [
+            7.5,
+            4.5,
+            16.7
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C7_control_deck_parapet_5",
+          "cover_type": "full_2.2m",
+          "position": [
+            -6,
+            4.5,
+            22
+          ],
+          "size": [
+            2.2,
+            2.2,
+            1.2
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_switchgear_cabinet_full"
+        },
+        {
+          "id": "C7_control_deck_parapet_6",
+          "cover_type": "half_1.1m",
+          "position": [
+            6,
+            4.5,
+            22
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        }
+      ],
+      "half_cover_1_1m": [
+        [
+          -7.5,
+          4.5,
+          16.7
+        ],
+        [
+          -4,
+          4.5,
+          16.7
+        ],
+        [
+          4,
+          4.5,
+          16.7
+        ],
+        [
+          7.5,
+          4.5,
+          16.7
+        ],
+        [
+          6,
+          4.5,
+          22
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          -6,
+          4.5,
+          22
+        ]
+      ]
+    },
+    {
+      "id": "C8_east_walkway",
+      "center": [
+        15.5,
+        3.6,
+        0
+      ],
+      "composition": "东侧走道上的检修箱与配电柜，既是哨兵推进的落脚点也是玩家的射击参照",
+      "items": [
+        {
+          "id": "C8_east_walkway_1",
+          "cover_type": "half_1.1m",
+          "position": [
+            15.5,
+            3.6,
+            -6
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C8_east_walkway_2",
+          "cover_type": "half_1.1m",
+          "position": [
+            15.5,
+            3.6,
+            4
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C8_east_walkway_3",
+          "cover_type": "full_2.2m",
+          "position": [
+            15.5,
+            3.6,
+            12
+          ],
+          "size": [
+            2.2,
+            2.2,
+            1.2
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_switchgear_cabinet_full"
+        }
+      ],
+      "half_cover_1_1m": [
+        [
+          15.5,
+          3.6,
+          -6
+        ],
+        [
+          15.5,
+          3.6,
+          4
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          15.5,
+          3.6,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "C9_west_gallery",
+      "center": [
+        -17.5,
+        3,
+        0
+      ],
+      "composition": "西侧管廊上的料箱与配电柜，猎犬沿此路线突进时可被逐个拦截",
+      "items": [
+        {
+          "id": "C9_west_gallery_1",
+          "cover_type": "half_1.1m",
+          "position": [
+            -17.5,
+            3,
+            -8
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C9_west_gallery_2",
+          "cover_type": "half_1.1m",
+          "position": [
+            -17.5,
+            3,
+            2
+          ],
+          "size": [
+            2.4,
+            1.1,
+            1.1
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_steel_crate_half"
+        },
+        {
+          "id": "C9_west_gallery_3",
+          "cover_type": "full_2.2m",
+          "position": [
+            -17.5,
+            3,
+            12
+          ],
+          "size": [
+            2.2,
+            2.2,
+            1.2
+          ],
+          "rotation_y_deg": 0,
+          "asset_ref": "prop_switchgear_cabinet_full"
+        }
+      ],
+      "half_cover_1_1m": [
+        [
+          -17.5,
+          3,
+          -8
+        ],
+        [
+          -17.5,
+          3,
+          2
+        ]
+      ],
+      "full_cover_2_2m": [
+        [
+          -17.5,
+          3,
+          12
+        ]
+      ]
+    }
+  ],
+  "occluders": [
+    {
+      "id": "occ_turbine_set",
+      "min": [
+        -15.4,
+        0,
+        -7.6
+      ],
+      "max": [
+        9.4,
+        7.6,
+        -0.4
+      ],
+      "note": "中央涡轮发电机组（机匣 + 发电机壳 + 基座），全场主地标"
+    },
+    {
+      "id": "occ_exhaust_stack",
+      "min": [
+        -1.4,
+        7.6,
+        -5.4
+      ],
+      "max": [
+        1.4,
+        16,
+        -2.6
+      ],
+      "note": "蒸汽排气立管（自机匣顶部升至顶棚）"
+    },
+    {
+      "id": "occ_control_core",
+      "min": [
+        -2.6,
+        4.5,
+        21.6
+      ],
+      "max": [
+        2.6,
+        7,
+        23.8
+      ],
+      "note": "控制核心主控台（防守目标）"
+    },
+    {
+      "id": "occ_steam_manifold",
+      "min": [
+        -2.2,
+        0,
+        -14.6
+      ],
+      "max": [
+        2.2,
+        2.4,
+        -12.4
+      ],
+      "note": "北侧蒸汽阀站（阀组 + 压力罐 + 泄压口），打断闸门至涡轮的直线裸地"
+    },
+    {
+      "id": "occ_gate_leaf_west",
+      "min": [
+        -5,
+        0,
+        -26
+      ],
+      "max": [
+        -2.2,
+        6,
+        -25
+      ],
+      "note": "北侧破损闸门西扇"
+    },
+    {
+      "id": "occ_gate_leaf_east",
+      "min": [
+        2.2,
+        0,
+        -26
+      ],
+      "max": [
+        5,
+        6,
+        -25
+      ],
+      "note": "北侧破损闸门东扇"
+    },
+    {
+      "id": "occ_pipe_rack_west",
+      "min": [
+        -21.9,
+        0,
+        -14
+      ],
+      "max": [
+        -20.7,
+        4.2,
+        10
+      ],
+      "note": "西墙多层管束支架"
+    },
+    {
+      "id": "occ_pipe_rack_east",
+      "min": [
+        20.7,
+        0,
+        -14
+      ],
+      "max": [
+        21.9,
+        4.2,
+        10
+      ],
+      "note": "东墙多层管束支架"
+    },
+    {
+      "id": "occ_duct_run_west",
+      "min": [
+        -21.9,
+        6.2,
+        -16
+      ],
+      "max": [
+        -20.6,
+        8,
+        12
+      ],
+      "note": "西墙高位通风管（猎犬爬壁路线）"
+    },
+    {
+      "id": "occ_crane_bridge_north",
+      "min": [
+        -22,
+        11.6,
+        -13.6
+      ],
+      "max": [
+        22,
+        13.8,
+        -10.4
+      ],
+      "note": "北桥式吊车横梁（焊蜂航道）"
+    },
+    {
+      "id": "occ_crane_bridge_south",
+      "min": [
+        -22,
+        11.6,
+        2.4
+      ],
+      "max": [
+        22,
+        13.8,
+        5.6
+      ],
+      "note": "南桥式吊车横梁（焊蜂航道）"
+    },
+    {
+      "id": "occ_coolant_tank_sw",
+      "min": [
+        -21.5,
+        0,
+        22
+      ],
+      "max": [
+        -17.5,
+        3.4,
+        25.5
+      ],
+      "note": "西南角冷却液储罐"
+    },
+    {
+      "id": "occ_coolant_tank_se",
+      "min": [
+        17.5,
+        0,
+        22
+      ],
+      "max": [
+        21.5,
+        3.4,
+        25.5
+      ],
+      "note": "东南角冷却液储罐"
+    },
+    {
+      "id": "occ_column_1",
+      "min": [
+        -9.45,
+        0,
+        16.55
+      ],
+      "max": [
+        -8.55,
+        4,
+        17.45
+      ],
+      "note": "控制平台立柱"
+    },
+    {
+      "id": "occ_column_2",
+      "min": [
+        -9.45,
+        0,
+        24.55
+      ],
+      "max": [
+        -8.55,
+        4,
+        25.45
+      ],
+      "note": "控制平台立柱"
+    },
+    {
+      "id": "occ_column_3",
+      "min": [
+        -3.45,
+        0,
+        16.55
+      ],
+      "max": [
+        -2.55,
+        4,
+        17.45
+      ],
+      "note": "控制平台立柱"
+    },
+    {
+      "id": "occ_column_4",
+      "min": [
+        -3.45,
+        0,
+        24.55
+      ],
+      "max": [
+        -2.55,
+        4,
+        25.45
+      ],
+      "note": "控制平台立柱"
+    },
+    {
+      "id": "occ_column_5",
+      "min": [
+        2.55,
+        0,
+        16.55
+      ],
+      "max": [
+        3.45,
+        4,
+        17.45
+      ],
+      "note": "控制平台立柱"
+    },
+    {
+      "id": "occ_column_6",
+      "min": [
+        2.55,
+        0,
+        24.55
+      ],
+      "max": [
+        3.45,
+        4,
+        25.45
+      ],
+      "note": "控制平台立柱"
+    },
+    {
+      "id": "occ_column_7",
+      "min": [
+        8.55,
+        0,
+        16.55
+      ],
+      "max": [
+        9.45,
+        4,
+        17.45
+      ],
+      "note": "控制平台立柱"
+    },
+    {
+      "id": "occ_column_8",
+      "min": [
+        8.55,
+        0,
+        24.55
+      ],
+      "max": [
+        9.45,
+        4,
+        25.45
+      ],
+      "note": "控制平台立柱"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_turbine_set",
+      "position": [
+        0,
+        3.8,
+        -4
+      ],
+      "footprint_radius_m": 7.5,
+      "description": "中央涡轮发电机组（主地标）"
+    },
+    {
+      "id": "lm_control_core",
+      "position": [
+        0,
+        5.6,
+        22.7
+      ],
+      "footprint_radius_m": 2.8,
+      "description": "控制核心主控台（防守目标）"
+    }
+  ],
+  "enemy_spawns": [
+    {
+      "id": "spawn_north_gate",
+      "position": [
+        0,
+        0,
+        -24.5
+      ],
+      "used_by": [
+        "enemy_sentinel_shield",
+        "enemy_hound_crawler",
+        "enemy_drone_welder"
+      ]
+    },
+    {
+      "id": "spawn_west_hatch",
+      "position": [
+        -21,
+        0,
+        -14
+      ],
+      "used_by": [
+        "enemy_hound_crawler"
+      ]
+    },
+    {
+      "id": "spawn_east_bay",
+      "position": [
+        15.5,
+        0,
+        -25
+      ],
+      "used_by": [
+        "enemy_sentinel_shield"
+      ]
+    },
+    {
+      "id": "spawn_crane_air",
+      "position": [
+        0,
+        12.5,
+        -12
+      ],
+      "used_by": [
+        "enemy_drone_welder"
+      ]
+    }
+  ],
+  "wetMap": {
+    "level": 0.62,
+    "note": "A 通道必须非均匀；detail 使用独立 256x256 零均值噪声纹理，禁止与 surface 复用",
+    "puddle_zones": [
+      {
+        "id": "puddle_gate_apron",
+        "center": [
+          0,
+          0,
+          -19
+        ],
+        "radius_m": 6,
+        "moisture": 0.9
+      },
+      {
+        "id": "puddle_turbine_east",
+        "center": [
+          13,
+          0,
+          -3
+        ],
+        "radius_m": 4.5,
+        "moisture": 0.85
+      },
+      {
+        "id": "puddle_turbine_west",
+        "center": [
+          -18,
+          0,
+          -4
+        ],
+        "radius_m": 4,
+        "moisture": 0.8
+      },
+      {
+        "id": "puddle_mid_west",
+        "center": [
+          -8,
+          0,
+          12
+        ],
+        "radius_m": 3.5,
+        "moisture": 0.75
+      },
+      {
+        "id": "puddle_mid_east",
+        "center": [
+          8,
+          0,
+          12
+        ],
+        "radius_m": 3.5,
+        "moisture": 0.75
+      },
+      {
+        "id": "puddle_under_deck",
+        "center": [
+          0,
+          0,
+          20
+        ],
+        "radius_m": 4.5,
+        "moisture": 0.7
+      },
+      {
+        "id": "puddle_north_west",
+        "center": [
+          -13,
+          0,
+          -16
+        ],
+        "radius_m": 3.5,
+        "moisture": 0.8
+      }
+    ]
+  },
+  "localProbe": {
+    "zones": [
+      {
+        "id": "zone_hall_main",
+        "position": [
+          0,
+          6,
+          -2
+        ],
+        "radius": 26,
+        "box": {
+          "min": [
+            -22,
+            0,
+            -26
+          ],
+          "max": [
+            22,
+            16,
+            26
+          ]
+        },
+        "indirect": 1,
+        "reflections": 1,
+        "description": "涡轮大厅主空间（全场默认探针）"
+      },
+      {
+        "id": "zone_control_deck",
+        "position": [
+          0,
+          6.2,
+          20
+        ],
+        "radius": 9,
+        "box": {
+          "min": [
+            -10,
+            4.5,
+            16
+          ],
+          "max": [
+            10,
+            9,
+            26
+          ]
+        },
+        "indirect": 1,
+        "reflections": 1,
+        "description": "控制平台区（金属甲板 + 仪表辉光，镜面视差校正）"
+      },
+      {
+        "id": "zone_breach_gate",
+        "position": [
+          0,
+          3.5,
+          -23
+        ],
+        "radius": 8,
+        "box": {
+          "min": [
+            -6,
+            0,
+            -26
+          ],
+          "max": [
+            6,
+            8,
+            -17
+          ]
+        },
+        "indirect": 0.8,
+        "reflections": 0.9,
+        "description": "北闸门门洞区（通向检修隧道的暗雾过渡）"
+      }
+    ]
+  },
+  "emitters_ref": "design/art_bible.json#/lookdev_plan/emitters",
+  "dressing_notes": [
+    "西墙高位通风管与管廊是猎犬的爬壁路线，管卡与支架必须连续可攀",
+    "两座桥式吊车横梁之间需悬挂吊钩组、电缆与钢索，避免高空空旷",
+    "地面需布置导流槽、格栅盖板、管线与警示贴花，禁止裸地平铺",
+    "每个掩体簇按「1 主掩体 + 1–2 件斜置配件 + 1 盏警示灯/标牌 + 地面装饰」复合布置"
+  ],
+  "s01_self_check": {
+    "bounds_ok": true,
+    "routes_count": 4,
+    "platforms_count": 4,
+    "max_open_span_method": "按 5 个可行走表面（地面/检修台/控制平台/东走道/西管廊）分别做 0.25m 栅格 + 两遍 chamfer 距离变换，取最大内切圆直径；遮挡含掩体、落地 occluder、坡道、围墙与净高不足的平台占地",
+    "max_open_span_m": 9.1,
+    "max_open_span_per_surface": [
+      {
+        "surface": "floor",
+        "y": 0,
+        "span_m": 9.1,
+        "x": 16.9,
+        "z": 17.9
+      },
+      {
+        "surface": "plat_service_deck",
+        "y": 1.2,
+        "span_m": 5.5,
+        "x": -4.1,
+        "z": 2.9
+      },
+      {
+        "surface": "plat_control_deck",
+        "y": 4.5,
+        "span_m": 5.5,
+        "x": -0.6,
+        "z": 18.9
+      },
+      {
+        "surface": "plat_east_walkway",
+        "y": 3.6,
+        "span_m": 4.5,
+        "x": 15.4,
+        "z": -13.6
+      },
+      {
+        "surface": "plat_west_gallery",
+        "y": 3,
+        "span_m": 4.5,
+        "x": -17.6,
+        "z": -15.6
+      }
+    ],
+    "redline_max_open_span_m": 10,
+    "local_probe_zones": 3
+  }
+}

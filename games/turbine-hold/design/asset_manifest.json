@@ -1,0 +1,1067 @@
+{
+  "schema": "action-fps-pipeline/asset-manifest/v1",
+  "project_slug": "turbine-hall-defense",
+  "sourcing_policy": "本地金库 vaults/models-3d 优先 → 15 个外部 3D/4K PBR 站点下载优先 → 仅对网上搜不到的专属英雄武器/敌人/Boss/主地标部件调用腾讯云 TokenHub 混元 3D，碰撞体与模块化建筑用 Blender 程序化",
+  "refinery_policy": "所有 GLB 统一经 blender_refine.py 精修：Albedo 转 JPEG-90（体积降 4–6 倍），Normal/ORM 保持无损 PNG；B 级低模必须经倒角细分 + 4K PBR 升级后方可入库",
+  "concept_sheet_plan": {
+    "L1_world": [
+      "concept/master_keyframe.png",
+      "concept/env_arena_overview.png",
+      "concept/env_locations_board.png",
+      "concept/lighting_mood_sheet.png"
+    ],
+    "L2a_hero_singles": "每件 hunyuan_suite 资产 1 张独立 2K #808080 去光照正交图（裁切长边 ≥768px）",
+    "L2b_boards": [
+      "concept/arch_kit_sheet.png",
+      "concept/prop_cluster_sheet.png"
+    ],
+    "L3_ui": [
+      "concept/ui_components_sheet.png",
+      "concept/ui_main_menu_concept.png",
+      "concept/ui_gameplay_hud_concept.png"
+    ]
+  },
+  "material_quota_tags": {
+    "steel_deck_plate_oily": "地面主材（反射+金属）",
+    "wet_oily_concrete": "地面次材（反射）",
+    "turbine_casing_painted_steel": "主地标（反射+金属）",
+    "pipework_galvanized_rust": "管线（反射+金属）",
+    "catwalk_grating_steel": "走道（反射+金属）",
+    "machine_armor_painted_metal": "机械装甲（反射+金属）",
+    "structural_concrete_wall": "墙体（哑光）",
+    "rubber_cable_insulation": "线缆（哑光）",
+    "emissive_lamp_glass": "发光体（反射）"
+  },
+  "assets": [
+    {
+      "asset_id": "weapon_primary",
+      "name": "MK-7「镇流」电弧铆钉步枪",
+      "category": "weapon",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.09,
+        0.26,
+        0.78
+      ],
+      "tri_budget": [
+        24000,
+        34000
+      ],
+      "requires_ortho": true,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/weapon_primary_ortho.png",
+      "sockets": [
+        "muzzle",
+        "eject",
+        "mag",
+        "sight",
+        "grip_l",
+        "grip_r"
+      ],
+      "notes": "外露铜线圈与辉光电容，枪管可随热量发红"
+    },
+    {
+      "asset_id": "weapon_secondary",
+      "name": "LP-9「穿雾」激光校准磁轨卡宾",
+      "category": "weapon",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.08,
+        0.24,
+        0.94
+      ],
+      "tri_budget": [
+        26000,
+        36000
+      ],
+      "requires_ortho": true,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/weapon_secondary_ortho.png",
+      "sockets": [
+        "muzzle",
+        "laser_emitter",
+        "mag",
+        "sight",
+        "grip_l",
+        "grip_r"
+      ],
+      "notes": "长枪管 + 散热鳍片 + 侧面激光发射器"
+    },
+    {
+      "asset_id": "weapon_melee",
+      "name": "「熔裁」等离子割炬短刀",
+      "category": "melee",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.05,
+        0.1,
+        0.48
+      ],
+      "tri_budget": [
+        9000,
+        14000
+      ],
+      "requires_ortho": true,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/weapon_melee_ortho.png",
+      "sockets": [
+        "grip_r",
+        "blade_tip"
+      ],
+      "notes": "橙白等离子刃口，刀身随温度变色"
+    },
+    {
+      "asset_id": "player_arms",
+      "name": "第一人称防护手套与手臂",
+      "category": "player_arms",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.46,
+        0.18,
+        0.64
+      ],
+      "tri_budget": [
+        18000,
+        24000
+      ],
+      "requires_ortho": true,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/player_arms_ortho.png",
+      "sockets": [
+        "hand_l",
+        "hand_r"
+      ],
+      "notes": "重型作业手套 + 护腕，适配三把武器握持"
+    },
+    {
+      "asset_id": "enemy_drone_welder",
+      "name": "「焊蜂」悬浮维修机",
+      "category": "enemy",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        1.1,
+        0.78,
+        1.1
+      ],
+      "tri_budget": [
+        20000,
+        28000
+      ],
+      "requires_ortho": true,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/enemy_drone_welder_ortho.png",
+      "sockets": [
+        "thruster_l",
+        "thruster_r",
+        "torch_nozzle",
+        "fuel_tank",
+        "eye"
+      ],
+      "notes": "双涵道推进器 + 单臂焊枪 + 背部燃料罐（弱点）"
+    },
+    {
+      "asset_id": "enemy_hound_crawler",
+      "name": "「管猎」爬壁机械猎犬",
+      "category": "enemy",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        0.62,
+        0.74,
+        1.36
+      ],
+      "tri_budget": [
+        22000,
+        30000
+      ],
+      "requires_ortho": true,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/enemy_hound_crawler_ortho.png",
+      "sockets": [
+        "jaw",
+        "spine_fin",
+        "leg_fl",
+        "leg_fr",
+        "leg_bl",
+        "leg_br"
+      ],
+      "notes": "背部散热鳍为弱点，爪部带磁吸爬壁垫"
+    },
+    {
+      "asset_id": "enemy_sentinel_shield",
+      "name": "「闸卫」举盾重装哨兵机甲",
+      "category": "enemy",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        1.62,
+        2.46,
+        1.24
+      ],
+      "tri_budget": [
+        32000,
+        44000
+      ],
+      "requires_ortho": true,
+      "requires_parts": true,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/enemy_sentinel_shield_ortho.png",
+      "sockets": [
+        "shield_arm",
+        "cannon_arm",
+        "core_back",
+        "head",
+        "leg_l",
+        "leg_r"
+      ],
+      "notes": "左臂弧形防爆盾 + 右臂镇暴铆钉炮 + 背部冷却核心"
+    },
+    {
+      "asset_id": "enemy_boss_warden",
+      "name": "「涡轮监工」重装指挥机甲",
+      "category": "enemy_boss",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        3.4,
+        4.6,
+        2.8
+      ],
+      "tri_budget": [
+        52000,
+        72000
+      ],
+      "requires_ortho": true,
+      "requires_parts": true,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/enemy_boss_warden_ortho.png",
+      "sockets": [
+        "core_chest",
+        "valve_l",
+        "valve_r",
+        "cannon_l",
+        "cannon_r",
+        "shield_arm",
+        "head"
+      ],
+      "notes": "胸腔外露涡轮核心（弱点）、双肩蒸汽泄压阀、双联铆钉重炮"
+    },
+    {
+      "asset_id": "landmark_turbine_rotor",
+      "name": "涡轮转子叶轮（含叶片与主轴）",
+      "category": "landmark",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        5.6,
+        5.6,
+        1.6
+      ],
+      "tri_budget": [
+        38000,
+        52000
+      ],
+      "requires_ortho": true,
+      "material_quota_tag": "turbine_casing_painted_steel",
+      "concept_sheet": "concept/landmark_turbine_rotor_ortho.png",
+      "sockets": [
+        "shaft"
+      ],
+      "notes": "主地标核心部件，外露于机匣西端"
+    },
+    {
+      "asset_id": "landmark_control_core",
+      "name": "控制核心主控台（仪表墙 + 操作台）",
+      "category": "landmark",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        5.2,
+        2.4,
+        2.2
+      ],
+      "tri_budget": [
+        26000,
+        36000
+      ],
+      "requires_ortho": true,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/landmark_control_core_ortho.png",
+      "sockets": [
+        "screen_main",
+        "gauge_cluster",
+        "lever",
+        "core_emitter"
+      ],
+      "notes": "防守目标本体，含仪表辉光与核心发光体"
+    },
+    {
+      "asset_id": "landmark_crane_hook",
+      "name": "吊车吊钩组（滑轮 + 吊钩 + 钢索）",
+      "category": "landmark",
+      "pipeline_track": "hunyuan_suite",
+      "dimensions_m": [
+        1.2,
+        2.4,
+        0.9
+      ],
+      "tri_budget": [
+        14000,
+        20000
+      ],
+      "requires_ortho": true,
+      "material_quota_tag": "pipework_galvanized_rust",
+      "concept_sheet": "concept/landmark_crane_hook_ortho.png",
+      "sockets": [
+        "hook"
+      ],
+      "notes": "悬于两座桥式吊车下方，打破高空空旷"
+    },
+    {
+      "asset_id": "arch_turbine_casing",
+      "name": "涡轮机匣与基座（含发电机壳）",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        24.8,
+        7.6,
+        7.2
+      ],
+      "tri_budget": [
+        55000,
+        75000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "turbine_casing_painted_steel",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "主地标外壳：铆接肋板、检修人孔、剥落漆面、基座"
+    },
+    {
+      "asset_id": "arch_exhaust_stack",
+      "name": "蒸汽排气立管与阀组",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        2.6,
+        9,
+        2.6
+      ],
+      "tri_budget": [
+        8000,
+        14000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "pipework_galvanized_rust",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "自机匣顶部升至顶棚，顶部带泄压阀"
+    },
+    {
+      "asset_id": "arch_gantry_crane",
+      "name": "桥式吊车横梁与轨道",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        44,
+        2.2,
+        3.2
+      ],
+      "tri_budget": [
+        18000,
+        26000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "catwalk_grating_steel",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "全场共 2 座，焊蜂航道"
+    },
+    {
+      "asset_id": "arch_hall_wall_kit",
+      "name": "大厅墙体模块（混凝土墙板 + 钢肋 + 线缆槽）",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        4,
+        16,
+        0.8
+      ],
+      "tri_budget": [
+        2500,
+        4500
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "structural_concrete_wall",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "4m 模数，需 3 种以上变体混搭，禁止四面平铺"
+    },
+    {
+      "asset_id": "arch_ceiling_truss",
+      "name": "顶棚钢桁架模块",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        44,
+        2.4,
+        1.4
+      ],
+      "tri_budget": [
+        6000,
+        9000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "catwalk_grating_steel",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "与吊车轨道、钠灯阵列共同构成顶部框景"
+    },
+    {
+      "asset_id": "arch_control_deck",
+      "name": "控制平台钢结构（甲板 + 梁 + 斜撑）",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        20,
+        0.6,
+        10
+      ],
+      "tri_budget": [
+        12000,
+        18000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "steel_deck_plate_oily",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "含踢脚板、底部托梁与斜撑，仰视不得是黑板"
+    },
+    {
+      "asset_id": "arch_walkway_module",
+      "name": "走道/管廊模块（格栅 + 托梁）",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        5,
+        0.5,
+        4
+      ],
+      "tri_budget": [
+        3000,
+        5000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "catwalk_grating_steel",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "东侧走道与西侧管廊复用"
+    },
+    {
+      "asset_id": "arch_ramp_module",
+      "name": "斜坡模块（防滑花纹钢板 + 侧梁）",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        4,
+        1.2,
+        7
+      ],
+      "tri_budget": [
+        2500,
+        4000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "steel_deck_plate_oily",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "7 条坡道按实际长度缩放"
+    },
+    {
+      "asset_id": "arch_support_column",
+      "name": "平台立柱与柱帽",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        0.9,
+        4,
+        0.9
+      ],
+      "tri_budget": [
+        800,
+        1500
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "catwalk_grating_steel",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "控制平台下方共 8 根"
+    },
+    {
+      "asset_id": "arch_breach_gate",
+      "name": "北侧破损闸门（门框 + 变形门扇）",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        10,
+        8,
+        1.4
+      ],
+      "tri_budget": [
+        9000,
+        14000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "turbine_casing_painted_steel",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "门扇变形留出 4.4m 通道，门后为浓雾隧道"
+    },
+    {
+      "asset_id": "arch_duct_run",
+      "name": "通风管模块（含法兰与支架）",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        2.2,
+        1.8,
+        6
+      ],
+      "tri_budget": [
+        3000,
+        5000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "pipework_galvanized_rust",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "猎犬爬壁路线，管卡需连续"
+    },
+    {
+      "asset_id": "arch_pipe_rack",
+      "name": "管道支架模块（多层管束）",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        1.4,
+        4.2,
+        6
+      ],
+      "tri_budget": [
+        5000,
+        8000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "pipework_galvanized_rust",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "东西墙各一组，打破墙面重复"
+    },
+    {
+      "asset_id": "arch_floor_drain_channel",
+      "name": "地面导流槽与格栅盖板",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        2,
+        0.2,
+        6
+      ],
+      "tri_budget": [
+        1500,
+        2500
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "steel_deck_plate_oily",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "降裸地的真实尺度地面结构（禁止放大紧固件凑数）"
+    },
+    {
+      "asset_id": "arch_parapet_rail",
+      "name": "平台护栏与踢脚板模块",
+      "category": "architecture",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        2.4,
+        1.1,
+        0.2
+      ],
+      "tri_budget": [
+        1200,
+        2000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "catwalk_grating_steel",
+      "concept_sheet": "concept/arch_kit_sheet.png",
+      "notes": "控制平台北缘护栏矮墙"
+    },
+    {
+      "asset_id": "collision_whitebox",
+      "name": "collision.glb 碰撞白盒",
+      "category": "collision",
+      "pipeline_track": "blender_procedural",
+      "dimensions_m": [
+        44,
+        16,
+        52
+      ],
+      "tri_budget": [
+        500,
+        2000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "structural_concrete_wall",
+      "concept_sheet": "",
+      "notes": "由 build-collision.py 依 level_layout.json 确定性生成"
+    },
+    {
+      "asset_id": "prop_steel_crate_half",
+      "name": "钢制料箱（1.1m 半掩体）",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        2.4,
+        1.1,
+        1.1
+      ],
+      "tri_budget": [
+        1200,
+        3000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "steel_deck_plate_oily",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven / ambientcg / blenderkit 工业集装箱类"
+    },
+    {
+      "asset_id": "prop_switchgear_cabinet_full",
+      "name": "配电/控制柜（2.2m 全掩体）",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        2.2,
+        2.2,
+        1.2
+      ],
+      "tri_budget": [
+        2000,
+        4500
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "blenderkit / sketchfab 工业配电柜"
+    },
+    {
+      "asset_id": "prop_concrete_block_full",
+      "name": "混凝土防撞墩（2.2m 全掩体）",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        2.2,
+        2.2,
+        1.2
+      ],
+      "tri_budget": [
+        800,
+        2000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "structural_concrete_wall",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven 混凝土块"
+    },
+    {
+      "asset_id": "prop_oil_barrel",
+      "name": "油桶",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.6,
+        0.9,
+        0.6
+      ],
+      "tri_budget": [
+        600,
+        1500
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven / kenney（需 4K PBR 升级）"
+    },
+    {
+      "asset_id": "prop_valve_wheel",
+      "name": "阀门手轮与阀体",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.9,
+        0.9,
+        0.4
+      ],
+      "tri_budget": [
+        1200,
+        3000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "pipework_galvanized_rust",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven / ambientcg 工业阀门"
+    },
+    {
+      "asset_id": "prop_pipe_flange_set",
+      "name": "管道弯头与法兰组",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        3,
+        3,
+        1
+      ],
+      "tri_budget": [
+        1500,
+        4000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "pipework_galvanized_rust",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven / blenderkit 管道件"
+    },
+    {
+      "asset_id": "prop_sodium_highbay_lamp",
+      "name": "钠灯高天棚灯具",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.6,
+        0.5,
+        0.6
+      ],
+      "tri_budget": [
+        800,
+        2000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "emissive_lamp_glass",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven 工业灯具"
+    },
+    {
+      "asset_id": "prop_warning_beacon",
+      "name": "红色旋转警示灯",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "tri_budget": [
+        500,
+        1200
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "emissive_lamp_glass",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "blenderkit / sketchfab 警示灯"
+    },
+    {
+      "asset_id": "prop_caged_ladder",
+      "name": "护笼爬梯",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.8,
+        6,
+        0.8
+      ],
+      "tri_budget": [
+        1500,
+        3500
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "catwalk_grating_steel",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "blenderkit 工业爬梯"
+    },
+    {
+      "asset_id": "prop_cable_reel",
+      "name": "电缆盘",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1.4,
+        1.4,
+        0.9
+      ],
+      "tri_budget": [
+        1200,
+        3000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "rubber_cable_insulation",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven 电缆盘"
+    },
+    {
+      "asset_id": "prop_tool_cart",
+      "name": "工具车",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1.2,
+        1,
+        0.7
+      ],
+      "tri_budget": [
+        1500,
+        3500
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven / sketchfab 工具车"
+    },
+    {
+      "asset_id": "prop_fire_extinguisher",
+      "name": "灭火器",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.25,
+        0.62,
+        0.25
+      ],
+      "tri_budget": [
+        500,
+        1200
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven 灭火器"
+    },
+    {
+      "asset_id": "prop_steam_vent_nozzle",
+      "name": "蒸汽喷口",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.5,
+        0.4,
+        0.5
+      ],
+      "tri_budget": [
+        500,
+        1200
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "pipework_galvanized_rust",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "blenderkit 工业喷口"
+    },
+    {
+      "asset_id": "prop_warning_sign",
+      "name": "警示标牌",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.8,
+        0.6,
+        0.05
+      ],
+      "tri_budget": [
+        100,
+        300
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "ambientcg 标牌贴图"
+    },
+    {
+      "asset_id": "prop_exhaust_fan",
+      "name": "排风扇",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1.6,
+        1.6,
+        0.4
+      ],
+      "tri_budget": [
+        1500,
+        3500
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "catwalk_grating_steel",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven / sketchfab 工业风扇"
+    },
+    {
+      "asset_id": "prop_coolant_tank",
+      "name": "冷却液储罐",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        4,
+        3.4,
+        3.5
+      ],
+      "tri_budget": [
+        3000,
+        6000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "turbine_casing_painted_steel",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven / fab 工业储罐"
+    },
+    {
+      "asset_id": "prop_ammo_crate",
+      "name": "弹药补给箱",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.8,
+        0.5,
+        0.6
+      ],
+      "tri_budget": [
+        800,
+        2000
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "machine_armor_painted_metal",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "polyhaven / kenney（需 4K PBR 升级）"
+    },
+    {
+      "asset_id": "prop_micro_fasteners_pack",
+      "name": "微细节紧固件包（真实比例）",
+      "category": "prop",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        0.18,
+        0.06,
+        0.18
+      ],
+      "tri_budget": [
+        300,
+        900
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "catwalk_grating_steel",
+      "concept_sheet": "concept/prop_cluster_sheet.png",
+      "source_hint": "ambientcg / polyhaven 紧固件",
+      "notes": "严禁放大 ≥2x 用来凑覆盖率"
+    },
+    {
+      "asset_id": "pbr_steel_deck_plate",
+      "name": "4K PBR 花纹钢板 + 油污",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        2,
+        2,
+        0.02
+      ],
+      "tri_budget": [
+        1,
+        1
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "steel_deck_plate_oily",
+      "concept_sheet": "",
+      "source_hint": "ambientcg / polyhaven（dimensions_m 为铺贴覆盖尺寸）"
+    },
+    {
+      "asset_id": "pbr_wet_oily_concrete",
+      "name": "4K PBR 湿滑油污混凝土",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        3,
+        3,
+        0.02
+      ],
+      "tri_budget": [
+        1,
+        1
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "wet_oily_concrete",
+      "concept_sheet": "",
+      "source_hint": "ambientcg / polyhaven（dimensions_m 为铺贴覆盖尺寸）"
+    },
+    {
+      "asset_id": "pbr_rusty_painted_metal",
+      "name": "4K PBR 锈蚀剥落漆面金属",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        2,
+        2,
+        0.02
+      ],
+      "tri_budget": [
+        1,
+        1
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "turbine_casing_painted_steel",
+      "concept_sheet": "",
+      "source_hint": "ambientcg / polyhaven（dimensions_m 为铺贴覆盖尺寸）"
+    },
+    {
+      "asset_id": "pbr_galvanized_pipe",
+      "name": "4K PBR 镀锌管道",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1.5,
+        1.5,
+        0.02
+      ],
+      "tri_budget": [
+        1,
+        1
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "pipework_galvanized_rust",
+      "concept_sheet": "",
+      "source_hint": "ambientcg / polyhaven（dimensions_m 为铺贴覆盖尺寸）"
+    },
+    {
+      "asset_id": "pbr_grating_steel",
+      "name": "4K PBR 钢格栅",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        1,
+        1,
+        0.02
+      ],
+      "tri_budget": [
+        1,
+        1
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "catwalk_grating_steel",
+      "concept_sheet": "",
+      "source_hint": "ambientcg / polyhaven（dimensions_m 为铺贴覆盖尺寸）"
+    },
+    {
+      "asset_id": "pbr_structural_concrete",
+      "name": "4K PBR 潮湿结构混凝土",
+      "category": "pbr_material",
+      "pipeline_track": "external_vault",
+      "dimensions_m": [
+        3,
+        3,
+        0.02
+      ],
+      "tri_budget": [
+        1,
+        1
+      ],
+      "requires_ortho": false,
+      "material_quota_tag": "structural_concrete_wall",
+      "concept_sheet": "",
+      "source_hint": "ambientcg / polyhaven（dimensions_m 为铺贴覆盖尺寸）"
+    }
+  ],
+  "credits_policy": "所有 external_vault 资产必须登记来源 URL 与许可协议，写入 vaults/models-3d 与 S09 CREDITS.json",
+  "s01_self_check": {
+    "total_assets": 50,
+    "hunyuan_suite": 11,
+    "blender_procedural": 15,
+    "external_vault": 24,
+    "all_dimensions_positive": true,
+    "unique_asset_ids": true
+  }
+}
